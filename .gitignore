@@ -1,0 +1,29 @@
+# Archivos binarios, documentos pesados y borradores
+*.docx
+*.doc
+*.pdf
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+
+# Copias de seguridad y temporales
+*.bak
+*.tmp
+*.log
+*~
+*.swp
+*.swo
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python / cachés
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/

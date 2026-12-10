@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="fffg17educa" />
+    <meta name="license" content="CC BY-NC-SA 4.0" />
+    <title>LabBlocks · 1º CFGM IEA IES Justo Millan (ESP32-S3 y ESP32-C6)</title>
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Google Blockly v11.2.2 local (100 % offline) -->
+    <script defer src="vendor/blockly/blockly_compressed.js"></script>
+    <script defer src="vendor/blockly/msg/es.js"></script>
+
+    <!-- Módulos de LabBlocks en orden de dependencia -->
+    <script defer src="boards/pins.js"></script>
+    <script defer src="blocks/structure.js"></script>
+    <script defer src="blocks/io.js"></script>
+    <script defer src="blocks/control.js"></script>
+    <script defer src="blocks/serial.js"></script>
+    <script defer src="blocks/sensors.js"></script>
+    <script defer src="blocks/toolbox.js"></script>
+    <script defer src="generators/cpp.js"></script>
+    <script defer src="generators/micropython.js"></script>
+    <script defer src="examples/presets.js"></script>
+    <script defer src="guide/validator.js"></script>
+    <script defer src="guide/assistant.js"></script>
+    <script defer src="ui/workspace.js"></script>
+    <script defer src="ui/codePanel.js"></script>
+    <script defer src="ui/pinModal.js"></script>
+    <script defer src="ui/tutorialModal.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">⚡</span>
+        <div class="brand-text">
+          <h1>LabBlocks</h1>
+          <span class="brand-tag">1º CFGM IEA IES Justo Millan</span>
+        </div>
+      </div>
+
+      <div class="board-controls">
+        <label for="board-selector" class="board-label">Placa</label>
+        <select id="board-selector" class="board-select" aria-label="Seleccionar placa ESP32"></select>
+        <span id="board-badge" class="board-badge">Dual-Core LX7 · 3.3V</span>
+        <button id="btn-pins" type="button" class="btn btn-ghost" title="Ver esquema rápido de pines">
+          📌 Esquema de pines
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-tutorial" type="button" class="btn btn-tutorial" title="Abrir tutorial rápido con bloques y ejemplos">
+          📖 Tutorial
+        </button>
+
+        <div class="dropdown-wrap">
+          <button
+            id="btn-guided"
+            type="button"
+            class="btn btn-guided"
+            aria-haspopup="true"
+            aria-expanded="false"
+            title="Abrir o cerrar una práctica guiada opcional"
+          >
+            🎯 Práctica guiada ▾
+          </button>
+          <div id="guided-menu" class="dropdown-menu" role="menu" hidden></div>
+        </div>
+
+        <div class="dropdown-wrap">
+          <button
+            id="btn-examples"
+            type="button"
+            class="btn btn-accent"
+            aria-haspopup="true"
+            aria-expanded="false"
+            title="Cargar un ejemplo editable en el lienzo"
+          >
+            Ejemplos ▾
+          </button>
+          <div id="examples-menu" class="dropdown-menu" role="menu" hidden></div>
+        </div>
+
+        <button id="btn-new" type="button" class="btn btn-ghost" title="Volver al lienzo en blanco">
+          Nuevo / Limpiar lienzo
+        </button>
+
+        <button id="btn-export-json" type="button" class="btn btn-ghost" title="Guardar proyecto en archivo .json">
+          Guardar .json
+        </button>
+        <button id="btn-import-json" type="button" class="btn btn-ghost" title="Abrir proyecto desde archivo .json">
+          Abrir .json
+        </button>
+        <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+      </div>
+    </header>
+
+    <main id="split-layout" class="split-layout">
+      <section id="workspace-pane" class="workspace-pane" aria-label="Guía y lienzo de bloques">
+        <section id="guide-panel" class="guide-panel" aria-label="Práctica guiada" hidden></section>
+        <div id="blockly-div" class="blockly-div"></div>
+      </section>
+
+      <div
+        id="split-resizer"
+        class="split-resizer"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Ajustar ancho del visor de código"
+        title="Arrastra para ajustar el ancho"
+      ></div>
+
+      <aside id="code-pane" class="code-pane" aria-label="Código generado">
+        <div class="code-toolbar">
+          <div class="code-tabs" role="tablist" aria-label="Lenguaje de salida">
+            <button
+              type="button"
+              class="code-tab is-active"
+              data-lang="cpp"
+              role="tab"
+              aria-selected="true"
+            >
+              C++ (Arduino)
+            </button>
+            <button
+              type="button"
+              class="code-tab"
+              data-lang="micropython"
+              role="tab"
+              aria-selected="false"
+            >
+              MicroPython
+            </button>
+          </div>
+
+          <div class="code-actions">
+            <button id="btn-copy" type="button" class="btn btn-primary" title="Copiar código para Wokwi">
+              Copiar código
+            </button>
+            <button id="btn-download" type="button" class="btn btn-secondary" title="Descargar archivo fuente">
+              Descargar
+            </button>
+          </div>
+        </div>
+
+        <div class="code-meta">
+          <span id="code-filename" class="code-filename">sketch.ino</span>
+          <span id="wokwi-hint" class="wokwi-hint">Pégalo en sketch.ino (Wokwi Arduino ESP32)</span>
+        </div>
+
+        <div id="code-warnings" class="code-warnings" hidden></div>
+
+        <div class="code-scroll">
+          <pre class="code-pre"><code id="code-output"></code></pre>
+        </div>
+
+        <footer class="code-footer">
+          <span>Placa: <strong id="footer-board">ESP32-S3-DevKitC-1</strong></span>
+          <span id="code-lines">0 líneas</span>
+        </footer>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <span>
+        <strong>LabBlocks v0.1.0-alpha.1</strong> · Versión preliminar con fines docentes y formativos
+      </span>
+      <span>
+        Autoría: <strong>fffg17educa</strong> ·
+        <a
+          href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Licencia CC BY-NC-SA 4.0
+        </a>
+      </span>
+    </footer>
+
+    <!-- Modal Esquema de pines -->
+    <div id="pins-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pins-modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="pins-modal-title">Esquema de pines</h2>
+          <button id="btn-pins-close" type="button" class="modal-close" aria-label="Cerrar esquema de pines">
+            ✕
+          </button>
+        </div>
+        <div id="pins-modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal Tutorial 1º CFGM IEA -->
+    <div id="tutorial-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title" hidden>
+      <div class="modal-dialog modal-dialog-wide">
+        <div class="modal-header">
+          <h2 id="tutorial-modal-title">📖 Tutorial rápido · 1º CFGM IEA IES Justo Millan</h2>
+          <button id="btn-tutorial-close" type="button" class="modal-close" aria-label="Cerrar tutorial">
+            ✕
+          </button>
+        </div>
+        <div id="tutorial-modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal Contraseña docente para Ejemplos -->
+    <div id="password-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="password-modal-title" hidden>
+      <div class="modal-dialog modal-dialog-sm">
+        <div class="modal-header">
+          <h2 id="password-modal-title">🔒 Acceso a soluciones de práctica</h2>
+          <button id="btn-password-close" type="button" class="modal-close" aria-label="Cerrar ventana de contraseña">
+            ✕
+          </button>
+        </div>
+        <form id="password-form" class="modal-body">
+          <p class="password-desc">
+            Introduce la contraseña del docente para desbloquear las plantillas de solución durante esta sesión.
+            <br />
+            <span id="password-target-name" class="password-target"></span>
+          </p>
+          <label for="input-examples-password" class="password-label">Contraseña docente</label>
+          <input
+            id="input-examples-password"
+            type="password"
+            class="password-input"
+            autocomplete="off"
+            placeholder="Escribe la clave..."
+            required
+          />
+          <p id="password-error" class="form-error" hidden>Contraseña incorrecta. Inténtalo de nuevo.</p>
+          <div class="modal-footer">
+            <button id="btn-password-cancel" type="button" class="btn btn-secondary">Cancelar</button>
+            <button id="btn-password-submit" type="submit" class="btn btn-primary">Desbloquear y cargar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
