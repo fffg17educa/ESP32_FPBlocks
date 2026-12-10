@@ -1,20 +1,20 @@
 /**
- * LabBlocks - Bloques de Estructura y Variables.
+ * FPBlocks - Bloques de Estructura y Variables.
  * Incluye: Iniciar (setup), Bucle (loop), constantes de pin, variables tipadas,
  * selector inteligente FieldLabVar (evita errores de mayúsculas/minúsculas) y literales.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
   const SUGGESTED_VARS = ['estadoPIR', 'estadoBoya', 'ultimoAvisoMs'];
 
   function getDynamicPinOptions(kind) {
     return function () {
       const currentValue = typeof this.getValue === 'function' ? this.getValue() : '';
-      return LabBlocks.Boards.getDropdownOptions(kind, currentValue);
+      return FPBlocks.Boards.getDropdownOptions(kind, currentValue);
     };
   }
 
@@ -22,14 +22,14 @@
    * Recoge los nombres declarados en el workspace (constantes de pin y variables globales)
    * conservando su capitalización exacta.
    */
-  LabBlocks.Blocks.getDeclaredNames = function (workspace, includePins) {
+  FPBlocks.Blocks.getDeclaredNames = function (workspace, includePins) {
     const vars = [];
     const pins = [];
     const seenVarLower = new Set();
     const seenPinLower = new Set();
 
     if (workspace) {
-      const { sanitizeIdentifier } = LabBlocks.Utils;
+      const { sanitizeIdentifier } = FPBlocks.Utils;
       const topBlocks = workspace.getTopBlocks(true);
       for (const top of topBlocks) {
         let cursor = top;
@@ -74,7 +74,7 @@
       buildOptions_() {
         const block = this.getSourceBlock ? this.getSourceBlock() : this.sourceBlock_;
         const workspace = block && !block.isInFlyout ? block.workspace : null;
-        const { vars, pins } = LabBlocks.Blocks.getDeclaredNames(workspace, this.includePins_);
+        const { vars, pins } = FPBlocks.Blocks.getDeclaredNames(workspace, this.includePins_);
 
         const options = [];
         const added = new Set();
@@ -132,7 +132,7 @@
           if (!typed || !typed.trim()) {
             return null;
           }
-          const clean = LabBlocks.Utils.sanitizeIdentifier(typed, 'miVariable');
+          const clean = FPBlocks.Utils.sanitizeIdentifier(typed, 'miVariable');
           this.extraName_ = clean;
           this.getOptions(false);
           return super.doClassValidation_(clean);
@@ -149,7 +149,7 @@
     return FieldLabVar;
   }
 
-  LabBlocks.Blocks.registerStructureBlocks = function () {
+  FPBlocks.Blocks.registerStructureBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 

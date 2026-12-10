@@ -1,19 +1,19 @@
 /**
- * LabBlocks - Tutorial visual bajo demanda para alumnado de 1º CFGM IEA IES Justo Millan.
+ * FPBlocks - Tutorial visual bajo demanda para alumnado de 1º CFGM IEA IES Justo Millan.
  * Frases muy cortas, bloques exactos, categoría de color y qué comprobar en Wokwi.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.UI = LabBlocks.UI || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.UI = FPBlocks.UI || {};
 
   let modalEl = null;
   let bodyEl = null;
   let activeTopicId = 'vars';
 
   function getTopics() {
-    const d = LabBlocks.Boards.getActiveBoard().workshopDefaults;
+    const d = FPBlocks.Boards.getActiveBoard().workshopDefaults;
     return [
       {
         id: 'vars',
@@ -207,8 +207,8 @@
       openCatBtn.addEventListener('click', () => {
         const catIndex = Number(openCatBtn.dataset.catIndex);
         closeModal();
-        if (LabBlocks.UI && LabBlocks.UI.Workspace) {
-          LabBlocks.UI.Workspace.focusCategoryAndTarget(catIndex, null);
+        if (FPBlocks.UI && FPBlocks.UI.Workspace) {
+          FPBlocks.UI.Workspace.focusCategoryAndTarget(catIndex, null);
         }
       });
     }
@@ -228,7 +228,7 @@
     modalEl.setAttribute('aria-hidden', 'true');
   }
 
-  LabBlocks.UI.TutorialModal = {
+  FPBlocks.UI.TutorialModal = {
     init() {
       modalEl = document.getElementById('tutorial-modal');
       bodyEl = document.getElementById('tutorial-modal-body');

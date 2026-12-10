@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="fffg17educa" />
     <meta name="license" content="CC BY-NC-SA 4.0" />
-    <title>LabBlocks · 1º CFGM IEA IES Justo Millan (ESP32-S3 y ESP32-C6)</title>
+    <title>FPBlocks · 1º CFGM IEA IES Justo Millan (ESP32-S3 y ESP32-C6)</title>
       <style>
-/* LabBlocks - 1º CFGM IEA IES Justo Millan */
+/* FPBlocks - 1º CFGM IEA IES Justo Millan */
 
 :root {
   --bg-app: #f1f5f9;
@@ -1211,7 +1211,7 @@ body.is-resizing {
       <div class="brand">
         <span class="brand-logo" aria-hidden="true">⚡</span>
         <div class="brand-text">
-          <h1>LabBlocks</h1>
+          <h1>FPBlocks</h1>
           <span class="brand-tag">1º CFGM IEA IES Justo Millan</span>
         </div>
       </div>
@@ -1340,7 +1340,7 @@ body.is-resizing {
 
     <footer class="app-footer">
       <span>
-        <strong>LabBlocks v0.1.0-alpha.1</strong> · Versión preliminar con fines docentes y formativos
+        <strong>FPBlocks v0.1.0-alpha.1</strong> · Versión preliminar con fines docentes y formativos
       </span>
       <span>
         Autoría: <strong>fffg17educa</strong> ·
@@ -1413,7 +1413,7 @@ body.is-resizing {
       </div>
     </div>
       <script>
-      window.LABBLOCKS_OFFLINE_MODE = true;
+      window.FPBLOCKS_OFFLINE_MODE = true;
     </script>
     <!-- vendor/blockly/blockly_compressed.js -->
     <script>
@@ -3573,13 +3573,13 @@ return Blockly.Msg;
     <!-- boards/pins.js -->
     <script>
 /**
- * LabBlocks - Definición de placas objetivo (ESP32-S3 y ESP32-C6) y utilidades compartidas.
+ * FPBlocks - Definición de placas objetivo (ESP32-S3 y ESP32-C6) y utilidades compartidas.
  * 1º CFGM IEA IES Justo Millan.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
 
   /**
    * Utilidades comunes para validación de identificadores y escape de cadenas.
@@ -3630,7 +3630,7 @@ return Blockly.Msg;
   };
 
   /**
-   * Definiciones de placas soportadas en LabBlocks.
+   * Definiciones de placas soportadas en FPBlocks.
    */
   const BOARDS = {
     esp32s3: {
@@ -3931,30 +3931,30 @@ return Blockly.Msg;
     },
   };
 
-  LabBlocks.Utils = Utils;
-  LabBlocks.Boards = Boards;
+  FPBlocks.Utils = Utils;
+  FPBlocks.Boards = Boards;
 })(window);
 
     </script>
     <!-- blocks/structure.js -->
     <script>
 /**
- * LabBlocks - Bloques de Estructura y Variables.
+ * FPBlocks - Bloques de Estructura y Variables.
  * Incluye: Iniciar (setup), Bucle (loop), constantes de pin, variables tipadas,
  * selector inteligente FieldLabVar (evita errores de mayúsculas/minúsculas) y literales.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
   const SUGGESTED_VARS = ['estadoPIR', 'estadoBoya', 'ultimoAvisoMs'];
 
   function getDynamicPinOptions(kind) {
     return function () {
       const currentValue = typeof this.getValue === 'function' ? this.getValue() : '';
-      return LabBlocks.Boards.getDropdownOptions(kind, currentValue);
+      return FPBlocks.Boards.getDropdownOptions(kind, currentValue);
     };
   }
 
@@ -3962,14 +3962,14 @@ return Blockly.Msg;
    * Recoge los nombres declarados en el workspace (constantes de pin y variables globales)
    * conservando su capitalización exacta.
    */
-  LabBlocks.Blocks.getDeclaredNames = function (workspace, includePins) {
+  FPBlocks.Blocks.getDeclaredNames = function (workspace, includePins) {
     const vars = [];
     const pins = [];
     const seenVarLower = new Set();
     const seenPinLower = new Set();
 
     if (workspace) {
-      const { sanitizeIdentifier } = LabBlocks.Utils;
+      const { sanitizeIdentifier } = FPBlocks.Utils;
       const topBlocks = workspace.getTopBlocks(true);
       for (const top of topBlocks) {
         let cursor = top;
@@ -4014,7 +4014,7 @@ return Blockly.Msg;
       buildOptions_() {
         const block = this.getSourceBlock ? this.getSourceBlock() : this.sourceBlock_;
         const workspace = block && !block.isInFlyout ? block.workspace : null;
-        const { vars, pins } = LabBlocks.Blocks.getDeclaredNames(workspace, this.includePins_);
+        const { vars, pins } = FPBlocks.Blocks.getDeclaredNames(workspace, this.includePins_);
 
         const options = [];
         const added = new Set();
@@ -4072,7 +4072,7 @@ return Blockly.Msg;
           if (!typed || !typed.trim()) {
             return null;
           }
-          const clean = LabBlocks.Utils.sanitizeIdentifier(typed, 'miVariable');
+          const clean = FPBlocks.Utils.sanitizeIdentifier(typed, 'miVariable');
           this.extraName_ = clean;
           this.getOptions(false);
           return super.doClassValidation_(clean);
@@ -4089,7 +4089,7 @@ return Blockly.Msg;
     return FieldLabVar;
   }
 
-  LabBlocks.Blocks.registerStructureBlocks = function () {
+  FPBlocks.Blocks.registerStructureBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 
@@ -4281,17 +4281,17 @@ return Blockly.Msg;
     <!-- blocks/io.js -->
     <script>
 /**
- * LabBlocks - Bloques de Entradas y Salidas.
+ * FPBlocks - Bloques de Entradas y Salidas.
  * Incluye: lectura digital (INPUT / INPUT_PULLUP), escritura digital,
  * servomotor SG90 (PWM 50 Hz nativo) y lectura analógica (ADC1).
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
-  LabBlocks.Blocks.registerIOBlocks = function () {
+  FPBlocks.Blocks.registerIOBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 
@@ -4385,13 +4385,13 @@ return Blockly.Msg;
     <!-- blocks/control.js -->
     <script>
 /**
- * LabBlocks - Bloques de Control, Comparación, Lógica, Matemáticas y Tiempo.
+ * FPBlocks - Bloques de Control, Comparación, Lógica, Matemáticas y Tiempo.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
   const NUMERIC_LEFT_TYPES = new Set([
     'lab_elapsed_ms',
@@ -4406,7 +4406,7 @@ return Blockly.Msg;
     'lab_sensor_mpu6050',
   ]);
 
-  LabBlocks.Blocks.registerControlBlocks = function () {
+  FPBlocks.Blocks.registerControlBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 
@@ -4611,13 +4611,13 @@ return Blockly.Msg;
     <!-- blocks/serial.js -->
     <script>
 /**
- * LabBlocks - Bloques de Comunicaciones y Registro por Puerto Serie.
+ * FPBlocks - Bloques de Comunicaciones y Registro por Puerto Serie.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
   const EVENT_TAGS = [
     ['[INICIO]', '[INICIO]'],
@@ -4627,7 +4627,7 @@ return Blockly.Msg;
     ['[AVISO]', '[AVISO]'],
   ];
 
-  LabBlocks.Blocks.registerSerialBlocks = function () {
+  FPBlocks.Blocks.registerSerialBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 
@@ -4738,17 +4738,17 @@ return Blockly.Msg;
     <!-- blocks/sensors.js -->
     <script>
 /**
- * LabBlocks - Bloques de Sensores y Actuadores del Taller (1º CFGM IEA).
+ * FPBlocks - Bloques de Sensores y Actuadores del Taller (1º CFGM IEA).
  * Incluye: PIR, contacto/boya, final de carrera, efecto Hall A3144, LM393,
  * Relé, Motor DC PWM, DHT22, DS18B20, JSN-SR04T, BME280, BH1750 y MPU6050.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
-  LabBlocks.Blocks.registerSensorBlocks = function () {
+  FPBlocks.Blocks.registerSensorBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 
@@ -4955,30 +4955,30 @@ return Blockly.Msg;
     <!-- blocks/toolbox.js -->
     <script>
 /**
- * LabBlocks - Tema visual tipo Scratch (Zelos) y Paleta de bloques (Toolbox JSON).
+ * FPBlocks - Tema visual tipo Scratch (Zelos) y Paleta de bloques (Toolbox JSON).
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
   /**
-   * Registra todos los bloques y crea el tema LabBlocksTheme.
+   * Registra todos los bloques y crea el tema FPBlocksTheme.
    */
-  LabBlocks.Blocks.initAll = function () {
+  FPBlocks.Blocks.initAll = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 
-    LabBlocks.Blocks.registerStructureBlocks();
-    LabBlocks.Blocks.registerIOBlocks();
-    LabBlocks.Blocks.registerControlBlocks();
-    LabBlocks.Blocks.registerSerialBlocks();
-    LabBlocks.Blocks.registerSensorBlocks();
+    FPBlocks.Blocks.registerStructureBlocks();
+    FPBlocks.Blocks.registerIOBlocks();
+    FPBlocks.Blocks.registerControlBlocks();
+    FPBlocks.Blocks.registerSerialBlocks();
+    FPBlocks.Blocks.registerSensorBlocks();
 
     const baseTheme = Blockly.Themes && Blockly.Themes.Zelos ? Blockly.Themes.Zelos : undefined;
 
-    LabBlocks.Theme = Blockly.Theme.defineTheme('LabBlocksTheme', {
+    FPBlocks.Theme = Blockly.Theme.defineTheme('FPBlocksTheme', {
       base: baseTheme,
       blockStyles: {
         lab_structure_style: {
@@ -5058,16 +5058,16 @@ return Blockly.Msg;
    * Construye la paleta JSON adaptada a los pines por defecto de la placa activa.
    * @returns {object}
    */
-  LabBlocks.Blocks.getToolboxConfig = function () {
-    const pirPin = LabBlocks.Boards.getWorkshopDefault('pir');
-    const boyaPin = LabBlocks.Boards.getWorkshopDefault('boya');
-    const relePin = LabBlocks.Boards.getWorkshopDefault('rele');
-    const servoPin = LabBlocks.Boards.getWorkshopDefault('servo');
-    const analogPin = LabBlocks.Boards.getWorkshopDefault('analog');
-    const dhtPin = LabBlocks.Boards.getWorkshopDefault('dht');
-    const trigPin = LabBlocks.Boards.getWorkshopDefault('trig');
-    const echoPin = LabBlocks.Boards.getWorkshopDefault('echo');
-    const motorPin = LabBlocks.Boards.getWorkshopDefault('motor');
+  FPBlocks.Blocks.getToolboxConfig = function () {
+    const pirPin = FPBlocks.Boards.getWorkshopDefault('pir');
+    const boyaPin = FPBlocks.Boards.getWorkshopDefault('boya');
+    const relePin = FPBlocks.Boards.getWorkshopDefault('rele');
+    const servoPin = FPBlocks.Boards.getWorkshopDefault('servo');
+    const analogPin = FPBlocks.Boards.getWorkshopDefault('analog');
+    const dhtPin = FPBlocks.Boards.getWorkshopDefault('dht');
+    const trigPin = FPBlocks.Boards.getWorkshopDefault('trig');
+    const echoPin = FPBlocks.Boards.getWorkshopDefault('echo');
+    const motorPin = FPBlocks.Boards.getWorkshopDefault('motor');
 
     return {
       kind: 'categoryToolbox',
@@ -5388,15 +5388,15 @@ return Blockly.Msg;
     <!-- generators/cpp.js -->
     <script>
 /**
- * LabBlocks - Generador de código C++ (Arduino Core ESP32 v3.x) listo para Wokwi.
+ * FPBlocks - Generador de código C++ (Arduino Core ESP32 v3.x) listo para Wokwi.
  * 1º CFGM IEA IES Justo Millan.
  * Usa PWM nativo LEDC: ledcAttach(pin, 50, 14) y ledcWrite(pin, duty) (544 us - 2400 us).
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Generators = LabBlocks.Generators || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Generators = FPBlocks.Generators || {};
 
   const ORDER = {
     ATOMIC: 0,
@@ -5413,7 +5413,7 @@ return Blockly.Msg;
   function createCppGenerator() {
     const Blockly = global.Blockly;
     const BaseGenerator = Blockly.CodeGenerator || Blockly.Generator;
-    const gen = new BaseGenerator('LabCpp');
+    const gen = new BaseGenerator('FPCpp');
     gen.INDENT = '  ';
     gen.ORDER = ORDER;
 
@@ -5453,7 +5453,7 @@ return Blockly.Msg;
     }
 
     function resolveCanonicalName(rawName, fallback) {
-      const clean = LabBlocks.Utils.sanitizeIdentifier(rawName, fallback);
+      const clean = FPBlocks.Utils.sanitizeIdentifier(rawName, fallback);
       return ctx.declaredLower.get(clean.toLowerCase()) || clean;
     }
 
@@ -5477,7 +5477,7 @@ return Blockly.Msg;
       return code;
     };
 
-    const { sanitizeIdentifier, escapeString } = LabBlocks.Utils;
+    const { sanitizeIdentifier, escapeString } = FPBlocks.Utils;
 
     // --- Estructura y variables ---
     gen.forBlock['lab_setup'] = function (block, generator) {
@@ -5855,7 +5855,7 @@ return Blockly.Msg;
 
       const lines = [];
       lines.push(`// =====================================================`);
-      lines.push(`// LabBlocks · 1º CFGM IEA IES Justo Millan`);
+      lines.push(`// FPBlocks · 1º CFGM IEA IES Justo Millan`);
       lines.push(`// Código Arduino (C++) listo para Wokwi`);
       lines.push(`// Placa: ${board.label}`);
       lines.push(`// =====================================================`);
@@ -6044,7 +6044,7 @@ return Blockly.Msg;
     return gen;
   }
 
-  LabBlocks.Generators.cpp = {
+  FPBlocks.Generators.cpp = {
     generate(workspace, board) {
       if (!this._instance) {
         this._instance = createCppGenerator();
@@ -6058,15 +6058,15 @@ return Blockly.Msg;
     <!-- generators/micropython.js -->
     <script>
 /**
- * LabBlocks - Generador de código MicroPython limpio y listo para Wokwi (`main.py`).
+ * FPBlocks - Generador de código MicroPython limpio y listo para Wokwi (`main.py`).
  * 1º CFGM IEA IES Justo Millan.
  * Usa machine.Pin, machine.PWM (freq=50, duty_u16), time.ticks_ms() / ticks_diff() y print().
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Generators = LabBlocks.Generators || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Generators = FPBlocks.Generators || {};
 
   const ORDER = {
     ATOMIC: 0,
@@ -6083,7 +6083,7 @@ return Blockly.Msg;
   function createMicroPythonGenerator() {
     const Blockly = global.Blockly;
     const BaseGenerator = Blockly.CodeGenerator || Blockly.Generator;
-    const gen = new BaseGenerator('LabMicroPython');
+    const gen = new BaseGenerator('FPMicroPython');
     gen.INDENT = '    ';
     gen.ORDER = ORDER;
 
@@ -6119,7 +6119,7 @@ return Blockly.Msg;
     }
 
     function resolveCanonicalName(rawName, fallback) {
-      const clean = LabBlocks.Utils.sanitizeIdentifier(rawName, fallback);
+      const clean = FPBlocks.Utils.sanitizeIdentifier(rawName, fallback);
       return ctx.declaredLower.get(clean.toLowerCase()) || clean;
     }
 
@@ -6189,7 +6189,7 @@ return Blockly.Msg;
       return code;
     };
 
-    const { sanitizeIdentifier, escapeString } = LabBlocks.Utils;
+    const { sanitizeIdentifier, escapeString } = FPBlocks.Utils;
 
     // --- Estructura y variables ---
     gen.forBlock['lab_setup'] = function (block, generator) {
@@ -6566,7 +6566,7 @@ return Blockly.Msg;
 
       const lines = [];
       lines.push(`# =====================================================`);
-      lines.push(`# LabBlocks · 1º CFGM IEA IES Justo Millan`);
+      lines.push(`# FPBlocks · 1º CFGM IEA IES Justo Millan`);
       lines.push(`# Código MicroPython listo para Wokwi`);
       lines.push(`# Placa: ${board.label}`);
       lines.push(`# =====================================================`);
@@ -6754,7 +6754,7 @@ return Blockly.Msg;
     return gen;
   }
 
-  LabBlocks.Generators.micropython = {
+  FPBlocks.Generators.micropython = {
     generate(workspace, board) {
       if (!this._instance) {
         this._instance = createMicroPythonGenerator();
@@ -6768,18 +6768,18 @@ return Blockly.Msg;
     <!-- examples/presets.js -->
     <script>
 /**
- * LabBlocks - Ejemplos precargados opcionales y 100% editables en el lienzo de Blockly.
+ * FPBlocks - Ejemplos precargados opcionales y 100% editables en el lienzo de Blockly.
  * 1º CFGM IEA IES Justo Millan.
  * Todas las constantes y variables se colocan ordenadas fuera (a la izquierda) de Iniciar y Bucle.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
 
   // Contraseña configurable para desbloquear las plantillas de solución docente en "Ejemplos"
   const EXAMPLES_PASSWORD = 'IEA2026';
-  const SESSION_KEY = 'labblocks_examples_unlocked';
+  const SESSION_KEY = 'fpblocks_examples_unlocked';
   let memoryUnlocked = false;
 
   function pinConst(id, name, pin, x, y) {
@@ -7569,7 +7569,7 @@ return Blockly.Msg;
     },
   ];
 
-  LabBlocks.Examples = {
+  FPBlocks.Examples = {
     PASSWORD: EXAMPLES_PASSWORD,
 
     isUnlocked() {
@@ -7608,7 +7608,7 @@ return Blockly.Msg;
     getState(id, board) {
       const preset = PRESETS.find((p) => p.id === id);
       if (!preset) return null;
-      return preset.build(board || LabBlocks.Boards.getActiveBoard());
+      return preset.build(board || FPBlocks.Boards.getActiveBoard());
     },
   };
 })(window);
@@ -7617,7 +7617,7 @@ return Blockly.Msg;
     <!-- guide/validator.js -->
     <script>
 /**
- * LabBlocks - Validador en vivo para prevenir errores comunes de 1º CFGM IEA:
+ * FPBlocks - Validador en vivo para prevenir errores comunes de 1º CFGM IEA:
  * - Redeclaración o sombreado de variables (usar "Crear variable" dentro de Iniciar/Bucle)
  * - Errores de mayúsculas/minúsculas (ej. estadoboya vs estadoBoya)
  * - Intento de modificar una constante de pin
@@ -7626,7 +7626,7 @@ return Blockly.Msg;
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
 
   function addWarning(list, block, message, level) {
     list.push({
@@ -7640,12 +7640,12 @@ return Blockly.Msg;
     }
   }
 
-  LabBlocks.Validator = {
+  FPBlocks.Validator = {
     validateWorkspace(workspace) {
       const warnings = [];
       if (!workspace) return warnings;
 
-      const { sanitizeIdentifier } = LabBlocks.Utils;
+      const { sanitizeIdentifier } = FPBlocks.Utils;
       const allBlocks = workspace.getAllBlocks(false);
 
       for (const b of allBlocks) {
@@ -7780,15 +7780,15 @@ return Blockly.Msg;
     <!-- guide/assistant.js -->
     <script>
 /**
- * LabBlocks - Asistente guiado paso a paso (1º CFGM IEA IES Justo Millan).
+ * FPBlocks - Asistente guiado paso a paso (1º CFGM IEA IES Justo Millan).
  * Detecta el estado actual del lienzo (variables, Iniciar y Bucle), marca los 6 pasos
  * básicos y orienta qué bloque añadir a continuación con explicación y resaltado visual.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Guide = LabBlocks.Guide || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Guide = FPBlocks.Guide || {};
 
   let containerEl = null;
   let visible = false; // Modo libre por defecto: el panel permanece oculto hasta abrir una práctica guiada
@@ -7933,7 +7933,7 @@ return Blockly.Msg;
    * Evalúa los 6 pasos contra el estado real de los bloques en el lienzo.
    */
   function evaluateSteps(workspace) {
-    const board = LabBlocks.Boards.getActiveBoard();
+    const board = FPBlocks.Boards.getActiveBoard();
     const defs = getStepDefinitions(board);
     if (!workspace) {
       return defs.map((d) => ({ ...d, done: false }));
@@ -8091,7 +8091,7 @@ return Blockly.Msg;
     const closeBtn = containerEl.querySelector('#btn-guide-close');
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
-        LabBlocks.Guide.Assistant.close();
+        FPBlocks.Guide.Assistant.close();
       });
     }
 
@@ -8117,8 +8117,8 @@ return Blockly.Msg;
       highlightBtn.addEventListener('click', () => {
         const stepId = highlightBtn.dataset.stepId;
         const step = steps.find((s) => s.id === stepId) || activeStep;
-        if (step && LabBlocks.UI && LabBlocks.UI.Workspace) {
-          LabBlocks.UI.Workspace.focusCategoryAndTarget(
+        if (step && FPBlocks.UI && FPBlocks.UI.Workspace) {
+          FPBlocks.UI.Workspace.focusCategoryAndTarget(
             step.categoryIndex,
             step.targetBlockType
           );
@@ -8135,7 +8135,7 @@ return Blockly.Msg;
     }
   }
 
-  LabBlocks.Guide.Assistant = {
+  FPBlocks.Guide.Assistant = {
     init(el, onLayoutChange) {
       containerEl = el;
       onLayoutChangeCallback = onLayoutChange;
@@ -8208,14 +8208,14 @@ return Blockly.Msg;
     <!-- ui/workspace.js -->
     <script>
 /**
- * LabBlocks - Gestión del lienzo de Blockly (Zelos, arranque en blanco Iniciar/Bucle,
+ * FPBlocks - Gestión del lienzo de Blockly (Zelos, arranque en blanco Iniciar/Bucle,
  * resaltado para la guía, serialización JSON y cambio de placa).
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.UI = LabBlocks.UI || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.UI = FPBlocks.UI || {};
 
   let workspace = null;
   let changeCallback = null;
@@ -8293,7 +8293,7 @@ return Blockly.Msg;
     }, 60);
   }
 
-  LabBlocks.UI.Workspace = {
+  FPBlocks.UI.Workspace = {
     init(containerEl, onWorkspaceChange) {
       const Blockly = global.Blockly;
       if (!Blockly) {
@@ -8301,11 +8301,11 @@ return Blockly.Msg;
       }
 
       changeCallback = onWorkspaceChange;
-      LabBlocks.Blocks.initAll();
+      FPBlocks.Blocks.initAll();
 
       const injectOptions = {
-        toolbox: LabBlocks.Blocks.getToolboxConfig(),
-        theme: LabBlocks.Theme,
+        toolbox: FPBlocks.Blocks.getToolboxConfig(),
+        theme: FPBlocks.Theme,
         renderer: 'zelos',
         grid: {
           spacing: 24,
@@ -8333,7 +8333,7 @@ return Blockly.Msg;
         sounds: false,
       };
 
-      if (!global.LABBLOCKS_OFFLINE_MODE) {
+      if (!global.FPBLOCKS_OFFLINE_MODE) {
         injectOptions.media = 'vendor/blockly/media/';
       }
 
@@ -8421,9 +8421,9 @@ return Blockly.Msg;
     },
 
     setBoard(boardId) {
-      LabBlocks.Boards.setActiveBoard(boardId);
+      FPBlocks.Boards.setActiveBoard(boardId);
       if (!workspace) return;
-      workspace.updateToolbox(LabBlocks.Blocks.getToolboxConfig());
+      workspace.updateToolbox(FPBlocks.Blocks.getToolboxConfig());
       refreshPinDropdowns();
       if (typeof changeCallback === 'function') {
         changeCallback(workspace);
@@ -8450,14 +8450,14 @@ return Blockly.Msg;
     <!-- ui/codePanel.js -->
     <script>
 /**
- * LabBlocks - Visor lateral de código en tiempo real (C++ Arduino y MicroPython).
+ * FPBlocks - Visor lateral de código en tiempo real (C++ Arduino y MicroPython).
  * 1º CFGM IEA IES Justo Millan.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.UI = LabBlocks.UI || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.UI = FPBlocks.UI || {};
 
   let activeLang = 'cpp'; // 'cpp' | 'micropython'
   let generatedCode = { cpp: '', micropython: '' };
@@ -8617,7 +8617,7 @@ return Blockly.Msg;
     URL.revokeObjectURL(url);
   }
 
-  LabBlocks.UI.CodePanel = {
+  FPBlocks.UI.CodePanel = {
     init() {
       els.codeOutput = document.getElementById('code-output');
       els.lineCount = document.getElementById('code-lines');
@@ -8683,14 +8683,14 @@ return Blockly.Msg;
     <!-- ui/pinModal.js -->
     <script>
 /**
- * LabBlocks - Modal "Esquema de pines" por placa (ESP32-S3 y ESP32-C6).
+ * FPBlocks - Modal "Esquema de pines" por placa (ESP32-S3 y ESP32-C6).
  * Muestra las conexiones recomendadas del taller 1º CFGM IEA IES Justo Millan y avisos de seguridad.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.UI = LabBlocks.UI || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.UI = FPBlocks.UI || {};
 
   let modalEl = null;
   let bodyEl = null;
@@ -8698,7 +8698,7 @@ return Blockly.Msg;
 
   function renderContent() {
     if (!bodyEl || !titleEl) return;
-    const board = LabBlocks.Boards.getActiveBoard();
+    const board = FPBlocks.Boards.getActiveBoard();
 
     titleEl.textContent = `Esquema de pines · ${board.label}`;
 
@@ -8764,7 +8764,7 @@ return Blockly.Msg;
     modalEl.setAttribute('aria-hidden', 'true');
   }
 
-  LabBlocks.UI.PinModal = {
+  FPBlocks.UI.PinModal = {
     init() {
       modalEl = document.getElementById('pins-modal');
       bodyEl = document.getElementById('pins-modal-body');
@@ -8804,21 +8804,21 @@ return Blockly.Msg;
     <!-- ui/tutorialModal.js -->
     <script>
 /**
- * LabBlocks - Tutorial visual bajo demanda para alumnado de 1º CFGM IEA IES Justo Millan.
+ * FPBlocks - Tutorial visual bajo demanda para alumnado de 1º CFGM IEA IES Justo Millan.
  * Frases muy cortas, bloques exactos, categoría de color y qué comprobar en Wokwi.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.UI = LabBlocks.UI || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.UI = FPBlocks.UI || {};
 
   let modalEl = null;
   let bodyEl = null;
   let activeTopicId = 'vars';
 
   function getTopics() {
-    const d = LabBlocks.Boards.getActiveBoard().workshopDefaults;
+    const d = FPBlocks.Boards.getActiveBoard().workshopDefaults;
     return [
       {
         id: 'vars',
@@ -9012,8 +9012,8 @@ return Blockly.Msg;
       openCatBtn.addEventListener('click', () => {
         const catIndex = Number(openCatBtn.dataset.catIndex);
         closeModal();
-        if (LabBlocks.UI && LabBlocks.UI.Workspace) {
-          LabBlocks.UI.Workspace.focusCategoryAndTarget(catIndex, null);
+        if (FPBlocks.UI && FPBlocks.UI.Workspace) {
+          FPBlocks.UI.Workspace.focusCategoryAndTarget(catIndex, null);
         }
       });
     }
@@ -9033,7 +9033,7 @@ return Blockly.Msg;
     modalEl.setAttribute('aria-hidden', 'true');
   }
 
-  LabBlocks.UI.TutorialModal = {
+  FPBlocks.UI.TutorialModal = {
     init() {
       modalEl = document.getElementById('tutorial-modal');
       bodyEl = document.getElementById('tutorial-modal-body');
@@ -9074,13 +9074,13 @@ return Blockly.Msg;
     <!-- app.js -->
     <script>
 /**
- * LabBlocks - Orquestador principal de la aplicación.
+ * FPBlocks - Orquestador principal de la aplicación.
  * 1º CFGM IEA IES Justo Millan.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
 
   function updateBoardBadge(board) {
     const badgeEl = document.getElementById('board-badge');
@@ -9094,15 +9094,15 @@ return Blockly.Msg;
   }
 
   function handleWorkspaceChange(workspace) {
-    const board = LabBlocks.Boards.getActiveBoard();
-    LabBlocks.UI.Workspace.refreshVariableDropdowns();
-    const warnings = LabBlocks.Validator ? LabBlocks.Validator.validateWorkspace(workspace) : [];
-    const cppCode = LabBlocks.Generators.cpp.generate(workspace, board);
-    const mpCode = LabBlocks.Generators.micropython.generate(workspace, board);
-    LabBlocks.UI.CodePanel.setWarnings(warnings);
-    LabBlocks.UI.CodePanel.update(cppCode, mpCode);
-    LabBlocks.Guide.Assistant.evaluate(workspace);
-    requestAnimationFrame(() => LabBlocks.UI.Workspace.resize());
+    const board = FPBlocks.Boards.getActiveBoard();
+    FPBlocks.UI.Workspace.refreshVariableDropdowns();
+    const warnings = FPBlocks.Validator ? FPBlocks.Validator.validateWorkspace(workspace) : [];
+    const cppCode = FPBlocks.Generators.cpp.generate(workspace, board);
+    const mpCode = FPBlocks.Generators.micropython.generate(workspace, board);
+    FPBlocks.UI.CodePanel.setWarnings(warnings);
+    FPBlocks.UI.CodePanel.update(cppCode, mpCode);
+    FPBlocks.Guide.Assistant.evaluate(workspace);
+    requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
   }
 
   function initSplitResizer() {
@@ -9135,7 +9135,7 @@ return Blockly.Msg;
       const leftPct = (leftWidth / rect.width) * 100;
       leftPane.style.flex = `0 0 ${leftPct.toFixed(2)}%`;
       rightPane.style.flex = '1 1 auto';
-      LabBlocks.UI.Workspace.resize();
+      FPBlocks.UI.Workspace.resize();
     });
 
     window.addEventListener('mouseup', () => {
@@ -9143,14 +9143,14 @@ return Blockly.Msg;
       dragging = false;
       resizer.classList.remove('is-dragging');
       document.body.classList.remove('is-resizing');
-      LabBlocks.UI.Workspace.resize();
+      FPBlocks.UI.Workspace.resize();
     });
   }
 
   function syncGuidedButtonState() {
     const btn = document.getElementById('btn-guided');
-    if (btn && LabBlocks.Guide && LabBlocks.Guide.Assistant) {
-      btn.classList.toggle('is-open', LabBlocks.Guide.Assistant.isVisible());
+    if (btn && FPBlocks.Guide && FPBlocks.Guide.Assistant) {
+      btn.classList.toggle('is-open', FPBlocks.Guide.Assistant.isVisible());
     }
   }
 
@@ -9160,8 +9160,8 @@ return Blockly.Msg;
     if (!btn || !menu) return;
 
     function renderMenu() {
-      const practices = LabBlocks.Guide.Assistant.getPractices();
-      const isVisible = LabBlocks.Guide.Assistant.isVisible();
+      const practices = FPBlocks.Guide.Assistant.getPractices();
+      const isVisible = FPBlocks.Guide.Assistant.isVisible();
       menu.innerHTML = '';
 
       practices.forEach((practice) => {
@@ -9177,7 +9177,7 @@ return Blockly.Msg;
         item.addEventListener('click', () => {
           menu.hidden = true;
           btn.setAttribute('aria-expanded', 'false');
-          LabBlocks.Guide.Assistant.open(practice.id);
+          FPBlocks.Guide.Assistant.open(practice.id);
         });
         menu.appendChild(item);
       });
@@ -9194,7 +9194,7 @@ return Blockly.Msg;
         closeItem.addEventListener('click', () => {
           menu.hidden = true;
           btn.setAttribute('aria-expanded', 'false');
-          LabBlocks.Guide.Assistant.close();
+          FPBlocks.Guide.Assistant.close();
         });
         menu.appendChild(closeItem);
       }
@@ -9233,18 +9233,18 @@ return Blockly.Msg;
     let pendingPreset = null;
 
     function loadPresetConfirmed(preset) {
-      if (LabBlocks.UI.Workspace.hasUserWork()) {
+      if (FPBlocks.UI.Workspace.hasUserWork()) {
         const ok = global.confirm(
           `¿Cargar "${preset.title}"? Se reemplazarán los bloques actuales del lienzo.`
         );
         if (!ok) return;
       }
 
-      const board = LabBlocks.Boards.getActiveBoard();
-      const state = LabBlocks.Examples.getState(preset.id, board);
+      const board = FPBlocks.Boards.getActiveBoard();
+      const state = FPBlocks.Examples.getState(preset.id, board);
       if (state) {
-        LabBlocks.Guide.Assistant.resetFocus();
-        LabBlocks.UI.Workspace.loadSerializedState(state);
+        FPBlocks.Guide.Assistant.resetFocus();
+        FPBlocks.UI.Workspace.loadSerializedState(state);
       }
     }
 
@@ -9271,8 +9271,8 @@ return Blockly.Msg;
     }
 
     function renderExamplesMenu() {
-      const presets = LabBlocks.Examples.getList();
-      const unlocked = LabBlocks.Examples.isUnlocked();
+      const presets = FPBlocks.Examples.getList();
+      const unlocked = FPBlocks.Examples.isUnlocked();
       menu.innerHTML = '';
 
       presets.forEach((preset) => {
@@ -9304,7 +9304,7 @@ return Blockly.Msg;
           menu.hidden = true;
           btn.setAttribute('aria-expanded', 'false');
 
-          if (preset.requiresPassword && !LabBlocks.Examples.isUnlocked()) {
+          if (preset.requiresPassword && !FPBlocks.Examples.isUnlocked()) {
             openPasswordModal(preset);
             return;
           }
@@ -9318,7 +9318,7 @@ return Blockly.Msg;
       pwdForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const typed = pwdInput ? pwdInput.value : '';
-        if (LabBlocks.Examples.unlock(typed)) {
+        if (FPBlocks.Examples.unlock(typed)) {
           const target = pendingPreset;
           closePasswordModal();
           renderExamplesMenu();
@@ -9373,10 +9373,10 @@ return Blockly.Msg;
 
     if (exportBtn) {
       exportBtn.addEventListener('click', () => {
-        const board = LabBlocks.Boards.getActiveBoard();
-        const workspaceState = LabBlocks.UI.Workspace.saveSerializedState();
+        const board = FPBlocks.Boards.getActiveBoard();
+        const workspaceState = FPBlocks.UI.Workspace.saveSerializedState();
         const payload = {
-          app: 'LabBlocks',
+          app: 'FPBlocks',
           course: '1º CFGM IEA IES Justo Millan',
           boardId: board.id,
           exportedAt: new Date().toISOString(),
@@ -9387,7 +9387,7 @@ return Blockly.Msg;
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `labblocks_${board.id}.json`;
+        a.download = `fpblocks_${board.id}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -9413,21 +9413,21 @@ return Blockly.Msg;
             if (!state || !state.blocks) {
               throw new Error('Formato de proyecto no válido.');
             }
-            if (LabBlocks.UI.Workspace.hasUserWork()) {
+            if (FPBlocks.UI.Workspace.hasUserWork()) {
               const ok = global.confirm(
                 '¿Abrir este archivo .json? Se reemplazarán los bloques actuales del lienzo.'
               );
               if (!ok) return;
             }
-            if (parsed.boardId && LabBlocks.Boards.getBoardById(parsed.boardId)) {
-              const board = LabBlocks.Boards.setActiveBoard(parsed.boardId);
+            if (parsed.boardId && FPBlocks.Boards.getBoardById(parsed.boardId)) {
+              const board = FPBlocks.Boards.setActiveBoard(parsed.boardId);
               if (boardSelector) boardSelector.value = board.id;
               updateBoardBadge(board);
-              LabBlocks.UI.Workspace.setBoard(board.id);
-              LabBlocks.UI.PinModal.refresh();
+              FPBlocks.UI.Workspace.setBoard(board.id);
+              FPBlocks.UI.PinModal.refresh();
             }
-            LabBlocks.Guide.Assistant.resetFocus();
-            LabBlocks.UI.Workspace.loadSerializedState(state);
+            FPBlocks.Guide.Assistant.resetFocus();
+            FPBlocks.UI.Workspace.loadSerializedState(state);
           } catch (err) {
             global.alert(`No se pudo abrir el proyecto JSON: ${err.message}`);
           }
@@ -9463,24 +9463,24 @@ return Blockly.Msg;
     // Poblar selector de placas
     if (boardSelector) {
       boardSelector.innerHTML = '';
-      LabBlocks.Boards.getAll().forEach((board) => {
+      FPBlocks.Boards.getAll().forEach((board) => {
         const opt = document.createElement('option');
         opt.value = board.id;
         opt.textContent = board.label;
         boardSelector.appendChild(opt);
       });
-      boardSelector.value = LabBlocks.Boards.getActiveBoard().id;
+      boardSelector.value = FPBlocks.Boards.getActiveBoard().id;
     }
 
-    updateBoardBadge(LabBlocks.Boards.getActiveBoard());
-    LabBlocks.UI.CodePanel.init();
-    LabBlocks.UI.PinModal.init();
-    LabBlocks.UI.TutorialModal.init();
-    LabBlocks.Guide.Assistant.init(guidePanelEl, () => {
+    updateBoardBadge(FPBlocks.Boards.getActiveBoard());
+    FPBlocks.UI.CodePanel.init();
+    FPBlocks.UI.PinModal.init();
+    FPBlocks.UI.TutorialModal.init();
+    FPBlocks.Guide.Assistant.init(guidePanelEl, () => {
       syncGuidedButtonState();
-      requestAnimationFrame(() => LabBlocks.UI.Workspace.resize());
+      requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
     });
-    LabBlocks.UI.Workspace.init(blocklyContainer, handleWorkspaceChange);
+    FPBlocks.UI.Workspace.init(blocklyContainer, handleWorkspaceChange);
     initSplitResizer();
     initGuidedPracticeMenu();
     initExamplesDropdown();
@@ -9489,29 +9489,29 @@ return Blockly.Msg;
 
     if (boardSelector) {
       boardSelector.addEventListener('change', (e) => {
-        const selected = LabBlocks.Boards.setActiveBoard(e.target.value);
+        const selected = FPBlocks.Boards.setActiveBoard(e.target.value);
         updateBoardBadge(selected);
-        LabBlocks.UI.Workspace.setBoard(selected.id);
-        LabBlocks.UI.PinModal.refresh();
-        LabBlocks.Guide.Assistant.evaluate(LabBlocks.UI.Workspace.getWorkspace());
+        FPBlocks.UI.Workspace.setBoard(selected.id);
+        FPBlocks.UI.PinModal.refresh();
+        FPBlocks.Guide.Assistant.evaluate(FPBlocks.UI.Workspace.getWorkspace());
       });
     }
 
     if (newBtn) {
       newBtn.addEventListener('click', () => {
-        if (LabBlocks.UI.Workspace.hasUserWork()) {
+        if (FPBlocks.UI.Workspace.hasUserWork()) {
           const confirmed = global.confirm(
             '¿Limpiar el lienzo y volver a empezar desde cero con "Iniciar" y "Bucle" vacíos?'
           );
           if (!confirmed) return;
         }
-        LabBlocks.Guide.Assistant.close();
-        LabBlocks.UI.Workspace.loadStarterBlocks();
+        FPBlocks.Guide.Assistant.close();
+        FPBlocks.UI.Workspace.loadStarterBlocks();
       });
     }
 
     window.addEventListener('resize', () => {
-      LabBlocks.UI.Workspace.resize();
+      FPBlocks.UI.Workspace.resize();
     });
   });
 })(window);

@@ -1,11 +1,11 @@
 /**
- * LabBlocks - Bloques de Control, Comparación, Lógica, Matemáticas y Tiempo.
+ * FPBlocks - Bloques de Control, Comparación, Lógica, Matemáticas y Tiempo.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
   const NUMERIC_LEFT_TYPES = new Set([
     'lab_elapsed_ms',
@@ -20,7 +20,7 @@
     'lab_sensor_mpu6050',
   ]);
 
-  LabBlocks.Blocks.registerControlBlocks = function () {
+  FPBlocks.Blocks.registerControlBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 

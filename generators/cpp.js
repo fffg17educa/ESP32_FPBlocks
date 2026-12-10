@@ -1,13 +1,13 @@
 /**
- * LabBlocks - Generador de código C++ (Arduino Core ESP32 v3.x) listo para Wokwi.
+ * FPBlocks - Generador de código C++ (Arduino Core ESP32 v3.x) listo para Wokwi.
  * 1º CFGM IEA IES Justo Millan.
  * Usa PWM nativo LEDC: ledcAttach(pin, 50, 14) y ledcWrite(pin, duty) (544 us - 2400 us).
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Generators = LabBlocks.Generators || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Generators = FPBlocks.Generators || {};
 
   const ORDER = {
     ATOMIC: 0,
@@ -24,7 +24,7 @@
   function createCppGenerator() {
     const Blockly = global.Blockly;
     const BaseGenerator = Blockly.CodeGenerator || Blockly.Generator;
-    const gen = new BaseGenerator('LabCpp');
+    const gen = new BaseGenerator('FPCpp');
     gen.INDENT = '  ';
     gen.ORDER = ORDER;
 
@@ -64,7 +64,7 @@
     }
 
     function resolveCanonicalName(rawName, fallback) {
-      const clean = LabBlocks.Utils.sanitizeIdentifier(rawName, fallback);
+      const clean = FPBlocks.Utils.sanitizeIdentifier(rawName, fallback);
       return ctx.declaredLower.get(clean.toLowerCase()) || clean;
     }
 
@@ -88,7 +88,7 @@
       return code;
     };
 
-    const { sanitizeIdentifier, escapeString } = LabBlocks.Utils;
+    const { sanitizeIdentifier, escapeString } = FPBlocks.Utils;
 
     // --- Estructura y variables ---
     gen.forBlock['lab_setup'] = function (block, generator) {
@@ -466,7 +466,7 @@
 
       const lines = [];
       lines.push(`// =====================================================`);
-      lines.push(`// LabBlocks · 1º CFGM IEA IES Justo Millan`);
+      lines.push(`// FPBlocks · 1º CFGM IEA IES Justo Millan`);
       lines.push(`// Código Arduino (C++) listo para Wokwi`);
       lines.push(`// Placa: ${board.label}`);
       lines.push(`// =====================================================`);
@@ -655,7 +655,7 @@
     return gen;
   }
 
-  LabBlocks.Generators.cpp = {
+  FPBlocks.Generators.cpp = {
     generate(workspace, board) {
       if (!this._instance) {
         this._instance = createCppGenerator();

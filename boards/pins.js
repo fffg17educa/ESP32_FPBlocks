@@ -1,11 +1,11 @@
 /**
- * LabBlocks - Definición de placas objetivo (ESP32-S3 y ESP32-C6) y utilidades compartidas.
+ * FPBlocks - Definición de placas objetivo (ESP32-S3 y ESP32-C6) y utilidades compartidas.
  * 1º CFGM IEA IES Justo Millan.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
 
   /**
    * Utilidades comunes para validación de identificadores y escape de cadenas.
@@ -56,7 +56,7 @@
   };
 
   /**
-   * Definiciones de placas soportadas en LabBlocks.
+   * Definiciones de placas soportadas en FPBlocks.
    */
   const BOARDS = {
     esp32s3: {
@@ -357,6 +357,6 @@
     },
   };
 
-  LabBlocks.Utils = Utils;
-  LabBlocks.Boards = Boards;
+  FPBlocks.Utils = Utils;
+  FPBlocks.Boards = Boards;
 })(window);

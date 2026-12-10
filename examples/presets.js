@@ -1,16 +1,16 @@
 /**
- * LabBlocks - Ejemplos precargados opcionales y 100% editables en el lienzo de Blockly.
+ * FPBlocks - Ejemplos precargados opcionales y 100% editables en el lienzo de Blockly.
  * 1º CFGM IEA IES Justo Millan.
  * Todas las constantes y variables se colocan ordenadas fuera (a la izquierda) de Iniciar y Bucle.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
 
   // Contraseña configurable para desbloquear las plantillas de solución docente en "Ejemplos"
   const EXAMPLES_PASSWORD = 'IEA2026';
-  const SESSION_KEY = 'labblocks_examples_unlocked';
+  const SESSION_KEY = 'fpblocks_examples_unlocked';
   let memoryUnlocked = false;
 
   function pinConst(id, name, pin, x, y) {
@@ -800,7 +800,7 @@
     },
   ];
 
-  LabBlocks.Examples = {
+  FPBlocks.Examples = {
     PASSWORD: EXAMPLES_PASSWORD,
 
     isUnlocked() {
@@ -839,7 +839,7 @@
     getState(id, board) {
       const preset = PRESETS.find((p) => p.id === id);
       if (!preset) return null;
-      return preset.build(board || LabBlocks.Boards.getActiveBoard());
+      return preset.build(board || FPBlocks.Boards.getActiveBoard());
     },
   };
 })(window);

@@ -1,15 +1,15 @@
 /**
- * LabBlocks - Bloques de Sensores y Actuadores del Taller (1º CFGM IEA).
+ * FPBlocks - Bloques de Sensores y Actuadores del Taller (1º CFGM IEA).
  * Incluye: PIR, contacto/boya, final de carrera, efecto Hall A3144, LM393,
  * Relé, Motor DC PWM, DHT22, DS18B20, JSN-SR04T, BME280, BH1750 y MPU6050.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
-  LabBlocks.Blocks.registerSensorBlocks = function () {
+  FPBlocks.Blocks.registerSensorBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 

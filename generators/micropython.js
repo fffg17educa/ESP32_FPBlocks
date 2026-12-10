@@ -1,13 +1,13 @@
 /**
- * LabBlocks - Generador de código MicroPython limpio y listo para Wokwi (`main.py`).
+ * FPBlocks - Generador de código MicroPython limpio y listo para Wokwi (`main.py`).
  * 1º CFGM IEA IES Justo Millan.
  * Usa machine.Pin, machine.PWM (freq=50, duty_u16), time.ticks_ms() / ticks_diff() y print().
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Generators = LabBlocks.Generators || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Generators = FPBlocks.Generators || {};
 
   const ORDER = {
     ATOMIC: 0,
@@ -24,7 +24,7 @@
   function createMicroPythonGenerator() {
     const Blockly = global.Blockly;
     const BaseGenerator = Blockly.CodeGenerator || Blockly.Generator;
-    const gen = new BaseGenerator('LabMicroPython');
+    const gen = new BaseGenerator('FPMicroPython');
     gen.INDENT = '    ';
     gen.ORDER = ORDER;
 
@@ -60,7 +60,7 @@
     }
 
     function resolveCanonicalName(rawName, fallback) {
-      const clean = LabBlocks.Utils.sanitizeIdentifier(rawName, fallback);
+      const clean = FPBlocks.Utils.sanitizeIdentifier(rawName, fallback);
       return ctx.declaredLower.get(clean.toLowerCase()) || clean;
     }
 
@@ -130,7 +130,7 @@
       return code;
     };
 
-    const { sanitizeIdentifier, escapeString } = LabBlocks.Utils;
+    const { sanitizeIdentifier, escapeString } = FPBlocks.Utils;
 
     // --- Estructura y variables ---
     gen.forBlock['lab_setup'] = function (block, generator) {
@@ -507,7 +507,7 @@
 
       const lines = [];
       lines.push(`# =====================================================`);
-      lines.push(`# LabBlocks · 1º CFGM IEA IES Justo Millan`);
+      lines.push(`# FPBlocks · 1º CFGM IEA IES Justo Millan`);
       lines.push(`# Código MicroPython listo para Wokwi`);
       lines.push(`# Placa: ${board.label}`);
       lines.push(`# =====================================================`);
@@ -695,7 +695,7 @@
     return gen;
   }
 
-  LabBlocks.Generators.micropython = {
+  FPBlocks.Generators.micropython = {
     generate(workspace, board) {
       if (!this._instance) {
         this._instance = createMicroPythonGenerator();

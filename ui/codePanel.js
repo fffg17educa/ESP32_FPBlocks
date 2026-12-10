@@ -1,12 +1,12 @@
 /**
- * LabBlocks - Visor lateral de código en tiempo real (C++ Arduino y MicroPython).
+ * FPBlocks - Visor lateral de código en tiempo real (C++ Arduino y MicroPython).
  * 1º CFGM IEA IES Justo Millan.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.UI = LabBlocks.UI || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.UI = FPBlocks.UI || {};
 
   let activeLang = 'cpp'; // 'cpp' | 'micropython'
   let generatedCode = { cpp: '', micropython: '' };
@@ -166,7 +166,7 @@
     URL.revokeObjectURL(url);
   }
 
-  LabBlocks.UI.CodePanel = {
+  FPBlocks.UI.CodePanel = {
     init() {
       els.codeOutput = document.getElementById('code-output');
       els.lineCount = document.getElementById('code-lines');

@@ -1,5 +1,5 @@
 /**
- * LabBlocks - Validador en vivo para prevenir errores comunes de 1º CFGM IEA:
+ * FPBlocks - Validador en vivo para prevenir errores comunes de 1º CFGM IEA:
  * - Redeclaración o sombreado de variables (usar "Crear variable" dentro de Iniciar/Bucle)
  * - Errores de mayúsculas/minúsculas (ej. estadoboya vs estadoBoya)
  * - Intento de modificar una constante de pin
@@ -8,7 +8,7 @@
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
 
   function addWarning(list, block, message, level) {
     list.push({
@@ -22,12 +22,12 @@
     }
   }
 
-  LabBlocks.Validator = {
+  FPBlocks.Validator = {
     validateWorkspace(workspace) {
       const warnings = [];
       if (!workspace) return warnings;
 
-      const { sanitizeIdentifier } = LabBlocks.Utils;
+      const { sanitizeIdentifier } = FPBlocks.Utils;
       const allBlocks = workspace.getAllBlocks(false);
 
       for (const b of allBlocks) {

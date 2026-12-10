@@ -1,4 +1,4 @@
-# LabBlocks · 1º CFGM IEA IES Justo Millán
+# FPBlocks · 1º CFGM IEA IES Justo Millán
 
 > **Versión preliminar (`v0.1.0-alpha.1`)** en desarrollo con fines docentes y formativos.
 
@@ -8,11 +8,11 @@ Permite construir programas de forma libre y generar en tiempo real código limp
 
 ---
 
-## Descarga y uso 100 % offline (`dist/LabBlocks_1CFGM_IEA.html`)
+## Descarga y uso 100 % offline (`dist/FPBlocks_1CFGM_IEA.html`)
 
 No necesitas instalar nada ni tener conexión a internet en el aula:
 
-1. Descarga el archivo único **`dist/LabBlocks_1CFGM_IEA.html`** (desde la sección **Releases** de GitHub o desde la carpeta [`dist/`](dist/LabBlocks_1CFGM_IEA.html)).
+1. Descarga el archivo único **`dist/FPBlocks_1CFGM_IEA.html`** (desde la sección **Releases** de GitHub o desde la carpeta [`dist/`](dist/FPBlocks_1CFGM_IEA.html)).
 2. Haz doble clic para abrirlo directamente en tu navegador (Chrome, Edge o Firefox) mediante `file://`, o sírvelo en local.
 3. Todo el núcleo de Google Blockly, estilos, sprites y generadores va incrustado en ese único archivo HTML.
 
@@ -38,7 +38,7 @@ Si quieres modificar el código fuente y regenerar el paquete offline:
 # Servir la versión modular en local
 python3 -m http.server 8000
 
-# Regenerar dist/LabBlocks_1CFGM_IEA.html tras editar archivos
+# Regenerar dist/FPBlocks_1CFGM_IEA.html tras editar archivos
 python3 scripts/build_dist.py
 ```
 

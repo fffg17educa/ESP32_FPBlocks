@@ -1,28 +1,28 @@
 /**
- * LabBlocks - Tema visual tipo Scratch (Zelos) y Paleta de bloques (Toolbox JSON).
+ * FPBlocks - Tema visual tipo Scratch (Zelos) y Paleta de bloques (Toolbox JSON).
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
   /**
-   * Registra todos los bloques y crea el tema LabBlocksTheme.
+   * Registra todos los bloques y crea el tema FPBlocksTheme.
    */
-  LabBlocks.Blocks.initAll = function () {
+  FPBlocks.Blocks.initAll = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 
-    LabBlocks.Blocks.registerStructureBlocks();
-    LabBlocks.Blocks.registerIOBlocks();
-    LabBlocks.Blocks.registerControlBlocks();
-    LabBlocks.Blocks.registerSerialBlocks();
-    LabBlocks.Blocks.registerSensorBlocks();
+    FPBlocks.Blocks.registerStructureBlocks();
+    FPBlocks.Blocks.registerIOBlocks();
+    FPBlocks.Blocks.registerControlBlocks();
+    FPBlocks.Blocks.registerSerialBlocks();
+    FPBlocks.Blocks.registerSensorBlocks();
 
     const baseTheme = Blockly.Themes && Blockly.Themes.Zelos ? Blockly.Themes.Zelos : undefined;
 
-    LabBlocks.Theme = Blockly.Theme.defineTheme('LabBlocksTheme', {
+    FPBlocks.Theme = Blockly.Theme.defineTheme('FPBlocksTheme', {
       base: baseTheme,
       blockStyles: {
         lab_structure_style: {
@@ -102,16 +102,16 @@
    * Construye la paleta JSON adaptada a los pines por defecto de la placa activa.
    * @returns {object}
    */
-  LabBlocks.Blocks.getToolboxConfig = function () {
-    const pirPin = LabBlocks.Boards.getWorkshopDefault('pir');
-    const boyaPin = LabBlocks.Boards.getWorkshopDefault('boya');
-    const relePin = LabBlocks.Boards.getWorkshopDefault('rele');
-    const servoPin = LabBlocks.Boards.getWorkshopDefault('servo');
-    const analogPin = LabBlocks.Boards.getWorkshopDefault('analog');
-    const dhtPin = LabBlocks.Boards.getWorkshopDefault('dht');
-    const trigPin = LabBlocks.Boards.getWorkshopDefault('trig');
-    const echoPin = LabBlocks.Boards.getWorkshopDefault('echo');
-    const motorPin = LabBlocks.Boards.getWorkshopDefault('motor');
+  FPBlocks.Blocks.getToolboxConfig = function () {
+    const pirPin = FPBlocks.Boards.getWorkshopDefault('pir');
+    const boyaPin = FPBlocks.Boards.getWorkshopDefault('boya');
+    const relePin = FPBlocks.Boards.getWorkshopDefault('rele');
+    const servoPin = FPBlocks.Boards.getWorkshopDefault('servo');
+    const analogPin = FPBlocks.Boards.getWorkshopDefault('analog');
+    const dhtPin = FPBlocks.Boards.getWorkshopDefault('dht');
+    const trigPin = FPBlocks.Boards.getWorkshopDefault('trig');
+    const echoPin = FPBlocks.Boards.getWorkshopDefault('echo');
+    const motorPin = FPBlocks.Boards.getWorkshopDefault('motor');
 
     return {
       kind: 'categoryToolbox',

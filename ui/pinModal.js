@@ -1,12 +1,12 @@
 /**
- * LabBlocks - Modal "Esquema de pines" por placa (ESP32-S3 y ESP32-C6).
+ * FPBlocks - Modal "Esquema de pines" por placa (ESP32-S3 y ESP32-C6).
  * Muestra las conexiones recomendadas del taller 1º CFGM IEA IES Justo Millan y avisos de seguridad.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.UI = LabBlocks.UI || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.UI = FPBlocks.UI || {};
 
   let modalEl = null;
   let bodyEl = null;
@@ -14,7 +14,7 @@
 
   function renderContent() {
     if (!bodyEl || !titleEl) return;
-    const board = LabBlocks.Boards.getActiveBoard();
+    const board = FPBlocks.Boards.getActiveBoard();
 
     titleEl.textContent = `Esquema de pines · ${board.label}`;
 
@@ -80,7 +80,7 @@
     modalEl.setAttribute('aria-hidden', 'true');
   }
 
-  LabBlocks.UI.PinModal = {
+  FPBlocks.UI.PinModal = {
     init() {
       modalEl = document.getElementById('pins-modal');
       bodyEl = document.getElementById('pins-modal-body');

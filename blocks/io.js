@@ -1,15 +1,15 @@
 /**
- * LabBlocks - Bloques de Entradas y Salidas.
+ * FPBlocks - Bloques de Entradas y Salidas.
  * Incluye: lectura digital (INPUT / INPUT_PULLUP), escritura digital,
  * servomotor SG90 (PWM 50 Hz nativo) y lectura analógica (ADC1).
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
-  LabBlocks.Blocks.registerIOBlocks = function () {
+  FPBlocks.Blocks.registerIOBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 

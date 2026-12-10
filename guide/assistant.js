@@ -1,13 +1,13 @@
 /**
- * LabBlocks - Asistente guiado paso a paso (1º CFGM IEA IES Justo Millan).
+ * FPBlocks - Asistente guiado paso a paso (1º CFGM IEA IES Justo Millan).
  * Detecta el estado actual del lienzo (variables, Iniciar y Bucle), marca los 6 pasos
  * básicos y orienta qué bloque añadir a continuación con explicación y resaltado visual.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Guide = LabBlocks.Guide || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Guide = FPBlocks.Guide || {};
 
   let containerEl = null;
   let visible = false; // Modo libre por defecto: el panel permanece oculto hasta abrir una práctica guiada
@@ -152,7 +152,7 @@
    * Evalúa los 6 pasos contra el estado real de los bloques en el lienzo.
    */
   function evaluateSteps(workspace) {
-    const board = LabBlocks.Boards.getActiveBoard();
+    const board = FPBlocks.Boards.getActiveBoard();
     const defs = getStepDefinitions(board);
     if (!workspace) {
       return defs.map((d) => ({ ...d, done: false }));
@@ -310,7 +310,7 @@
     const closeBtn = containerEl.querySelector('#btn-guide-close');
     if (closeBtn) {
       closeBtn.addEventListener('click', () => {
-        LabBlocks.Guide.Assistant.close();
+        FPBlocks.Guide.Assistant.close();
       });
     }
 
@@ -336,8 +336,8 @@
       highlightBtn.addEventListener('click', () => {
         const stepId = highlightBtn.dataset.stepId;
         const step = steps.find((s) => s.id === stepId) || activeStep;
-        if (step && LabBlocks.UI && LabBlocks.UI.Workspace) {
-          LabBlocks.UI.Workspace.focusCategoryAndTarget(
+        if (step && FPBlocks.UI && FPBlocks.UI.Workspace) {
+          FPBlocks.UI.Workspace.focusCategoryAndTarget(
             step.categoryIndex,
             step.targetBlockType
           );
@@ -354,7 +354,7 @@
     }
   }
 
-  LabBlocks.Guide.Assistant = {
+  FPBlocks.Guide.Assistant = {
     init(el, onLayoutChange) {
       containerEl = el;
       onLayoutChangeCallback = onLayoutChange;

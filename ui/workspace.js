@@ -1,12 +1,12 @@
 /**
- * LabBlocks - Gestión del lienzo de Blockly (Zelos, arranque en blanco Iniciar/Bucle,
+ * FPBlocks - Gestión del lienzo de Blockly (Zelos, arranque en blanco Iniciar/Bucle,
  * resaltado para la guía, serialización JSON y cambio de placa).
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.UI = LabBlocks.UI || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.UI = FPBlocks.UI || {};
 
   let workspace = null;
   let changeCallback = null;
@@ -84,7 +84,7 @@
     }, 60);
   }
 
-  LabBlocks.UI.Workspace = {
+  FPBlocks.UI.Workspace = {
     init(containerEl, onWorkspaceChange) {
       const Blockly = global.Blockly;
       if (!Blockly) {
@@ -92,11 +92,11 @@
       }
 
       changeCallback = onWorkspaceChange;
-      LabBlocks.Blocks.initAll();
+      FPBlocks.Blocks.initAll();
 
       const injectOptions = {
-        toolbox: LabBlocks.Blocks.getToolboxConfig(),
-        theme: LabBlocks.Theme,
+        toolbox: FPBlocks.Blocks.getToolboxConfig(),
+        theme: FPBlocks.Theme,
         renderer: 'zelos',
         grid: {
           spacing: 24,
@@ -124,7 +124,7 @@
         sounds: false,
       };
 
-      if (!global.LABBLOCKS_OFFLINE_MODE) {
+      if (!global.FPBLOCKS_OFFLINE_MODE) {
         injectOptions.media = 'vendor/blockly/media/';
       }
 
@@ -212,9 +212,9 @@
     },
 
     setBoard(boardId) {
-      LabBlocks.Boards.setActiveBoard(boardId);
+      FPBlocks.Boards.setActiveBoard(boardId);
       if (!workspace) return;
-      workspace.updateToolbox(LabBlocks.Blocks.getToolboxConfig());
+      workspace.updateToolbox(FPBlocks.Blocks.getToolboxConfig());
       refreshPinDropdowns();
       if (typeof changeCallback === 'function') {
         changeCallback(workspace);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Empaquetador 100 % offline para LabBlocks (1º CFGM IEA - IES Justo Millán).
-Genera dist/LabBlocks_1CFGM_IEA.html incrustando CSS, Google Blockly local,
+Empaquetador 100 % offline para FPBlocks (1º CFGM IEA - IES Justo Millán).
+Genera dist/FPBlocks_1CFGM_IEA.html incrustando CSS, Google Blockly local,
 sprites en base64 y todos los módulos JS en orden estricto de dependencia.
 """
 
@@ -16,7 +16,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 INDEX_PATH = ROOT_DIR / "index.html"
 CSS_PATH = ROOT_DIR / "css" / "styles.css"
 SPRITE_PATH = ROOT_DIR / "vendor" / "blockly" / "media" / "sprites.png"
-DIST_PATH = ROOT_DIR / "dist" / "LabBlocks_1CFGM_IEA.html"
+DIST_PATH = ROOT_DIR / "dist" / "FPBlocks_1CFGM_IEA.html"
 
 # Orden estricto de carga de scripts (debe coincidir con index.html)
 JS_ORDER = [
@@ -136,7 +136,7 @@ def build() -> Path:
     )
     # Limpiar comentarios de carga de scripts en head
     html = re.sub(r"\s*<!--\s*Google Blockly[^>]*-->", "", html)
-    html = re.sub(r"\s*<!--\s*Módulos de LabBlocks[^>]*-->", "", html)
+    html = re.sub(r"\s*<!--\s*Módulos de FPBlocks[^>]*-->", "", html)
 
     style_block = f"    <style>\n{css}\n    </style>\n  </head>"
     if "</head>" not in html:
@@ -144,7 +144,7 @@ def build() -> Path:
     html = html.replace("</head>", style_block, 1)
 
     script_tags = [
-        "    <script>\n      window.LABBLOCKS_OFFLINE_MODE = true;\n    </script>"
+        "    <script>\n      window.FPBLOCKS_OFFLINE_MODE = true;\n    </script>"
     ]
     for rel_path in JS_ORDER:
         js_content = read_text(ROOT_DIR / rel_path)

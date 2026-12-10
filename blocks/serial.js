@@ -1,11 +1,11 @@
 /**
- * LabBlocks - Bloques de Comunicaciones y Registro por Puerto Serie.
+ * FPBlocks - Bloques de Comunicaciones y Registro por Puerto Serie.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
-  LabBlocks.Blocks = LabBlocks.Blocks || {};
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.Blocks = FPBlocks.Blocks || {};
 
   const EVENT_TAGS = [
     ['[INICIO]', '[INICIO]'],
@@ -15,7 +15,7 @@
     ['[AVISO]', '[AVISO]'],
   ];
 
-  LabBlocks.Blocks.registerSerialBlocks = function () {
+  FPBlocks.Blocks.registerSerialBlocks = function () {
     const Blockly = global.Blockly;
     if (!Blockly) return;
 

@@ -1,11 +1,11 @@
 /**
- * LabBlocks - Orquestador principal de la aplicación.
+ * FPBlocks - Orquestador principal de la aplicación.
  * 1º CFGM IEA IES Justo Millan.
  */
 (function (global) {
   'use strict';
 
-  const LabBlocks = (global.LabBlocks = global.LabBlocks || {});
+  const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
 
   function updateBoardBadge(board) {
     const badgeEl = document.getElementById('board-badge');
@@ -19,15 +19,15 @@
   }
 
   function handleWorkspaceChange(workspace) {
-    const board = LabBlocks.Boards.getActiveBoard();
-    LabBlocks.UI.Workspace.refreshVariableDropdowns();
-    const warnings = LabBlocks.Validator ? LabBlocks.Validator.validateWorkspace(workspace) : [];
-    const cppCode = LabBlocks.Generators.cpp.generate(workspace, board);
-    const mpCode = LabBlocks.Generators.micropython.generate(workspace, board);
-    LabBlocks.UI.CodePanel.setWarnings(warnings);
-    LabBlocks.UI.CodePanel.update(cppCode, mpCode);
-    LabBlocks.Guide.Assistant.evaluate(workspace);
-    requestAnimationFrame(() => LabBlocks.UI.Workspace.resize());
+    const board = FPBlocks.Boards.getActiveBoard();
+    FPBlocks.UI.Workspace.refreshVariableDropdowns();
+    const warnings = FPBlocks.Validator ? FPBlocks.Validator.validateWorkspace(workspace) : [];
+    const cppCode = FPBlocks.Generators.cpp.generate(workspace, board);
+    const mpCode = FPBlocks.Generators.micropython.generate(workspace, board);
+    FPBlocks.UI.CodePanel.setWarnings(warnings);
+    FPBlocks.UI.CodePanel.update(cppCode, mpCode);
+    FPBlocks.Guide.Assistant.evaluate(workspace);
+    requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
   }
 
   function initSplitResizer() {
@@ -60,7 +60,7 @@
       const leftPct = (leftWidth / rect.width) * 100;
       leftPane.style.flex = `0 0 ${leftPct.toFixed(2)}%`;
       rightPane.style.flex = '1 1 auto';
-      LabBlocks.UI.Workspace.resize();
+      FPBlocks.UI.Workspace.resize();
     });
 
     window.addEventListener('mouseup', () => {
@@ -68,14 +68,14 @@
       dragging = false;
       resizer.classList.remove('is-dragging');
       document.body.classList.remove('is-resizing');
-      LabBlocks.UI.Workspace.resize();
+      FPBlocks.UI.Workspace.resize();
     });
   }
 
   function syncGuidedButtonState() {
     const btn = document.getElementById('btn-guided');
-    if (btn && LabBlocks.Guide && LabBlocks.Guide.Assistant) {
-      btn.classList.toggle('is-open', LabBlocks.Guide.Assistant.isVisible());
+    if (btn && FPBlocks.Guide && FPBlocks.Guide.Assistant) {
+      btn.classList.toggle('is-open', FPBlocks.Guide.Assistant.isVisible());
     }
   }
 
@@ -85,8 +85,8 @@
     if (!btn || !menu) return;
 
     function renderMenu() {
-      const practices = LabBlocks.Guide.Assistant.getPractices();
-      const isVisible = LabBlocks.Guide.Assistant.isVisible();
+      const practices = FPBlocks.Guide.Assistant.getPractices();
+      const isVisible = FPBlocks.Guide.Assistant.isVisible();
       menu.innerHTML = '';
 
       practices.forEach((practice) => {
@@ -102,7 +102,7 @@
         item.addEventListener('click', () => {
           menu.hidden = true;
           btn.setAttribute('aria-expanded', 'false');
-          LabBlocks.Guide.Assistant.open(practice.id);
+          FPBlocks.Guide.Assistant.open(practice.id);
         });
         menu.appendChild(item);
       });
@@ -119,7 +119,7 @@
         closeItem.addEventListener('click', () => {
           menu.hidden = true;
           btn.setAttribute('aria-expanded', 'false');
-          LabBlocks.Guide.Assistant.close();
+          FPBlocks.Guide.Assistant.close();
         });
         menu.appendChild(closeItem);
       }
@@ -158,18 +158,18 @@
     let pendingPreset = null;
 
     function loadPresetConfirmed(preset) {
-      if (LabBlocks.UI.Workspace.hasUserWork()) {
+      if (FPBlocks.UI.Workspace.hasUserWork()) {
         const ok = global.confirm(
           `¿Cargar "${preset.title}"? Se reemplazarán los bloques actuales del lienzo.`
         );
         if (!ok) return;
       }
 
-      const board = LabBlocks.Boards.getActiveBoard();
-      const state = LabBlocks.Examples.getState(preset.id, board);
+      const board = FPBlocks.Boards.getActiveBoard();
+      const state = FPBlocks.Examples.getState(preset.id, board);
       if (state) {
-        LabBlocks.Guide.Assistant.resetFocus();
-        LabBlocks.UI.Workspace.loadSerializedState(state);
+        FPBlocks.Guide.Assistant.resetFocus();
+        FPBlocks.UI.Workspace.loadSerializedState(state);
       }
     }
 
@@ -196,8 +196,8 @@
     }
 
     function renderExamplesMenu() {
-      const presets = LabBlocks.Examples.getList();
-      const unlocked = LabBlocks.Examples.isUnlocked();
+      const presets = FPBlocks.Examples.getList();
+      const unlocked = FPBlocks.Examples.isUnlocked();
       menu.innerHTML = '';
 
       presets.forEach((preset) => {
@@ -229,7 +229,7 @@
           menu.hidden = true;
           btn.setAttribute('aria-expanded', 'false');
 
-          if (preset.requiresPassword && !LabBlocks.Examples.isUnlocked()) {
+          if (preset.requiresPassword && !FPBlocks.Examples.isUnlocked()) {
             openPasswordModal(preset);
             return;
           }
@@ -243,7 +243,7 @@
       pwdForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const typed = pwdInput ? pwdInput.value : '';
-        if (LabBlocks.Examples.unlock(typed)) {
+        if (FPBlocks.Examples.unlock(typed)) {
           const target = pendingPreset;
           closePasswordModal();
           renderExamplesMenu();
@@ -298,10 +298,10 @@
 
     if (exportBtn) {
       exportBtn.addEventListener('click', () => {
-        const board = LabBlocks.Boards.getActiveBoard();
-        const workspaceState = LabBlocks.UI.Workspace.saveSerializedState();
+        const board = FPBlocks.Boards.getActiveBoard();
+        const workspaceState = FPBlocks.UI.Workspace.saveSerializedState();
         const payload = {
-          app: 'LabBlocks',
+          app: 'FPBlocks',
           course: '1º CFGM IEA IES Justo Millan',
           boardId: board.id,
           exportedAt: new Date().toISOString(),
@@ -312,7 +312,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `labblocks_${board.id}.json`;
+        a.download = `fpblocks_${board.id}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -338,21 +338,21 @@
             if (!state || !state.blocks) {
               throw new Error('Formato de proyecto no válido.');
             }
-            if (LabBlocks.UI.Workspace.hasUserWork()) {
+            if (FPBlocks.UI.Workspace.hasUserWork()) {
               const ok = global.confirm(
                 '¿Abrir este archivo .json? Se reemplazarán los bloques actuales del lienzo.'
               );
               if (!ok) return;
             }
-            if (parsed.boardId && LabBlocks.Boards.getBoardById(parsed.boardId)) {
-              const board = LabBlocks.Boards.setActiveBoard(parsed.boardId);
+            if (parsed.boardId && FPBlocks.Boards.getBoardById(parsed.boardId)) {
+              const board = FPBlocks.Boards.setActiveBoard(parsed.boardId);
               if (boardSelector) boardSelector.value = board.id;
               updateBoardBadge(board);
-              LabBlocks.UI.Workspace.setBoard(board.id);
-              LabBlocks.UI.PinModal.refresh();
+              FPBlocks.UI.Workspace.setBoard(board.id);
+              FPBlocks.UI.PinModal.refresh();
             }
-            LabBlocks.Guide.Assistant.resetFocus();
-            LabBlocks.UI.Workspace.loadSerializedState(state);
+            FPBlocks.Guide.Assistant.resetFocus();
+            FPBlocks.UI.Workspace.loadSerializedState(state);
           } catch (err) {
             global.alert(`No se pudo abrir el proyecto JSON: ${err.message}`);
           }
@@ -388,24 +388,24 @@
     // Poblar selector de placas
     if (boardSelector) {
       boardSelector.innerHTML = '';
-      LabBlocks.Boards.getAll().forEach((board) => {
+      FPBlocks.Boards.getAll().forEach((board) => {
         const opt = document.createElement('option');
         opt.value = board.id;
         opt.textContent = board.label;
         boardSelector.appendChild(opt);
       });
-      boardSelector.value = LabBlocks.Boards.getActiveBoard().id;
+      boardSelector.value = FPBlocks.Boards.getActiveBoard().id;
     }
 
-    updateBoardBadge(LabBlocks.Boards.getActiveBoard());
-    LabBlocks.UI.CodePanel.init();
-    LabBlocks.UI.PinModal.init();
-    LabBlocks.UI.TutorialModal.init();
-    LabBlocks.Guide.Assistant.init(guidePanelEl, () => {
+    updateBoardBadge(FPBlocks.Boards.getActiveBoard());
+    FPBlocks.UI.CodePanel.init();
+    FPBlocks.UI.PinModal.init();
+    FPBlocks.UI.TutorialModal.init();
+    FPBlocks.Guide.Assistant.init(guidePanelEl, () => {
       syncGuidedButtonState();
-      requestAnimationFrame(() => LabBlocks.UI.Workspace.resize());
+      requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
     });
-    LabBlocks.UI.Workspace.init(blocklyContainer, handleWorkspaceChange);
+    FPBlocks.UI.Workspace.init(blocklyContainer, handleWorkspaceChange);
     initSplitResizer();
     initGuidedPracticeMenu();
     initExamplesDropdown();
@@ -414,29 +414,29 @@
 
     if (boardSelector) {
       boardSelector.addEventListener('change', (e) => {
-        const selected = LabBlocks.Boards.setActiveBoard(e.target.value);
+        const selected = FPBlocks.Boards.setActiveBoard(e.target.value);
         updateBoardBadge(selected);
-        LabBlocks.UI.Workspace.setBoard(selected.id);
-        LabBlocks.UI.PinModal.refresh();
-        LabBlocks.Guide.Assistant.evaluate(LabBlocks.UI.Workspace.getWorkspace());
+        FPBlocks.UI.Workspace.setBoard(selected.id);
+        FPBlocks.UI.PinModal.refresh();
+        FPBlocks.Guide.Assistant.evaluate(FPBlocks.UI.Workspace.getWorkspace());
       });
     }
 
     if (newBtn) {
       newBtn.addEventListener('click', () => {
-        if (LabBlocks.UI.Workspace.hasUserWork()) {
+        if (FPBlocks.UI.Workspace.hasUserWork()) {
           const confirmed = global.confirm(
             '¿Limpiar el lienzo y volver a empezar desde cero con "Iniciar" y "Bucle" vacíos?'
           );
           if (!confirmed) return;
         }
-        LabBlocks.Guide.Assistant.close();
-        LabBlocks.UI.Workspace.loadStarterBlocks();
+        FPBlocks.Guide.Assistant.close();
+        FPBlocks.UI.Workspace.loadStarterBlocks();
       });
     }
 
     window.addEventListener('resize', () => {
-      LabBlocks.UI.Workspace.resize();
+      FPBlocks.UI.Workspace.resize();
     });
   });
 })(window);
