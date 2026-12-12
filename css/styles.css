@@ -1389,9 +1389,39 @@ body.is-resizing {
 }
 
 /* Ajustes visuales para Blockly */
+.blockly-div,
+.blockly-div .blocklySvg,
+.blockly-div .blocklyMainBackground {
+  touch-action: none;
+}
+
 .blocklyToolboxDiv {
   border-right: 1px solid var(--border-light);
   padding: 8px 4px;
+}
+
+.blocklyToolboxDiv[layout='h'] {
+  border-right: none;
+  border-bottom: 1px solid var(--border-light);
+  padding: 4px 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blocklyToolboxDiv[layout='h'] .blocklyToolboxContents {
+  flex-wrap: nowrap !important;
+}
+
+.blocklyToolboxDiv[layout='h'] .blocklyTreeRow {
+  height: 30px !important;
+  line-height: 30px !important;
+  margin: 2px 4px !important;
+  padding: 0 8px !important;
+  white-space: nowrap;
+}
+
+.blocklyToolboxDiv[layout='h'] .blocklyTreeLabel {
+  font-size: 0.74rem !important;
 }
 
 .blocklyTreeRow {
@@ -1421,31 +1451,36 @@ body.is-resizing {
 @media (max-width: 900px) {
   html,
   body {
-    overflow-y: auto;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
     overflow-x: clip;
   }
 
   .split-layout {
+    flex: 1 1 auto;
+    min-height: 0;
     flex-direction: column;
-    height: auto;
-    min-height: calc(100vh - 88px);
-    min-height: calc(100dvh - 88px);
+    overflow: hidden;
   }
 
   .mobile-code-toggle {
     display: inline-flex;
+    background: #1e293b;
+    border-color: #60a5fa;
+    color: #f8fafc;
   }
 
   .workspace-pane {
-    flex: none;
-    height: 60vh;
-    height: 60dvh;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
     min-width: 0;
   }
 
-  .workspace-pane.is-expanded {
-    height: 76vh;
-    height: 76dvh;
+  .guide-panel {
+    max-height: 36dvh;
+    overflow-y: auto;
   }
 
   .guide-columns {
@@ -1457,39 +1492,71 @@ body.is-resizing {
   }
 
   .code-pane {
-    flex: none;
-    height: 46vh;
-    height: 46dvh;
+    display: none;
+  }
+
+  body.mobile-view-code .workspace-pane {
+    display: none;
+  }
+
+  body.mobile-view-code .code-pane {
+    display: flex;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
     min-width: 0;
     border-left: none;
     border-top: 1px solid var(--border-dark);
-  }
-
-  .code-pane.is-mobile-collapsed {
-    display: none;
   }
 }
 
 @media (max-width: 540px) {
   .topbar {
-    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px
-      max(10px, env(safe-area-inset-left));
-    gap: 8px;
+    min-height: 0;
+    padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 4px
+      max(8px, env(safe-area-inset-left));
+    gap: 5px;
+  }
+
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+
+  .brand-text h1 {
+    font-size: 0.96rem;
   }
 
   .btn {
-    padding: 4px 9px;
-    font-size: 0.74rem;
+    min-height: 28px;
+    padding: 3px 7px;
+    font-size: 0.72rem;
   }
 
   .board-select {
-    font-size: 0.76rem;
-    padding: 4px 8px;
+    min-height: 28px;
+    font-size: 0.73rem;
+    padding: 3px 7px;
   }
 
   .dropdown-menu {
-    left: auto;
-    right: 0;
+    position: fixed;
+    top: auto;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    max-height: 62dvh;
+    overflow-y: auto;
+  }
+
+  .app-footer {
+    min-height: 0;
+    font-size: 0.65rem;
+    padding: 4px max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+    gap: 4px 8px;
   }
 }
 

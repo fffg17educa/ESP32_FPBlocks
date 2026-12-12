@@ -6,7 +6,7 @@
   'use strict';
 
   const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
-  FPBlocks.APP_VERSION = 'v0.1.0-alpha.2';
+  FPBlocks.APP_VERSION = 'v0.1.0-alpha.3';
   FPBlocks.STATE_SCHEMA_VERSION = 1;
 
   const STORAGE_KEY = 'esp32_fpblocks_app_v1';
@@ -272,15 +272,19 @@
 
   function initMobileCodeToggle() {
     const toggleBtn = document.getElementById('btn-toggle-code');
-    const codePane = document.getElementById('code-pane');
-    const workspacePane = document.getElementById('workspace-pane');
-    if (!toggleBtn || !codePane || !workspacePane) return;
+    if (!toggleBtn) return;
+
+    function syncToggleButton() {
+      const showingCode = document.body.classList.contains('mobile-view-code');
+      toggleBtn.setAttribute('aria-expanded', showingCode ? 'true' : 'false');
+      toggleBtn.textContent = showingCode ? '🧱 Ver bloques' : '💻 Ver código';
+    }
+
+    syncToggleButton();
 
     toggleBtn.addEventListener('click', () => {
-      const collapsed = codePane.classList.toggle('is-mobile-collapsed');
-      workspacePane.classList.toggle('is-expanded', collapsed);
-      toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      toggleBtn.textContent = collapsed ? 'Código ▸' : 'Código ▾';
+      document.body.classList.toggle('mobile-view-code');
+      syncToggleButton();
       requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
     });
   }
@@ -771,7 +775,7 @@
     }
 
     window.addEventListener('resize', () => {
-      FPBlocks.UI.Workspace.resize();
+      FPBlocks.UI.Workspace.syncResponsiveLayout();
     });
   });
 })(window);

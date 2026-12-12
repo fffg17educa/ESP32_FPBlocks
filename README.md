@@ -1,6 +1,6 @@
 # FPBlocks · 1º CFGM IEA IES Justo Millán
 
-> **Versión preliminar (`v0.1.0-alpha.2`)** en desarrollo con fines docentes y formativos.
+> **Versión preliminar (`v0.1.0-alpha.3`)** en desarrollo con fines docentes y formativos.
 
 Aplicación web educativa de programación visual por bloques (basada en **Google Blockly**, estilo Scratch) pensada para alumnado de **1º CFGM de Instalaciones Eléctricas y Automáticas (IEA)** del **IES Justo Millán**, compatible con **ESP32-S3 (`ESP32-S3-DevKitC-1`)** y **ESP32-C6 (`ESP32-C6-WROOM-1`)**.
 

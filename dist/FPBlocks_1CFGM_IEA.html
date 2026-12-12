@@ -1404,9 +1404,39 @@ body.is-resizing {
 }
 
 /* Ajustes visuales para Blockly */
+.blockly-div,
+.blockly-div .blocklySvg,
+.blockly-div .blocklyMainBackground {
+  touch-action: none;
+}
+
 .blocklyToolboxDiv {
   border-right: 1px solid var(--border-light);
   padding: 8px 4px;
+}
+
+.blocklyToolboxDiv[layout='h'] {
+  border-right: none;
+  border-bottom: 1px solid var(--border-light);
+  padding: 4px 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blocklyToolboxDiv[layout='h'] .blocklyToolboxContents {
+  flex-wrap: nowrap !important;
+}
+
+.blocklyToolboxDiv[layout='h'] .blocklyTreeRow {
+  height: 30px !important;
+  line-height: 30px !important;
+  margin: 2px 4px !important;
+  padding: 0 8px !important;
+  white-space: nowrap;
+}
+
+.blocklyToolboxDiv[layout='h'] .blocklyTreeLabel {
+  font-size: 0.74rem !important;
 }
 
 .blocklyTreeRow {
@@ -1436,31 +1466,36 @@ body.is-resizing {
 @media (max-width: 900px) {
   html,
   body {
-    overflow-y: auto;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
     overflow-x: clip;
   }
 
   .split-layout {
+    flex: 1 1 auto;
+    min-height: 0;
     flex-direction: column;
-    height: auto;
-    min-height: calc(100vh - 88px);
-    min-height: calc(100dvh - 88px);
+    overflow: hidden;
   }
 
   .mobile-code-toggle {
     display: inline-flex;
+    background: #1e293b;
+    border-color: #60a5fa;
+    color: #f8fafc;
   }
 
   .workspace-pane {
-    flex: none;
-    height: 60vh;
-    height: 60dvh;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
     min-width: 0;
   }
 
-  .workspace-pane.is-expanded {
-    height: 76vh;
-    height: 76dvh;
+  .guide-panel {
+    max-height: 36dvh;
+    overflow-y: auto;
   }
 
   .guide-columns {
@@ -1472,39 +1507,71 @@ body.is-resizing {
   }
 
   .code-pane {
-    flex: none;
-    height: 46vh;
-    height: 46dvh;
+    display: none;
+  }
+
+  body.mobile-view-code .workspace-pane {
+    display: none;
+  }
+
+  body.mobile-view-code .code-pane {
+    display: flex;
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
     min-width: 0;
     border-left: none;
     border-top: 1px solid var(--border-dark);
-  }
-
-  .code-pane.is-mobile-collapsed {
-    display: none;
   }
 }
 
 @media (max-width: 540px) {
   .topbar {
-    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px
-      max(10px, env(safe-area-inset-left));
-    gap: 8px;
+    min-height: 0;
+    padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 4px
+      max(8px, env(safe-area-inset-left));
+    gap: 5px;
+  }
+
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+  }
+
+  .brand-text h1 {
+    font-size: 0.96rem;
   }
 
   .btn {
-    padding: 4px 9px;
-    font-size: 0.74rem;
+    min-height: 28px;
+    padding: 3px 7px;
+    font-size: 0.72rem;
   }
 
   .board-select {
-    font-size: 0.76rem;
-    padding: 4px 8px;
+    min-height: 28px;
+    font-size: 0.73rem;
+    padding: 3px 7px;
   }
 
   .dropdown-menu {
-    left: auto;
-    right: 0;
+    position: fixed;
+    top: auto;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    max-height: 62dvh;
+    overflow-y: auto;
+  }
+
+  .app-footer {
+    min-height: 0;
+    font-size: 0.65rem;
+    padding: 4px max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+    gap: 4px 8px;
   }
 }
 
@@ -1549,7 +1616,7 @@ body.is-resizing {
         <span class="brand-logo" aria-hidden="true">⚡</span>
         <div class="brand-text">
           <h1>FPBlocks</h1>
-          <span id="app-version-pill" class="version-pill">v0.1.0-alpha.2</span>
+          <span id="app-version-pill" class="version-pill">v0.1.0-alpha.3</span>
         </div>
       </div>
 
@@ -1614,10 +1681,10 @@ body.is-resizing {
           id="btn-toggle-code"
           type="button"
           class="btn btn-ghost mobile-code-toggle"
-          aria-expanded="true"
+          aria-expanded="false"
           aria-controls="code-pane"
         >
-          Código ▾
+          💻 Ver código
         </button>
       </div>
     </header>
@@ -1702,7 +1769,7 @@ body.is-resizing {
 
     <footer class="app-footer" role="contentinfo">
       <span class="footer-meta">
-        <strong id="footer-version">FPBlocks v0.1.0-alpha.2</strong> · 1º CFGM IEA · IES Justo Millán · Uso docente y formativo
+        <strong id="footer-version">FPBlocks v0.1.0-alpha.3</strong> · 1º CFGM IEA · IES Justo Millán · Uso docente y formativo
       </span>
       <div class="footer-right">
         <span>
@@ -8619,9 +8686,34 @@ return Blockly.Msg;
   FPBlocks.UI = FPBlocks.UI || {};
 
   let workspace = null;
+  let containerRef = null;
   let changeCallback = null;
   let debounceTimer = null;
   let highlightTimer = null;
+  let resizeLayoutTimer = null;
+  let currentHorizontalLayout = false;
+  let currentDarkTheme = false;
+
+  function isCompactMobile() {
+    return global.innerWidth <= 768;
+  }
+
+  function getAdaptiveStartScale() {
+    if (global.innerWidth <= 540) return 0.62;
+    if (global.innerWidth <= 900) return 0.74;
+    return 0.95;
+  }
+
+  function applyGridStroke(isDark) {
+    if (!workspace) return;
+    const gridColor = isDark ? '#2A3441' : '#E2E8F0';
+    const svg = typeof workspace.getParentSvg === 'function' ? workspace.getParentSvg() : null;
+    if (svg) {
+      svg.querySelectorAll('pattern[id*="blocklyGridPattern"] line').forEach((lineEl) => {
+        lineEl.setAttribute('stroke', gridColor);
+      });
+    }
+  }
 
   function getStarterWorkspaceState() {
     return {
@@ -8694,6 +8786,64 @@ return Blockly.Msg;
     }, 60);
   }
 
+  function injectWorkspace(containerEl, initialState) {
+    const Blockly = global.Blockly;
+    currentHorizontalLayout = isCompactMobile();
+
+    const injectOptions = {
+      toolbox: FPBlocks.Blocks.getToolboxConfig(),
+      horizontalLayout: currentHorizontalLayout,
+      toolboxPosition: 'start',
+      theme: currentDarkTheme && FPBlocks.DarkTheme ? FPBlocks.DarkTheme : FPBlocks.Theme,
+      renderer: 'zelos',
+      grid: {
+        spacing: 24,
+        length: 3,
+        colour: currentDarkTheme ? '#2A3441' : '#E2E8F0',
+        snap: true,
+      },
+      zoom: {
+        controls: true,
+        wheel: true,
+        pinch: true,
+        startScale: getAdaptiveStartScale(),
+        maxScale: 1.8,
+        minScale: 0.35,
+        scaleSpeed: 1.15,
+      },
+      move: {
+        scrollbars: {
+          horizontal: true,
+          vertical: true,
+        },
+        drag: true,
+        wheel: false,
+      },
+      trashcan: true,
+      sounds: false,
+    };
+
+    if (!global.FPBLOCKS_OFFLINE_MODE) {
+      injectOptions.media = './vendor/blockly/media/';
+    }
+
+    workspace = Blockly.inject(containerEl, injectOptions);
+
+    if (initialState && initialState.blocks) {
+      FPBlocks.UI.Workspace.loadSerializedState(initialState);
+    } else {
+      FPBlocks.UI.Workspace.loadStarterBlocks();
+    }
+
+    workspace.addChangeListener((event) => {
+      if (event.isUiEvent) return;
+      scheduleUpdate();
+    });
+
+    applyGridStroke(currentDarkTheme);
+    return workspace;
+  }
+
   FPBlocks.UI.Workspace = {
     init(containerEl, onWorkspaceChange, initialState) {
       const Blockly = global.Blockly;
@@ -8701,57 +8851,11 @@ return Blockly.Msg;
         throw new Error('Google Blockly no se ha cargado correctamente.');
       }
 
+      containerRef = containerEl;
       changeCallback = onWorkspaceChange;
       FPBlocks.Blocks.initAll();
 
-      const injectOptions = {
-        toolbox: FPBlocks.Blocks.getToolboxConfig(),
-        theme: FPBlocks.Theme,
-        renderer: 'zelos',
-        grid: {
-          spacing: 24,
-          length: 3,
-          colour: '#E2E8F0',
-          snap: true,
-        },
-        zoom: {
-          controls: true,
-          wheel: true,
-          startScale: 0.95,
-          maxScale: 1.8,
-          minScale: 0.45,
-          scaleSpeed: 1.15,
-        },
-        move: {
-          scrollbars: {
-            horizontal: true,
-            vertical: true,
-          },
-          drag: true,
-          wheel: false,
-        },
-        trashcan: true,
-        sounds: false,
-      };
-
-      if (!global.FPBLOCKS_OFFLINE_MODE) {
-        injectOptions.media = './vendor/blockly/media/';
-      }
-
-      workspace = Blockly.inject(containerEl, injectOptions);
-
-      if (initialState && initialState.blocks) {
-        this.loadSerializedState(initialState);
-      } else {
-        this.loadStarterBlocks();
-      }
-
-      workspace.addChangeListener((event) => {
-        if (event.isUiEvent) return;
-        scheduleUpdate();
-      });
-
-      return workspace;
+      return injectWorkspace(containerEl, initialState);
     },
 
     loadStarterBlocks() {
@@ -8840,18 +8944,30 @@ return Blockly.Msg;
     },
 
     setDarkTheme(isDark) {
+      currentDarkTheme = Boolean(isDark);
       if (!workspace) return;
-      const targetTheme = isDark && FPBlocks.DarkTheme ? FPBlocks.DarkTheme : FPBlocks.Theme;
+      const targetTheme = currentDarkTheme && FPBlocks.DarkTheme ? FPBlocks.DarkTheme : FPBlocks.Theme;
       if (targetTheme && typeof workspace.setTheme === 'function') {
         workspace.setTheme(targetTheme);
       }
-      const gridColor = isDark ? '#2A3441' : '#E2E8F0';
-      const svg = typeof workspace.getParentSvg === 'function' ? workspace.getParentSvg() : null;
-      if (svg) {
-        svg.querySelectorAll('pattern[id*="blocklyGridPattern"] line').forEach((lineEl) => {
-          lineEl.setAttribute('stroke', gridColor);
-        });
+      applyGridStroke(currentDarkTheme);
+    },
+
+    syncResponsiveLayout() {
+      if (!containerRef || !workspace) return;
+      if (resizeLayoutTimer) {
+        clearTimeout(resizeLayoutTimer);
       }
+      resizeLayoutTimer = setTimeout(() => {
+        if (!containerRef || !workspace) return;
+        const shouldUseHorizontal = isCompactMobile();
+        if (shouldUseHorizontal !== currentHorizontalLayout) {
+          const saved = this.saveSerializedState();
+          workspace.dispose();
+          injectWorkspace(containerRef, saved);
+        }
+        this.resize();
+      }, 180);
     },
 
     resize() {
@@ -9585,7 +9701,7 @@ return Blockly.Msg;
   'use strict';
 
   const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
-  FPBlocks.APP_VERSION = 'v0.1.0-alpha.2';
+  FPBlocks.APP_VERSION = 'v0.1.0-alpha.3';
   FPBlocks.STATE_SCHEMA_VERSION = 1;
 
   const STORAGE_KEY = 'esp32_fpblocks_app_v1';
@@ -9851,15 +9967,19 @@ return Blockly.Msg;
 
   function initMobileCodeToggle() {
     const toggleBtn = document.getElementById('btn-toggle-code');
-    const codePane = document.getElementById('code-pane');
-    const workspacePane = document.getElementById('workspace-pane');
-    if (!toggleBtn || !codePane || !workspacePane) return;
+    if (!toggleBtn) return;
+
+    function syncToggleButton() {
+      const showingCode = document.body.classList.contains('mobile-view-code');
+      toggleBtn.setAttribute('aria-expanded', showingCode ? 'true' : 'false');
+      toggleBtn.textContent = showingCode ? '🧱 Ver bloques' : '💻 Ver código';
+    }
+
+    syncToggleButton();
 
     toggleBtn.addEventListener('click', () => {
-      const collapsed = codePane.classList.toggle('is-mobile-collapsed');
-      workspacePane.classList.toggle('is-expanded', collapsed);
-      toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      toggleBtn.textContent = collapsed ? 'Código ▸' : 'Código ▾';
+      document.body.classList.toggle('mobile-view-code');
+      syncToggleButton();
       requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
     });
   }
@@ -10350,7 +10470,7 @@ return Blockly.Msg;
     }
 
     window.addEventListener('resize', () => {
-      FPBlocks.UI.Workspace.resize();
+      FPBlocks.UI.Workspace.syncResponsiveLayout();
     });
   });
 })(window);

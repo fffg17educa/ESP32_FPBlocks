@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'esp32-fpblocks-';
-const CACHE_VERSION = 'v0.1.0-alpha.2';
+const CACHE_VERSION = 'v0.1.0-alpha.3';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const CORE_ASSETS = [
