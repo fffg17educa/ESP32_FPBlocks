@@ -1,0 +1,35 @@
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
+
+/css/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/boards/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/blocks/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/generators/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/examples/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/guide/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ui/*.js
+  Cache-Control: public, max-age=0, must-revalidate

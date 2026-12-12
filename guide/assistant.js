@@ -195,7 +195,7 @@
 
     if (!visible) {
       containerEl.hidden = true;
-      containerEl.innerHTML = '';
+      containerEl.replaceChildren();
       return;
     }
 
@@ -224,6 +224,7 @@
               type="button"
               class="guide-step ${step.done ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}"
               data-step-id="${step.id}"
+              ${isCurrent ? 'aria-current="step"' : ''}
               title="${step.shortDesc}"
             >
               <span class="guide-step-check" aria-hidden="true">${step.done ? '✓' : step.number}</span>
@@ -387,6 +388,10 @@
 
     isVisible() {
       return Boolean(visible);
+    },
+
+    getActivePracticeId() {
+      return activePracticeId;
     },
 
     evaluate(workspace) {

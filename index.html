@@ -2,48 +2,59 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="author" content="fffg17educa" />
     <meta name="license" content="CC BY-NC-SA 4.0" />
-    <title>FPBlocks · 1º CFGM IEA IES Justo Millan (ESP32-S3 y ESP32-C6)</title>
-    <link rel="stylesheet" href="css/styles.css" />
+    <meta name="theme-color" content="#16365C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FPBlocks" />
+    <title>FPBlocks · 1º CFGM IEA IES Justo Millán (ESP32-S3 y ESP32-C6)</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./css/styles.css" />
 
     <!-- Google Blockly v11.2.2 local (100 % offline) -->
-    <script defer src="vendor/blockly/blockly_compressed.js"></script>
-    <script defer src="vendor/blockly/msg/es.js"></script>
+    <script defer src="./vendor/blockly/blockly_compressed.js"></script>
+    <script defer src="./vendor/blockly/msg/es.js"></script>
 
     <!-- Módulos de FPBlocks en orden de dependencia -->
-    <script defer src="boards/pins.js"></script>
-    <script defer src="blocks/structure.js"></script>
-    <script defer src="blocks/io.js"></script>
-    <script defer src="blocks/control.js"></script>
-    <script defer src="blocks/serial.js"></script>
-    <script defer src="blocks/sensors.js"></script>
-    <script defer src="blocks/toolbox.js"></script>
-    <script defer src="generators/cpp.js"></script>
-    <script defer src="generators/micropython.js"></script>
-    <script defer src="examples/presets.js"></script>
-    <script defer src="guide/validator.js"></script>
-    <script defer src="guide/assistant.js"></script>
-    <script defer src="ui/workspace.js"></script>
-    <script defer src="ui/codePanel.js"></script>
-    <script defer src="ui/pinModal.js"></script>
-    <script defer src="ui/tutorialModal.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="./boards/pins.js"></script>
+    <script defer src="./blocks/structure.js"></script>
+    <script defer src="./blocks/io.js"></script>
+    <script defer src="./blocks/control.js"></script>
+    <script defer src="./blocks/serial.js"></script>
+    <script defer src="./blocks/sensors.js"></script>
+    <script defer src="./blocks/toolbox.js"></script>
+    <script defer src="./generators/cpp.js"></script>
+    <script defer src="./generators/micropython.js"></script>
+    <script defer src="./examples/presets.js"></script>
+    <script defer src="./guide/validator.js"></script>
+    <script defer src="./guide/assistant.js"></script>
+    <script defer src="./ui/workspace.js"></script>
+    <script defer src="./ui/codePanel.js"></script>
+    <script defer src="./ui/pinModal.js"></script>
+    <script defer src="./ui/tutorialModal.js"></script>
+    <script defer src="./app.js"></script>
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
     <header class="topbar">
       <div class="brand">
         <span class="brand-logo" aria-hidden="true">⚡</span>
         <div class="brand-text">
           <h1>FPBlocks</h1>
-          <span class="brand-tag">1º CFGM IEA IES Justo Millan</span>
+          <span id="app-version-pill" class="version-pill">v0.1.0-alpha.2</span>
         </div>
       </div>
 
       <div class="board-controls">
         <label for="board-selector" class="board-label">Placa</label>
-        <select id="board-selector" class="board-select" aria-label="Seleccionar placa ESP32"></select>
+        <select id="board-selector" class="board-select"></select>
         <span id="board-badge" class="board-badge">Dual-Core LX7 · 3.3V</span>
         <button id="btn-pins" type="button" class="btn btn-ghost" title="Ver esquema rápido de pines">
           📌 Esquema de pines
@@ -62,6 +73,7 @@
             class="btn btn-guided"
             aria-haspopup="true"
             aria-expanded="false"
+            aria-controls="guided-menu"
             title="Abrir o cerrar una práctica guiada opcional"
           >
             🎯 Práctica guiada ▾
@@ -76,6 +88,7 @@
             class="btn btn-accent"
             aria-haspopup="true"
             aria-expanded="false"
+            aria-controls="examples-menu"
             title="Cargar un ejemplo editable en el lienzo"
           >
             Ejemplos ▾
@@ -93,11 +106,30 @@
         <button id="btn-import-json" type="button" class="btn btn-ghost" title="Abrir proyecto desde archivo .json">
           Abrir .json
         </button>
+        <label for="input-import-json" class="sr-only">Abrir proyecto JSON desde archivo</label>
         <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+
+        <button
+          id="btn-toggle-code"
+          type="button"
+          class="btn btn-ghost mobile-code-toggle"
+          aria-expanded="true"
+          aria-controls="code-pane"
+        >
+          Código ▾
+        </button>
       </div>
     </header>
 
-    <main id="split-layout" class="split-layout">
+    <div id="pwa-update-banner" class="pwa-update-banner" role="status" aria-live="polite" hidden>
+      <span class="pwa-update-text">Hay una nueva versión de FPBlocks lista para usar.</span>
+      <div class="pwa-update-actions">
+        <button id="btn-pwa-update" type="button" class="btn btn-primary">Actualizar ahora</button>
+        <button id="btn-pwa-dismiss" type="button" class="btn btn-ghost">Más tarde</button>
+      </div>
+    </div>
+
+    <main id="main-content" class="split-layout" tabindex="-1">
       <section id="workspace-pane" class="workspace-pane" aria-label="Guía y lienzo de bloques">
         <section id="guide-panel" class="guide-panel" aria-label="Práctica guiada" hidden></section>
         <div id="blockly-div" class="blockly-div"></div>
@@ -116,20 +148,24 @@
         <div class="code-toolbar">
           <div class="code-tabs" role="tablist" aria-label="Lenguaje de salida">
             <button
+              id="tab-lang-cpp"
               type="button"
               class="code-tab is-active"
               data-lang="cpp"
               role="tab"
               aria-selected="true"
+              aria-controls="code-tabpanel"
             >
               C++ (Arduino)
             </button>
             <button
+              id="tab-lang-micropython"
               type="button"
               class="code-tab"
               data-lang="micropython"
               role="tab"
               aria-selected="false"
+              aria-controls="code-tabpanel"
             >
               MicroPython
             </button>
@@ -150,34 +186,42 @@
           <span id="wokwi-hint" class="wokwi-hint">Pégalo en sketch.ino (Wokwi Arduino ESP32)</span>
         </div>
 
-        <div id="code-warnings" class="code-warnings" hidden></div>
+        <div id="code-warnings" class="code-warnings" role="alert" aria-live="polite" hidden></div>
 
-        <div class="code-scroll">
+        <div id="code-tabpanel" class="code-scroll" role="tabpanel" aria-labelledby="tab-lang-cpp" tabindex="0">
           <pre class="code-pre"><code id="code-output"></code></pre>
         </div>
 
-        <footer class="code-footer">
+        <div class="code-footer">
           <span>Placa: <strong id="footer-board">ESP32-S3-DevKitC-1</strong></span>
           <span id="code-lines">0 líneas</span>
-        </footer>
+        </div>
       </aside>
     </main>
 
-    <footer class="app-footer">
-      <span>
-        <strong>FPBlocks v0.1.0-alpha.1</strong> · Versión preliminar con fines docentes y formativos
+    <footer class="app-footer" role="contentinfo">
+      <span class="footer-meta">
+        <strong id="footer-version">FPBlocks v0.1.0-alpha.2</strong> · 1º CFGM IEA · IES Justo Millán · Uso docente y formativo
       </span>
-      <span>
-        Autoría: <strong>fffg17educa</strong> ·
-        <a
-          href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Licencia CC BY-NC-SA 4.0
-        </a>
-      </span>
+      <div class="footer-right">
+        <span>
+          Autoría: <strong>fffg17educa</strong> ·
+          <a
+            href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Licencia CC BY-NC-SA 4.0
+          </a>
+        </span>
+        <button id="btn-theme-toggle" type="button" class="btn-theme-toggle" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-label">Modo oscuro</span>
+        </button>
+      </div>
     </footer>
+
+    <div id="app-status-live" class="sr-only" role="status" aria-live="polite"></div>
 
     <!-- Modal Esquema de pines -->
     <div id="pins-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pins-modal-title" hidden>
@@ -196,7 +240,7 @@
     <div id="tutorial-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title" hidden>
       <div class="modal-dialog modal-dialog-wide">
         <div class="modal-header">
-          <h2 id="tutorial-modal-title">📖 Tutorial rápido · 1º CFGM IEA IES Justo Millan</h2>
+          <h2 id="tutorial-modal-title">📖 Tutorial rápido · 1º CFGM IEA IES Justo Millán</h2>
           <button id="btn-tutorial-close" type="button" class="modal-close" aria-label="Cerrar tutorial">
             ✕
           </button>
@@ -225,11 +269,13 @@
             id="input-examples-password"
             type="password"
             class="password-input"
-            autocomplete="off"
+            autocomplete="current-password"
             placeholder="Escribe la clave..."
             required
           />
-          <p id="password-error" class="form-error" hidden>Contraseña incorrecta. Inténtalo de nuevo.</p>
+          <p id="password-error" class="form-error" role="alert" aria-live="polite" hidden>
+            Contraseña incorrecta. Inténtalo de nuevo.
+          </p>
           <div class="modal-footer">
             <button id="btn-password-cancel" type="button" class="btn btn-secondary">Cancelar</button>
             <button id="btn-password-submit" type="submit" class="btn btn-primary">Desbloquear y cargar</button>

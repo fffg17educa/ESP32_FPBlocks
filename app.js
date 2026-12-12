@@ -1,11 +1,133 @@
 /**
  * FPBlocks - Orquestador principal de la aplicación.
- * 1º CFGM IEA IES Justo Millan.
+ * 1º CFGM IEA IES Justo Millán.
  */
 (function (global) {
   'use strict';
 
   const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.APP_VERSION = 'v0.1.0-alpha.2';
+  FPBlocks.STATE_SCHEMA_VERSION = 1;
+
+  const STORAGE_KEY = 'esp32_fpblocks_app_v1';
+  const THEME_STORAGE_KEY = 'esp32_fpblocks_theme_v1';
+
+  let saveTimer = null;
+  let isBootstrapping = false;
+
+  function announceStatus(message) {
+    const liveEl = document.getElementById('app-status-live');
+    if (!liveEl) return;
+    liveEl.textContent = '';
+    requestAnimationFrame(() => {
+      liveEl.textContent = String(message || '');
+    });
+  }
+
+  FPBlocks.announceStatus = announceStatus;
+
+  function getDefaultAppState() {
+    return {
+      appVersion: FPBlocks.APP_VERSION,
+      schemaVersion: FPBlocks.STATE_SCHEMA_VERSION,
+      boardId: 'esp32s3',
+      activeLang: 'cpp',
+      guideOpen: false,
+      guidePracticeId: 'p302',
+      workspace: null,
+    };
+  }
+
+  /**
+   * Migra de forma no destructiva estados guardados en localStorage o archivos .json
+   * exportados en versiones previas (aunque falten appVersion o schemaVersion).
+   */
+  function migrateState(raw) {
+    const base = getDefaultAppState();
+    if (!raw || typeof raw !== 'object') {
+      return base;
+    }
+
+    const workspaceState =
+      raw.workspace && typeof raw.workspace === 'object' && raw.workspace.blocks
+        ? raw.workspace
+        : raw.blocks && typeof raw.blocks === 'object'
+        ? raw
+        : null;
+
+    const boardId =
+      typeof raw.boardId === 'string' && FPBlocks.Boards && FPBlocks.Boards.getBoardById(raw.boardId)
+        ? raw.boardId
+        : base.boardId;
+
+    const activeLang = raw.activeLang === 'micropython' ? 'micropython' : base.activeLang;
+    const guideOpen = Boolean(raw.guideOpen);
+    const guidePracticeId =
+      typeof raw.guidePracticeId === 'string' && raw.guidePracticeId ? raw.guidePracticeId : base.guidePracticeId;
+
+    return {
+      ...base,
+      boardId,
+      activeLang,
+      guideOpen,
+      guidePracticeId,
+      workspace: workspaceState,
+    };
+  }
+
+  function readSavedState() {
+    try {
+      if (!global.localStorage) return null;
+      const rawText = global.localStorage.getItem(STORAGE_KEY);
+      if (!rawText) return null;
+      return migrateState(JSON.parse(rawText));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function persistAppStateNow() {
+    if (isBootstrapping) return;
+    try {
+      if (!global.localStorage || !FPBlocks.UI || !FPBlocks.UI.Workspace) return;
+      const board = FPBlocks.Boards.getActiveBoard();
+      const workspaceState = FPBlocks.UI.Workspace.saveSerializedState();
+      if (!workspaceState || !workspaceState.blocks) return;
+
+      const payload = {
+        app: 'FPBlocks',
+        appVersion: FPBlocks.APP_VERSION,
+        schemaVersion: FPBlocks.STATE_SCHEMA_VERSION,
+        boardId: board ? board.id : 'esp32s3',
+        activeLang: FPBlocks.UI.CodePanel ? FPBlocks.UI.CodePanel.getActiveLang() : 'cpp',
+        guideOpen: FPBlocks.Guide && FPBlocks.Guide.Assistant ? FPBlocks.Guide.Assistant.isVisible() : false,
+        guidePracticeId:
+          FPBlocks.Guide && FPBlocks.Guide.Assistant ? FPBlocks.Guide.Assistant.getActivePracticeId() : 'p302',
+        savedAt: new Date().toISOString(),
+        workspace: workspaceState,
+      };
+      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (_) {
+      // Ignorar si el navegador restringe almacenamiento local
+    }
+  }
+
+  function schedulePersistAppState() {
+    if (isBootstrapping) return;
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(persistAppStateNow, 180);
+  }
+
+  function syncVersionLabels() {
+    const pill = document.getElementById('app-version-pill');
+    const footerVersion = document.getElementById('footer-version');
+    if (pill) {
+      pill.textContent = FPBlocks.APP_VERSION;
+    }
+    if (footerVersion) {
+      footerVersion.textContent = `FPBlocks ${FPBlocks.APP_VERSION}`;
+    }
+  }
 
   function updateBoardBadge(board) {
     const badgeEl = document.getElementById('board-badge');
@@ -27,12 +149,145 @@
     FPBlocks.UI.CodePanel.setWarnings(warnings);
     FPBlocks.UI.CodePanel.update(cppCode, mpCode);
     FPBlocks.Guide.Assistant.evaluate(workspace);
+    schedulePersistAppState();
     requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
+  }
+
+  function initTheme() {
+    const toggleBtn = document.getElementById('btn-theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    let savedTheme = 'light';
+    try {
+      if (global.localStorage && global.localStorage.getItem(THEME_STORAGE_KEY) === 'dark') {
+        savedTheme = 'dark';
+      }
+    } catch (_) {
+      savedTheme = 'light';
+    }
+
+    function applyTheme(theme, persist) {
+      const isDark = theme === 'dark';
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDark ? '#161B22' : '#16365C');
+      }
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        const iconEl = toggleBtn.querySelector('.theme-toggle-icon');
+        const labelEl = toggleBtn.querySelector('.theme-toggle-label');
+        if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+        if (labelEl) labelEl.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+      }
+      if (FPBlocks.UI && FPBlocks.UI.Workspace && typeof FPBlocks.UI.Workspace.setDarkTheme === 'function') {
+        FPBlocks.UI.Workspace.setDarkTheme(isDark);
+      }
+      if (persist) {
+        try {
+          if (global.localStorage) {
+            global.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+          }
+        } catch (_) {
+          // Ignorar si localStorage no está disponible
+        }
+      }
+    }
+
+    applyTheme(savedTheme, false);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const currentlyDark = document.documentElement.dataset.theme === 'dark';
+        const nextTheme = currentlyDark ? 'light' : 'dark';
+        applyTheme(nextTheme, true);
+        announceStatus(nextTheme === 'dark' ? 'Modo oscuro activado.' : 'Modo claro activado.');
+      });
+    }
+  }
+
+  function initPwa() {
+    if (global.FPBLOCKS_OFFLINE_MODE) return;
+    if (!('serviceWorker' in navigator)) return;
+
+    const { protocol, hostname } = global.location;
+    const isAllowedOrigin =
+      protocol === 'https:' || hostname === 'localhost' || hostname === '127.0.0.1';
+    if (!isAllowedOrigin) return;
+
+    const banner = document.getElementById('pwa-update-banner');
+    const updateBtn = document.getElementById('btn-pwa-update');
+    const dismissBtn = document.getElementById('btn-pwa-dismiss');
+    let waitingWorker = null;
+    let refreshing = false;
+
+    function showUpdateBanner(worker) {
+      waitingWorker = worker;
+      if (banner) {
+        banner.hidden = false;
+      }
+    }
+
+    if (dismissBtn && banner) {
+      dismissBtn.addEventListener('click', () => {
+        banner.hidden = true;
+      });
+    }
+
+    if (updateBtn) {
+      updateBtn.addEventListener('click', () => {
+        if (waitingWorker) {
+          updateBtn.disabled = true;
+          waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        }
+      });
+    }
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      global.location.reload();
+    });
+
+    navigator.serviceWorker
+      .register('./sw.js', { scope: './', updateViaCache: 'none' })
+      .then((reg) => {
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          showUpdateBanner(reg.waiting);
+        }
+
+        reg.addEventListener('updatefound', () => {
+          const installing = reg.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', () => {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+              showUpdateBanner(installing);
+            }
+          });
+        });
+      })
+      .catch(() => {
+        // Ignorar fallo de registro SW sin interrumpir la app
+      });
+  }
+
+  function initMobileCodeToggle() {
+    const toggleBtn = document.getElementById('btn-toggle-code');
+    const codePane = document.getElementById('code-pane');
+    const workspacePane = document.getElementById('workspace-pane');
+    if (!toggleBtn || !codePane || !workspacePane) return;
+
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = codePane.classList.toggle('is-mobile-collapsed');
+      workspacePane.classList.toggle('is-expanded', collapsed);
+      toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      toggleBtn.textContent = collapsed ? 'Código ▸' : 'Código ▾';
+      requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
+    });
   }
 
   function initSplitResizer() {
     const resizer = document.getElementById('split-resizer');
-    const layout = document.getElementById('split-layout');
+    const layout = document.getElementById('main-content');
     const leftPane = document.getElementById('workspace-pane');
     const rightPane = document.getElementById('code-pane');
     if (!resizer || !layout || !leftPane || !rightPane) return;
@@ -84,10 +339,17 @@
     const menu = document.getElementById('guided-menu');
     if (!btn || !menu) return;
 
+    function closeMenu(restoreFocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) btn.focus();
+    }
+
     function renderMenu() {
       const practices = FPBlocks.Guide.Assistant.getPractices();
       const isVisible = FPBlocks.Guide.Assistant.isVisible();
-      menu.innerHTML = '';
+      menu.replaceChildren();
 
       practices.forEach((practice) => {
         const item = document.createElement('button');
@@ -100,8 +362,7 @@
           <span class="dropdown-item-desc">${practice.description}</span>
         `;
         item.addEventListener('click', () => {
-          menu.hidden = true;
-          btn.setAttribute('aria-expanded', 'false');
+          closeMenu(false);
           FPBlocks.Guide.Assistant.open(practice.id);
         });
         menu.appendChild(item);
@@ -117,8 +378,7 @@
           <span class="dropdown-item-desc">Oculta el panel de pasos para trabajar libremente.</span>
         `;
         closeItem.addEventListener('click', () => {
-          menu.hidden = true;
-          btn.setAttribute('aria-expanded', 'false');
+          closeMenu(false);
           FPBlocks.Guide.Assistant.close();
         });
         menu.appendChild(closeItem);
@@ -137,8 +397,13 @@
 
     document.addEventListener('click', (e) => {
       if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) {
-        menu.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
+        closeMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        closeMenu(true);
       }
     });
   }
@@ -156,6 +421,14 @@
     if (!btn || !menu) return;
 
     let pendingPreset = null;
+    let lastFocusedEl = null;
+
+    function closeExamplesMenu(restoreFocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) btn.focus();
+    }
 
     function loadPresetConfirmed(preset) {
       if (FPBlocks.UI.Workspace.hasUserWork()) {
@@ -170,35 +443,47 @@
       if (state) {
         FPBlocks.Guide.Assistant.resetFocus();
         FPBlocks.UI.Workspace.loadSerializedState(state);
+        announceStatus(`Ejemplo cargado: ${preset.title}`);
       }
     }
 
-    function closePasswordModal() {
+    function clearPasswordValidation() {
+      if (pwdError) pwdError.hidden = true;
+      if (pwdInput) {
+        pwdInput.removeAttribute('aria-invalid');
+        pwdInput.classList.remove('field-invalid');
+      }
+    }
+
+    function closePasswordModal(restoreFocus = true) {
       if (!pwdModal) return;
       pwdModal.hidden = true;
-      pwdModal.setAttribute('aria-hidden', 'true');
       pendingPreset = null;
-      if (pwdError) pwdError.hidden = true;
+      clearPasswordValidation();
       if (pwdInput) pwdInput.value = '';
+      if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
     }
 
     function openPasswordModal(preset) {
       if (!pwdModal || !pwdInput) return;
+      lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : btn;
       pendingPreset = preset;
       if (pwdTargetName) {
         pwdTargetName.textContent = preset.title;
       }
-      if (pwdError) pwdError.hidden = true;
+      clearPasswordValidation();
       pwdInput.value = '';
       pwdModal.hidden = false;
-      pwdModal.setAttribute('aria-hidden', 'false');
       requestAnimationFrame(() => pwdInput.focus());
     }
 
     function renderExamplesMenu() {
       const presets = FPBlocks.Examples.getList();
       const unlocked = FPBlocks.Examples.isUnlocked();
-      menu.innerHTML = '';
+      menu.replaceChildren();
 
       presets.forEach((preset) => {
         const item = document.createElement('button');
@@ -226,8 +511,7 @@
           <span class="dropdown-item-desc">${preset.description}</span>
         `;
         item.addEventListener('click', () => {
-          menu.hidden = true;
-          btn.setAttribute('aria-expanded', 'false');
+          closeExamplesMenu(false);
 
           if (preset.requiresPassword && !FPBlocks.Examples.isUnlocked()) {
             openPasswordModal(preset);
@@ -239,13 +523,17 @@
       });
     }
 
+    if (pwdInput) {
+      pwdInput.addEventListener('input', clearPasswordValidation);
+    }
+
     if (pwdForm) {
       pwdForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const typed = pwdInput ? pwdInput.value : '';
         if (FPBlocks.Examples.unlock(typed)) {
           const target = pendingPreset;
-          closePasswordModal();
+          closePasswordModal(false);
           renderExamplesMenu();
           if (target) {
             loadPresetConfirmed(target);
@@ -253,6 +541,8 @@
         } else {
           if (pwdError) pwdError.hidden = false;
           if (pwdInput) {
+            pwdInput.setAttribute('aria-invalid', 'true');
+            pwdInput.classList.add('field-invalid');
             pwdInput.focus();
             pwdInput.select();
           }
@@ -260,16 +550,20 @@
       });
     }
 
-    if (pwdCloseBtn) pwdCloseBtn.addEventListener('click', closePasswordModal);
-    if (pwdCancelBtn) pwdCancelBtn.addEventListener('click', closePasswordModal);
+    if (pwdCloseBtn) pwdCloseBtn.addEventListener('click', () => closePasswordModal(true));
+    if (pwdCancelBtn) pwdCancelBtn.addEventListener('click', () => closePasswordModal(true));
     if (pwdModal) {
       pwdModal.addEventListener('click', (e) => {
-        if (e.target === pwdModal) closePasswordModal();
+        if (e.target === pwdModal) closePasswordModal(true);
       });
     }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && pwdModal && !pwdModal.hidden) {
-        closePasswordModal();
+      if (e.key === 'Escape') {
+        if (pwdModal && !pwdModal.hidden) {
+          closePasswordModal(true);
+        } else if (!menu.hidden) {
+          closeExamplesMenu(true);
+        }
       }
     });
 
@@ -285,8 +579,7 @@
 
     document.addEventListener('click', (e) => {
       if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) {
-        menu.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
+        closeExamplesMenu(false);
       }
     });
   }
@@ -302,8 +595,11 @@
         const workspaceState = FPBlocks.UI.Workspace.saveSerializedState();
         const payload = {
           app: 'FPBlocks',
-          course: '1º CFGM IEA IES Justo Millan',
+          appVersion: FPBlocks.APP_VERSION,
+          schemaVersion: FPBlocks.STATE_SCHEMA_VERSION,
+          course: '1º CFGM IEA IES Justo Millán',
           boardId: board.id,
+          activeLang: FPBlocks.UI.CodePanel ? FPBlocks.UI.CodePanel.getActiveLang() : 'cpp',
           exportedAt: new Date().toISOString(),
           workspace: workspaceState,
         };
@@ -317,6 +613,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        announceStatus(`Proyecto exportado para ${board.shortName}.`);
       });
     }
 
@@ -334,8 +631,8 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result || ''));
-            const state = parsed.workspace ? parsed.workspace : parsed;
-            if (!state || !state.blocks) {
+            const migrated = migrateState(parsed);
+            if (!migrated.workspace || !migrated.workspace.blocks) {
               throw new Error('Formato de proyecto no válido.');
             }
             if (FPBlocks.UI.Workspace.hasUserWork()) {
@@ -344,15 +641,20 @@
               );
               if (!ok) return;
             }
-            if (parsed.boardId && FPBlocks.Boards.getBoardById(parsed.boardId)) {
-              const board = FPBlocks.Boards.setActiveBoard(parsed.boardId);
+            if (parsed.boardId && FPBlocks.Boards.getBoardById(migrated.boardId)) {
+              const board = FPBlocks.Boards.setActiveBoard(migrated.boardId);
               if (boardSelector) boardSelector.value = board.id;
               updateBoardBadge(board);
               FPBlocks.UI.Workspace.setBoard(board.id);
               FPBlocks.UI.PinModal.refresh();
             }
+            if (parsed.activeLang && FPBlocks.UI.CodePanel) {
+              FPBlocks.UI.CodePanel.setActiveLang(migrated.activeLang);
+            }
             FPBlocks.Guide.Assistant.resetFocus();
-            FPBlocks.UI.Workspace.loadSerializedState(state);
+            FPBlocks.UI.Workspace.loadSerializedState(migrated.workspace);
+            persistAppStateNow();
+            announceStatus('Proyecto JSON cargado correctamente.');
           } catch (err) {
             global.alert(`No se pudo abrir el proyecto JSON: ${err.message}`);
           }
@@ -366,28 +668,37 @@
     const blocklyDiv = document.getElementById('blockly-div');
     if (!blocklyDiv) return;
     blocklyDiv.innerHTML = `
-      <div class="fallback-error">
+      <div class="fallback-error" role="alert">
         <h2>No se pudo cargar Google Blockly</h2>
         <p>${message}</p>
-        <p>Comprueba tu conexión a internet para cargar Blockly desde CDN.</p>
+        <p>Comprueba que la carpeta local <code>vendor/blockly/</code> está disponible o recarga la página.</p>
       </div>
     `;
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    syncVersionLabels();
+
     if (!global.Blockly) {
       showDependencyError('El script de Blockly no está disponible en este momento.');
       return;
     }
+
+    const savedState = readSavedState();
+    isBootstrapping = true;
 
     const boardSelector = document.getElementById('board-selector');
     const newBtn = document.getElementById('btn-new');
     const guidePanelEl = document.getElementById('guide-panel');
     const blocklyContainer = document.getElementById('blockly-div');
 
+    if (savedState && savedState.boardId && FPBlocks.Boards.getBoardById(savedState.boardId)) {
+      FPBlocks.Boards.setActiveBoard(savedState.boardId);
+    }
+
     // Poblar selector de placas
     if (boardSelector) {
-      boardSelector.innerHTML = '';
+      boardSelector.replaceChildren();
       FPBlocks.Boards.getAll().forEach((board) => {
         const opt = document.createElement('option');
         opt.value = board.id;
@@ -398,19 +709,39 @@
     }
 
     updateBoardBadge(FPBlocks.Boards.getActiveBoard());
-    FPBlocks.UI.CodePanel.init();
+    FPBlocks.UI.CodePanel.init({
+      onLangChange: () => schedulePersistAppState(),
+    });
+    if (savedState && savedState.activeLang) {
+      FPBlocks.UI.CodePanel.setActiveLang(savedState.activeLang);
+    }
     FPBlocks.UI.PinModal.init();
     FPBlocks.UI.TutorialModal.init();
     FPBlocks.Guide.Assistant.init(guidePanelEl, () => {
       syncGuidedButtonState();
+      schedulePersistAppState();
       requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
     });
-    FPBlocks.UI.Workspace.init(blocklyContainer, handleWorkspaceChange);
+    FPBlocks.UI.Workspace.init(
+      blocklyContainer,
+      handleWorkspaceChange,
+      savedState ? savedState.workspace : null
+    );
+    if (savedState && savedState.guideOpen) {
+      FPBlocks.Guide.Assistant.open(savedState.guidePracticeId);
+    }
+
+    initTheme();
     initSplitResizer();
+    initMobileCodeToggle();
     initGuidedPracticeMenu();
     initExamplesDropdown();
     initJsonIO(boardSelector);
     syncGuidedButtonState();
+    initPwa();
+
+    isBootstrapping = false;
+    persistAppStateNow();
 
     if (boardSelector) {
       boardSelector.addEventListener('change', (e) => {
@@ -419,6 +750,8 @@
         FPBlocks.UI.Workspace.setBoard(selected.id);
         FPBlocks.UI.PinModal.refresh();
         FPBlocks.Guide.Assistant.evaluate(FPBlocks.UI.Workspace.getWorkspace());
+        schedulePersistAppState();
+        announceStatus(`Placa cambiada a ${selected.shortName}.`);
       });
     }
 
@@ -432,6 +765,8 @@
         }
         FPBlocks.Guide.Assistant.close();
         FPBlocks.UI.Workspace.loadStarterBlocks();
+        persistAppStateNow();
+        announceStatus('Lienzo reiniciado con bloques Iniciar y Bucle.');
       });
     }
 

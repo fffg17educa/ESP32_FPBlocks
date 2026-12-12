@@ -10,6 +10,8 @@
 
   let modalEl = null;
   let bodyEl = null;
+  let closeBtnEl = null;
+  let lastFocusedEl = null;
   let activeTopicId = 'vars';
 
   function getTopics() {
@@ -138,22 +140,28 @@
     ];
   }
 
-  function render() {
+  function render(focusActiveTab) {
     if (!bodyEl) return;
     const topics = getTopics();
     const active = topics.find((t) => t.id === activeTopicId) || topics[0];
 
     const tabsHtml = topics
-      .map(
-        (t) => `
+      .map((t) => {
+        const isActive = t.id === active.id;
+        return `
         <button
+          id="tutorial-tab-${t.id}"
           type="button"
-          class="tutorial-tab ${t.id === active.id ? 'is-active' : ''}"
+          class="tutorial-tab ${isActive ? 'is-active' : ''}"
           data-topic-id="${t.id}"
+          role="tab"
+          aria-selected="${isActive ? 'true' : 'false'}"
+          aria-controls="tutorial-panel-${t.id}"
+          tabindex="${isActive ? '0' : '-1'}"
         >
           ${t.tabLabel}
-        </button>`
-      )
+        </button>`;
+      })
       .join('');
 
     const cardsHtml = active.cards
@@ -176,10 +184,15 @@
 
     bodyEl.innerHTML = `
       <p class="tutorial-intro">
-        Guía rápida de consulta para <strong>1º CFGM IEA IES Justo Millan</strong>. Elige una duda para ver qué bloque usar y dónde encajarlo:
+        Guía rápida de consulta para <strong>1º CFGM IEA IES Justo Millán</strong>. Elige una duda para ver qué bloque usar y dónde encajarlo:
       </p>
-      <div class="tutorial-tabs" role="tablist">${tabsHtml}</div>
-      <div class="tutorial-panel">
+      <div class="tutorial-tabs" role="tablist" aria-label="Temas del tutorial">${tabsHtml}</div>
+      <div
+        id="tutorial-panel-${active.id}"
+        class="tutorial-panel"
+        role="tabpanel"
+        aria-labelledby="tutorial-tab-${active.id}"
+      >
         <div class="tutorial-panel-head">
           <h3>${active.title}</h3>
           <button
@@ -195,18 +208,32 @@
       </div>
     `;
 
-    bodyEl.querySelectorAll('.tutorial-tab').forEach((btn) => {
+    const tabButtons = Array.from(bodyEl.querySelectorAll('.tutorial-tab'));
+    tabButtons.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         activeTopicId = btn.dataset.topicId;
-        render();
+        render(false);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabButtons.length) % tabButtons.length;
+          activeTopicId = tabButtons[nextIdx].dataset.topicId;
+          render(true);
+        }
       });
     });
+
+    if (focusActiveTab) {
+      const currentTab = bodyEl.querySelector(`#tutorial-tab-${active.id}`);
+      if (currentTab) currentTab.focus();
+    }
 
     const openCatBtn = bodyEl.querySelector('#btn-tutorial-open-cat');
     if (openCatBtn) {
       openCatBtn.addEventListener('click', () => {
         const catIndex = Number(openCatBtn.dataset.catIndex);
-        closeModal();
+        closeModal(false);
         if (FPBlocks.UI && FPBlocks.UI.Workspace) {
           FPBlocks.UI.Workspace.focusCategoryAndTarget(catIndex, null);
         }
@@ -216,16 +243,22 @@
 
   function openModal(topicId) {
     if (!modalEl) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (topicId) activeTopicId = topicId;
-    render();
+    render(false);
     modalEl.hidden = false;
-    modalEl.setAttribute('aria-hidden', 'false');
+    if (closeBtnEl) {
+      requestAnimationFrame(() => closeBtnEl.focus());
+    }
   }
 
-  function closeModal() {
+  function closeModal(restoreFocus = true) {
     if (!modalEl) return;
     modalEl.hidden = true;
-    modalEl.setAttribute('aria-hidden', 'true');
+    if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
   }
 
   FPBlocks.UI.TutorialModal = {
@@ -233,13 +266,13 @@
       modalEl = document.getElementById('tutorial-modal');
       bodyEl = document.getElementById('tutorial-modal-body');
       const openBtn = document.getElementById('btn-tutorial');
-      const closeBtn = document.getElementById('btn-tutorial-close');
+      closeBtnEl = document.getElementById('btn-tutorial-close');
 
       if (openBtn) {
         openBtn.addEventListener('click', () => openModal());
       }
-      if (closeBtn) {
-        closeBtn.addEventListener('click', closeModal);
+      if (closeBtnEl) {
+        closeBtnEl.addEventListener('click', () => closeModal(true));
       }
       if (modalEl) {
         modalEl.addEventListener('click', (e) => {

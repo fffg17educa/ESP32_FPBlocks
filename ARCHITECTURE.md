@@ -8,14 +8,24 @@ Documento técnico de referencia para mantener el código fuente, regenerar el p
 
 ```text
 ESP32_FPBlocks/
-├── index.html                      # Entrada modular (carga CSS, vendor/blockly y módulos FPBlocks)
-├── app.js                          # Orquestador principal (placas, menús, modales, JSON y eventos)
+├── index.html                      # Entrada modular (PWA, metadatos, ARIA y carga de módulos)
+├── app.js                          # Orquestador principal (versionado, localStorage, tema, PWA, JSON)
+├── manifest.webmanifest            # Manifiesto PWA con rutas relativas (./)
+├── sw.js                           # Service Worker (Network-First en código + banner de actualización)
+├── _headers                        # Cabeceras Cache-Control para Cloudflare Workers / Pages
+├── wrangler.jsonc                  # Configuración del Worker independiente esp32-fpblocks
+├── .assetsignore                   # Exclusiones del despliegue en Cloudflare Workers Assets
+├── firebase.json                   # Configuración de Firebase Hosting independiente
+├── .firebaserc                     # Proyecto Firebase independiente (esp32-fpblocks)
+├── .github/workflows/
+│   └── firebase-hosting-merge.yml  # Despliegue automático a Firebase Hosting en main
+├── icons/                          # Icono SVG y PNG 192/512 (any y maskable)
 ├── LICENSE                         # Licencia CC BY-NC-SA 4.0 (fffg17educa) + aviso Apache 2.0 Blockly
-├── README.md                       # Documentación de aula, uso offline y licencia
+├── README.md                       # Documentación de aula, uso offline, PWA y despliegue
 ├── ARCHITECTURE.md                 # Este documento técnico
 ├── .gitignore                      # Exclusión de binarios pesados, borradores y temporales
 ├── css/
-│   └── styles.css                  # Hoja de estilos única de la aplicación y modales
+│   └── styles.css                  # Hoja de estilos única (variables claro/oscuro, responsive, ARIA)
 ├── vendor/
 │   └── blockly/                    # Copia local de Google Blockly v11.2.2 (sin dependencias CDN)
 │       ├── blockly_compressed.js
@@ -29,7 +39,7 @@ ESP32_FPBlocks/
 │   ├── control.js                  # Condicionales, comparaciones (auto-número), lógica y millis()
 │   ├── serial.js                   # Puerto serie (115200), eventos y filas CSV
 │   ├── sensors.js                  # Sensores y actuadores del taller (PIR, boya, DHT22, I2C, etc.)
-│   └── toolbox.js                  # Tema visual FPBlocksTheme (Zelos) y paleta JSON en español
+│   └── toolbox.js                  # Temas FPBlocksTheme / FPBlocksDarkTheme y paleta JSON en español
 ├── generators/
 │   ├── cpp.js                      # Generador C++ (Arduino Core ESP32 v3.x: ledcAttach/ledcWrite)
 │   └── micropython.js              # Generador MicroPython (machine.Pin, PWM.duty_u16, ticks_ms)
@@ -39,12 +49,13 @@ ESP32_FPBlocks/
 │   ├── validator.js                # Validador en vivo (sombreado, mayúsculas, condiciones vacías)
 │   └── assistant.js                # Práctica guiada opcional (P3.02) oculta en modo libre
 ├── ui/
-│   ├── workspace.js                # Inyección de Blockly, modo libre, resaltado y refresco
+│   ├── workspace.js                # Inyección de Blockly, temas claro/oscuro, resaltado y refresco
 │   ├── codePanel.js                # Visor lateral C++/MicroPython, avisos, copiar y descargar
 │   ├── pinModal.js                 # Modal «Esquema de pines» por placa
 │   └── tutorialModal.js            # Modal «Tutorial» transversal para 1º CFGM IEA
 ├── scripts/
-│   └── build_dist.py               # Empaquetador Python 3 hacia dist/FPBlocks_1CFGM_IEA.html
+│   ├── build_dist.py               # Empaquetador Python 3 hacia dist/FPBlocks_1CFGM_IEA.html
+│   └── generate_icons.py           # Generador stdlib de iconos PNG 192/512 (any y maskable)
 └── dist/
     └── FPBlocks_1CFGM_IEA.html    # Aplicación 100 % autocontenida y offline (archivo único)
 ```
@@ -77,7 +88,7 @@ python3 scripts/build_dist.py
 
 Se sigue el flujo semántico de versiones preliminares en la rama `main`:
 
-1. **Actualizar versión visible** si procede (por ejemplo en `index.html`, `README.md` y etiqueta del release).
+1. **Actualizar versión visible** si procede (en `app.js`, `index.html`, `sw.js`, `README.md` y etiqueta del release).
 2. **Regenerar y verificar el paquete offline:**
    ```bash
    python3 scripts/build_dist.py

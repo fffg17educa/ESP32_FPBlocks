@@ -16,6 +16,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 INDEX_PATH = ROOT_DIR / "index.html"
 CSS_PATH = ROOT_DIR / "css" / "styles.css"
 SPRITE_PATH = ROOT_DIR / "vendor" / "blockly" / "media" / "sprites.png"
+ICON_SVG_PATH = ROOT_DIR / "icons" / "icon.svg"
 DIST_PATH = ROOT_DIR / "dist" / "FPBlocks_1CFGM_IEA.html"
 
 # Orden estricto de carga de scripts (debe coincidir con index.html)
@@ -89,6 +90,9 @@ def verify_bundle(html: str) -> None:
         if forbidden in html:
             raise RuntimeError(f"Se encontró una referencia externa prohibida en dist: {forbidden}")
 
+    if re.search(r'\b(?:href|src)\s*=\s*"\./', html, flags=re.IGNORECASE):
+        raise RuntimeError("Se detectó una referencia relativa residual (./) en dist")
+
     open_scripts = len(re.findall(r"<script\b", html, flags=re.IGNORECASE))
     close_scripts = len(re.findall(r"</script>", html, flags=re.IGNORECASE))
     if open_scripts == 0 or open_scripts != close_scripts:
@@ -120,10 +124,18 @@ def build() -> Path:
     css = escape_inline_style(read_text(CSS_PATH))
     sprite_b64 = base64.b64encode(SPRITE_PATH.read_bytes()).decode("ascii")
     sprite_data_uri = f"data:image/png;base64,{sprite_b64}"
+    icon_b64 = base64.b64encode(ICON_SVG_PATH.read_bytes()).decode("ascii")
+    icon_data_uri = f"data:image/svg+xml;base64,{icon_b64}"
 
-    # Eliminar enlace CSS externo y scripts externos
+    # Eliminar enlace CSS externo, manifest, iconos relativos y scripts externos
     html = re.sub(
-        r'\s*<link\s+rel="stylesheet"\s+href="css/styles\.css"\s*/?>',
+        r'\s*<link\s+rel="stylesheet"\s+href="(?:\./)?css/styles\.css"\s*/?>',
+        "",
+        html,
+        flags=re.IGNORECASE,
+    )
+    html = re.sub(
+        r'\s*<link\s+rel="(?:manifest|icon|apple-touch-icon)"[^>]*>',
         "",
         html,
         flags=re.IGNORECASE,
@@ -138,7 +150,8 @@ def build() -> Path:
     html = re.sub(r"\s*<!--\s*Google Blockly[^>]*-->", "", html)
     html = re.sub(r"\s*<!--\s*Módulos de FPBlocks[^>]*-->", "", html)
 
-    style_block = f"    <style>\n{css}\n    </style>\n  </head>"
+    icon_tag = f'    <link rel="icon" type="image/svg+xml" href="{icon_data_uri}" />'
+    style_block = f"{icon_tag}\n    <style>\n{css}\n    </style>\n  </head>"
     if "</head>" not in html:
         raise RuntimeError("No se encontró </head> en index.html")
     html = html.replace("</head>", style_block, 1)

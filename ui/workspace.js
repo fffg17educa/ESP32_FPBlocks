@@ -85,7 +85,7 @@
   }
 
   FPBlocks.UI.Workspace = {
-    init(containerEl, onWorkspaceChange) {
+    init(containerEl, onWorkspaceChange, initialState) {
       const Blockly = global.Blockly;
       if (!Blockly) {
         throw new Error('Google Blockly no se ha cargado correctamente.');
@@ -125,12 +125,16 @@
       };
 
       if (!global.FPBLOCKS_OFFLINE_MODE) {
-        injectOptions.media = 'vendor/blockly/media/';
+        injectOptions.media = './vendor/blockly/media/';
       }
 
       workspace = Blockly.inject(containerEl, injectOptions);
 
-      this.loadStarterBlocks();
+      if (initialState && initialState.blocks) {
+        this.loadSerializedState(initialState);
+      } else {
+        this.loadStarterBlocks();
+      }
 
       workspace.addChangeListener((event) => {
         if (event.isUiEvent) return;
@@ -223,6 +227,21 @@
 
     refreshVariableDropdowns() {
       refreshVariableDropdowns();
+    },
+
+    setDarkTheme(isDark) {
+      if (!workspace) return;
+      const targetTheme = isDark && FPBlocks.DarkTheme ? FPBlocks.DarkTheme : FPBlocks.Theme;
+      if (targetTheme && typeof workspace.setTheme === 'function') {
+        workspace.setTheme(targetTheme);
+      }
+      const gridColor = isDark ? '#2A3441' : '#E2E8F0';
+      const svg = typeof workspace.getParentSvg === 'function' ? workspace.getParentSvg() : null;
+      if (svg) {
+        svg.querySelectorAll('pattern[id*="blocklyGridPattern"] line').forEach((lineEl) => {
+          lineEl.setAttribute('stroke', gridColor);
+        });
+      }
     },
 
     resize() {

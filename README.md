@@ -1,6 +1,6 @@
 # FPBlocks · 1º CFGM IEA IES Justo Millán
 
-> **Versión preliminar (`v0.1.0-alpha.1`)** en desarrollo con fines docentes y formativos.
+> **Versión preliminar (`v0.1.0-alpha.2`)** en desarrollo con fines docentes y formativos.
 
 Aplicación web educativa de programación visual por bloques (basada en **Google Blockly**, estilo Scratch) pensada para alumnado de **1º CFGM de Instalaciones Eléctricas y Automáticas (IEA)** del **IES Justo Millán**, compatible con **ESP32-S3 (`ESP32-S3-DevKitC-1`)** y **ESP32-C6 (`ESP32-C6-WROOM-1`)**.
 
@@ -26,7 +26,17 @@ No necesitas instalar nada ni tener conexión a internet en el aula:
   - **Referencia libre:** `Pulsador (INPUT_PULLUP) + Relé 3 s + Serie`, abierta sin clave para ilustrar la estructura base.
   - **Soluciones y taller protegidos por clave docente** (configurable en `EXAMPLES_PASSWORD` dentro de `examples/presets.js`; por defecto `IEA2026`, recordada durante la sesión en `sessionStorage`).
 - **Prevención de errores frecuentes:** selector inteligente de variables (`FieldLabVar`), detección en vivo de redeclaración/sombreado dentro de `Iniciar`/`Bucle`, aviso por diferencias de mayúsculas/minúsculas (`estadoboya` vs. `estadoBoya`) y cambio automático a comparación numérica con `millis()`.
-- **Compatibilidad ESP32-S3 y ESP32-C6 + Wokwi:** PWM nativo a 50 Hz para servomotores SG90 (`ledcAttach` / `ledcWrite` en C++ y `PWM.duty_u16` en MicroPython), **Esquema de pines** por placa y guardar/abrir proyectos `.json`.
+- **Compatibilidad ESP32-S3 y ESP32-C6 + Wokwi:** PWM nativo a 50 Hz para servomotores SG90 (`ledcAttach` / `ledcWrite` en C++ y `PWM.duty_u16` en MicroPython), **Esquema de pines** por placa y guardar/abrir proyectos `.json` (compatibles con versiones previas mediante migración no destructiva).
+- **PWA instalable + autoguardado local:** instalable como aplicación web progresiva (`manifest.webmanifest` + `sw.js` con aviso de actualización controlada), autoguardado automático en `localStorage` (`esp32_fpblocks_app_v1`) y modo oscuro opcional en el pie de página (`esp32_fpblocks_theme_v1`, arranque siempre en claro).
+
+---
+
+## Despliegue web independiente (Cloudflare Workers y Firebase Hosting)
+
+Este repositorio incluye su propia configuración independiente (sin compartir proyecto ni recursos con `mtd-jccm`):
+
+- **Cloudflare Workers Assets:** [`wrangler.jsonc`](wrangler.jsonc), [`_headers`](_headers) y [`.assetsignore`](.assetsignore) configurados para el Worker `esp32-fpblocks` sirviendo la raíz `.`.
+- **Firebase Hosting:** [`firebase.json`](firebase.json), [`.firebaserc`](.firebaserc) y [`.github/workflows/firebase-hosting-merge.yml`](.github/workflows/firebase-hosting-merge.yml) configurados para un proyecto independiente (`esp32-fpblocks`; si al crearlo en Firebase se asigna otro ID único, actualiza `.firebaserc`, el `projectId` del workflow y el secreto `FIREBASE_SERVICE_ACCOUNT_ESP32_FPBLOCKS` en GitHub).
 
 ---
 

@@ -22,63 +22,73 @@
 
     const baseTheme = Blockly.Themes && Blockly.Themes.Zelos ? Blockly.Themes.Zelos : undefined;
 
+    const blockStyles = {
+      lab_structure_style: {
+        colourPrimary: '#D97706',
+        colourSecondary: '#B45309',
+        colourTertiary: '#92400E',
+        hat: 'cap',
+      },
+      lab_variable_style: {
+        colourPrimary: '#EA580C',
+        colourSecondary: '#C2410C',
+        colourTertiary: '#9A3412',
+      },
+      lab_literal_style: {
+        colourPrimary: '#F59E0B',
+        colourSecondary: '#D97706',
+        colourTertiary: '#B45309',
+      },
+      lab_io_style: {
+        colourPrimary: '#2563EB',
+        colourSecondary: '#1D4ED8',
+        colourTertiary: '#1E40AF',
+      },
+      lab_io_shadow_style: {
+        colourPrimary: '#3B82F6',
+        colourSecondary: '#2563EB',
+        colourTertiary: '#1D4ED8',
+      },
+      lab_control_style: {
+        colourPrimary: '#7C3AED',
+        colourSecondary: '#6D28D9',
+        colourTertiary: '#5B21B6',
+      },
+      lab_time_style: {
+        colourPrimary: '#9333EA',
+        colourSecondary: '#7E22CE',
+        colourTertiary: '#6B21A8',
+      },
+      lab_serial_style: {
+        colourPrimary: '#059669',
+        colourSecondary: '#047857',
+        colourTertiary: '#065F46',
+      },
+      lab_sensor_style: {
+        colourPrimary: '#0D9488',
+        colourSecondary: '#0F766E',
+        colourTertiary: '#115E59',
+      },
+    };
+
+    const categoryStyles = {
+      cat_structure: { colour: '#D97706' },
+      cat_io: { colour: '#2563EB' },
+      cat_control: { colour: '#7C3AED' },
+      cat_serial: { colour: '#059669' },
+      cat_sensors: { colour: '#0D9488' },
+    };
+
+    const fontStyle = {
+      family: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      weight: '600',
+      size: 12,
+    };
+
     FPBlocks.Theme = Blockly.Theme.defineTheme('FPBlocksTheme', {
       base: baseTheme,
-      blockStyles: {
-        lab_structure_style: {
-          colourPrimary: '#D97706',
-          colourSecondary: '#B45309',
-          colourTertiary: '#92400E',
-          hat: 'cap',
-        },
-        lab_variable_style: {
-          colourPrimary: '#EA580C',
-          colourSecondary: '#C2410C',
-          colourTertiary: '#9A3412',
-        },
-        lab_literal_style: {
-          colourPrimary: '#F59E0B',
-          colourSecondary: '#D97706',
-          colourTertiary: '#B45309',
-        },
-        lab_io_style: {
-          colourPrimary: '#2563EB',
-          colourSecondary: '#1D4ED8',
-          colourTertiary: '#1E40AF',
-        },
-        lab_io_shadow_style: {
-          colourPrimary: '#3B82F6',
-          colourSecondary: '#2563EB',
-          colourTertiary: '#1D4ED8',
-        },
-        lab_control_style: {
-          colourPrimary: '#7C3AED',
-          colourSecondary: '#6D28D9',
-          colourTertiary: '#5B21B6',
-        },
-        lab_time_style: {
-          colourPrimary: '#9333EA',
-          colourSecondary: '#7E22CE',
-          colourTertiary: '#6B21A8',
-        },
-        lab_serial_style: {
-          colourPrimary: '#059669',
-          colourSecondary: '#047857',
-          colourTertiary: '#065F46',
-        },
-        lab_sensor_style: {
-          colourPrimary: '#0D9488',
-          colourSecondary: '#0F766E',
-          colourTertiary: '#115E59',
-        },
-      },
-      categoryStyles: {
-        cat_structure: { colour: '#D97706' },
-        cat_io: { colour: '#2563EB' },
-        cat_control: { colour: '#7C3AED' },
-        cat_serial: { colour: '#059669' },
-        cat_sensors: { colour: '#0D9488' },
-      },
+      blockStyles,
+      categoryStyles,
       componentStyles: {
         workspaceBackgroundColour: '#F8FAFC',
         toolboxBackgroundColour: '#FFFFFF',
@@ -90,11 +100,25 @@
         insertionMarkerColour: '#2563EB',
         insertionMarkerOpacity: 0.35,
       },
-      fontStyle: {
-        family: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-        weight: '600',
-        size: 12,
+      fontStyle,
+    });
+
+    FPBlocks.DarkTheme = Blockly.Theme.defineTheme('FPBlocksDarkTheme', {
+      base: baseTheme,
+      blockStyles,
+      categoryStyles,
+      componentStyles: {
+        workspaceBackgroundColour: '#161B22',
+        toolboxBackgroundColour: '#1E2530',
+        toolboxForegroundColour: '#E2E8F0',
+        flyoutBackgroundColour: '#252E3B',
+        flyoutForegroundColour: '#E2E8F0',
+        flyoutOpacity: 0.96,
+        scrollbarColour: '#475569',
+        insertionMarkerColour: '#60A5FA',
+        insertionMarkerOpacity: 0.4,
       },
+      fontStyle,
     });
   };
 

@@ -11,6 +11,7 @@
   let activeLang = 'cpp'; // 'cpp' | 'micropython'
   let generatedCode = { cpp: '', micropython: '' };
   let copyFeedbackTimer = null;
+  let onLangChangeCallback = null;
 
   const els = {};
 
@@ -105,7 +106,15 @@
         const isActive = btn.dataset.lang === activeLang;
         btn.classList.toggle('is-active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.setAttribute('tabindex', isActive ? '0' : '-1');
       });
+    }
+
+    if (els.tabPanel) {
+      els.tabPanel.setAttribute(
+        'aria-labelledby',
+        activeLang === 'cpp' ? 'tab-lang-cpp' : 'tab-lang-micropython'
+      );
     }
   }
 
@@ -115,6 +124,10 @@
     els.copyBtn.dataset.originalLabel = originalText;
     els.copyBtn.textContent = '¡Copiado!';
     els.copyBtn.classList.add('is-copied');
+
+    if (typeof FPBlocks.announceStatus === 'function') {
+      FPBlocks.announceStatus('Código copiado al portapapeles.');
+    }
 
     if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
     copyFeedbackTimer = setTimeout(() => {
@@ -167,7 +180,8 @@
   }
 
   FPBlocks.UI.CodePanel = {
-    init() {
+    init(options) {
+      onLangChangeCallback = options && typeof options.onLangChange === 'function' ? options.onLangChange : null;
       els.codeOutput = document.getElementById('code-output');
       els.lineCount = document.getElementById('code-lines');
       els.filenameBadge = document.getElementById('code-filename');
@@ -175,14 +189,32 @@
       els.copyBtn = document.getElementById('btn-copy');
       els.downloadBtn = document.getElementById('btn-download');
       els.warningsBox = document.getElementById('code-warnings');
+      els.tabPanel = document.getElementById('code-tabpanel');
       els.tabButtons = Array.from(document.querySelectorAll('.code-tab'));
 
-      els.tabButtons.forEach((btn) => {
+      const selectLang = (lang, focusTab) => {
+        if (lang !== 'cpp' && lang !== 'micropython') return;
+        const changed = activeLang !== lang;
+        activeLang = lang;
+        renderCode();
+        if (focusTab) {
+          const targetBtn = els.tabButtons.find((b) => b.dataset.lang === lang);
+          if (targetBtn) targetBtn.focus();
+        }
+        if (changed && onLangChangeCallback) {
+          onLangChangeCallback(activeLang);
+        }
+      };
+
+      els.tabButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
-          const lang = btn.dataset.lang;
-          if (lang === 'cpp' || lang === 'micropython') {
-            activeLang = lang;
-            renderCode();
+          selectLang(btn.dataset.lang, false);
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + els.tabButtons.length) % els.tabButtons.length;
+            selectLang(els.tabButtons[nextIdx].dataset.lang, true);
           }
         });
       });
@@ -192,6 +224,17 @@
       }
       if (els.downloadBtn) {
         els.downloadBtn.addEventListener('click', downloadActiveCode);
+      }
+    },
+
+    getActiveLang() {
+      return activeLang;
+    },
+
+    setActiveLang(lang) {
+      if (lang === 'cpp' || lang === 'micropython') {
+        activeLang = lang;
+        renderCode();
       }
     },
 
@@ -205,7 +248,7 @@
       if (!els.warningsBox) return;
       if (!warnings || warnings.length === 0) {
         els.warningsBox.hidden = true;
-        els.warningsBox.innerHTML = '';
+        els.warningsBox.replaceChildren();
         return;
       }
       const itemsHtml = warnings

@@ -11,6 +11,8 @@
   let modalEl = null;
   let bodyEl = null;
   let titleEl = null;
+  let closeBtnEl = null;
+  let lastFocusedEl = null;
 
   function renderContent() {
     if (!bodyEl || !titleEl) return;
@@ -44,7 +46,7 @@
       </div>
 
       <h3 class="pin-section-title">Montaje recomendado del taller (1º CFGM IEA)</h3>
-      <div class="pin-table-wrap">
+      <div class="pin-table-wrap" tabindex="0" role="region" aria-label="Tabla de montaje recomendado del taller">
         <table class="pin-table">
           <thead>
             <tr>
@@ -69,15 +71,21 @@
 
   function openModal() {
     if (!modalEl) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     renderContent();
     modalEl.hidden = false;
-    modalEl.setAttribute('aria-hidden', 'false');
+    if (closeBtnEl) {
+      requestAnimationFrame(() => closeBtnEl.focus());
+    }
   }
 
   function closeModal() {
     if (!modalEl) return;
     modalEl.hidden = true;
-    modalEl.setAttribute('aria-hidden', 'true');
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
   }
 
   FPBlocks.UI.PinModal = {
@@ -86,13 +94,13 @@
       bodyEl = document.getElementById('pins-modal-body');
       titleEl = document.getElementById('pins-modal-title');
       const openBtn = document.getElementById('btn-pins');
-      const closeBtn = document.getElementById('btn-pins-close');
+      closeBtnEl = document.getElementById('btn-pins-close');
 
       if (openBtn) {
         openBtn.addEventListener('click', openModal);
       }
-      if (closeBtn) {
-        closeBtn.addEventListener('click', closeModal);
+      if (closeBtnEl) {
+        closeBtnEl.addEventListener('click', closeModal);
       }
       if (modalEl) {
         modalEl.addEventListener('click', (e) => {

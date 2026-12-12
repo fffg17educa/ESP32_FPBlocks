@@ -2,30 +2,68 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="author" content="fffg17educa" />
     <meta name="license" content="CC BY-NC-SA 4.0" />
-    <title>FPBlocks · 1º CFGM IEA IES Justo Millan (ESP32-S3 y ESP32-C6)</title>
-      <style>
-/* FPBlocks - 1º CFGM IEA IES Justo Millan */
+    <meta name="theme-color" content="#16365C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FPBlocks" />
+    <title>FPBlocks · 1º CFGM IEA IES Justo Millán (ESP32-S3 y ESP32-C6)</title>
+      <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkZQQmxvY2tzIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZnAtYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE2MzY1QyIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiMyNTYzRUIiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBEOTQ4OCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZwLWJvbHQiIHgxPSIwIiB5MT0iMCIgeDI9IjAuNCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGREU2OEEiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwOCIgZmlsbD0idXJsKCNmcC1iZykiIC8+CiAgPHJlY3QgeD0iODgiIHk9Ijg4IiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjMzNiIgcng9IjU2IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjIyIiBzdHJva2Utd2lkdGg9IjE0IiAvPgogIDxnIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4zNCI+CiAgICA8cmVjdCB4PSIxNTYiIHk9IjQ4IiB3aWR0aD0iMzIiIGhlaWdodD0iNDAiIHJ4PSIxMCIgLz4KICAgIDxyZWN0IHg9IjI0MCIgeT0iNDgiIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgcng9IjEwIiAvPgogICAgPHJlY3QgeD0iMzI0IiB5PSI0OCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQwIiByeD0iMTAiIC8+CiAgICA8cmVjdCB4PSIxNTYiIHk9IjQyNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQwIiByeD0iMTAiIC8+CiAgICA8cmVjdCB4PSIyNDAiIHk9IjQyNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQwIiByeD0iMTAiIC8+CiAgICA8cmVjdCB4PSIzMjQiIHk9IjQyNCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQwIiByeD0iMTAiIC8+CiAgPC9nPgogIDxwYXRoCiAgICBkPSJNMjg2IDEwOEwxNjQgMjc2aDg0bC0yNiAxMjggMTI2LTE3MmgtODRsMjItMTI0eiIKICAgIGZpbGw9InVybCgjZnAtYm9sdCkiCiAgICBzdHJva2U9IiMwRjE3MkEiCiAgICBzdHJva2Utb3BhY2l0eT0iMC4xOCIKICAgIHN0cm9rZS13aWR0aD0iMTAiCiAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogIC8+Cjwvc3ZnPgo=" />
+    <style>
+/* FPBlocks - 1º CFGM IEA IES Justo Millán */
 
 :root {
+  color-scheme: light;
   --bg-app: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-sub: #f8fafc;
+  --surface-hover: #eff6ff;
+  --surface-muted: #e2e8f0;
   --bg-header: #0f172a;
   --bg-header-muted: #1e293b;
   --bg-code: #0d1117;
   --bg-code-toolbar: #161b22;
   --border-light: #cbd5e1;
+  --border-soft: #e2e8f0;
   --border-dark: #30363d;
   --text-light: #f8fafc;
   --text-muted-light: #94a3b8;
   --text-dark: #0f172a;
+  --text-body: #1e293b;
+  --text-muted: #475569;
   --accent-blue: #2563eb;
   --accent-blue-hover: #1d4ed8;
+  --accent-control: #2563eb;
   --accent-green: #10b981;
   --accent-amber: #d97706;
+  --danger-text: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-bg-hover: #fee2e2;
+  --danger-border: #fecaca;
   --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-app: #161b22;
+  --surface-card: #1e2530;
+  --surface-sub: #252e3b;
+  --surface-hover: #2d3848;
+  --surface-muted: #334155;
+  --border-light: #334155;
+  --border-soft: #334155;
+  --text-dark: #e2e8f0;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-control: #60a5fa;
+  --danger-text: #fca5a5;
+  --danger-bg: #3b1d22;
+  --danger-bg-hover: #4c232a;
+  --danger-border: #7f1d1d;
 }
 
 *,
@@ -39,15 +77,18 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-x: clip;
   font-family: var(--font-sans);
   background: var(--bg-app);
   color: var(--text-dark);
-  overflow: hidden;
 }
 
 body {
   display: flex;
   flex-direction: column;
+  accent-color: var(--accent-control);
 }
 
 body.is-resizing {
@@ -55,17 +96,52 @@ body.is-resizing {
   user-select: none;
 }
 
+/* Utilidades de accesibilidad */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 3000;
+  background: var(--accent-blue);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.35);
+}
+
+.skip-link:focus-visible {
+  top: max(10px, env(safe-area-inset-top));
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 /* Barra superior */
 .topbar {
   flex-shrink: 0;
-  min-height: 56px;
-  padding: 6px 14px;
+  min-height: 54px;
+  padding: max(6px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 6px
+    max(14px, env(safe-area-inset-left));
   background: var(--bg-header);
   color: var(--text-light);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
   border-bottom: 1px solid #1e293b;
 }
@@ -91,7 +167,7 @@ body.is-resizing {
 
 .brand-text {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -103,13 +179,14 @@ body.is-resizing {
   letter-spacing: -0.01em;
 }
 
-.brand-tag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 2px 9px;
+.version-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
   border-radius: 999px;
   background: rgba(59, 130, 246, 0.22);
   color: #93c5fd;
+  border: 1px solid rgba(147, 197, 253, 0.25);
   white-space: nowrap;
 }
 
@@ -118,6 +195,7 @@ body.is-resizing {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex-wrap: wrap;
 }
 
 .board-label {
@@ -128,21 +206,17 @@ body.is-resizing {
 }
 
 .board-select {
-  height: 32px;
-  padding: 0 10px;
+  min-height: 32px;
+  padding: 4px 10px;
   border-radius: 7px;
   border: 1px solid #334155;
   background: var(--bg-header-muted);
   color: var(--text-light);
   font-size: 0.8rem;
   font-weight: 600;
-  white-space: nowrap;
+  max-width: 100%;
   cursor: pointer;
-}
-
-.board-select:focus {
-  outline: 2px solid var(--accent-blue);
-  outline-offset: 1px;
+  touch-action: manipulation;
 }
 
 .board-badge {
@@ -162,10 +236,39 @@ body.is-resizing {
   flex-wrap: wrap;
 }
 
+/* Banner de actualización PWA */
+.pwa-update-banner[hidden] {
+  display: none;
+}
+
+.pwa-update-banner {
+  flex-shrink: 0;
+  padding: 7px max(14px, env(safe-area-inset-right)) 7px max(14px, env(safe-area-inset-left));
+  background: #16365c;
+  color: #f8fafc;
+  border-bottom: 1px solid #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.pwa-update-text {
+  font-weight: 600;
+}
+
+.pwa-update-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Botones */
 .btn {
-  height: 32px;
-  padding: 0 11px;
+  min-height: 32px;
+  padding: 4px 11px;
   border-radius: 7px;
   border: 1px solid transparent;
   font-family: inherit;
@@ -176,8 +279,9 @@ body.is-resizing {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
+  touch-action: manipulation;
 }
 
 .btn-ghost {
@@ -252,7 +356,30 @@ body.is-resizing {
   background: #b45309;
 }
 
-/* Dropdown Ejemplos */
+.mobile-code-toggle {
+  display: none;
+}
+
+/* Indicadores de foco accesibles */
+.btn:focus-visible,
+.board-select:focus-visible,
+.code-tab:focus-visible,
+.tutorial-tab:focus-visible,
+.guide-step:focus-visible,
+.guide-collapse-btn:focus-visible,
+.btn-guide-close:focus-visible,
+.modal-close:focus-visible,
+.dropdown-item:focus-visible,
+.btn-theme-toggle:focus-visible,
+.app-footer a:focus-visible,
+.pin-table-wrap:focus-visible,
+.code-scroll:focus-visible,
+#main-content:focus-visible {
+  outline: 2px solid var(--accent-control);
+  outline-offset: 2px;
+}
+
+/* Dropdown Ejemplos y Práctica guiada */
 .dropdown-wrap {
   position: relative;
 }
@@ -261,8 +388,9 @@ body.is-resizing {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  width: 330px;
-  background: #ffffff;
+  width: min(330px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  background: var(--surface-card);
   color: var(--text-dark);
   border: 1px solid var(--border-light);
   border-radius: 10px;
@@ -283,10 +411,11 @@ body.is-resizing {
   flex-direction: column;
   gap: 3px;
   font-family: inherit;
+  touch-action: manipulation;
 }
 
 .dropdown-item:hover {
-  background: #eff6ff;
+  background: var(--surface-hover);
 }
 
 .dropdown-item-head {
@@ -299,11 +428,11 @@ body.is-resizing {
 .dropdown-item-title {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-dark);
 }
 
 .dropdown-item-danger .dropdown-item-title {
-  color: #b91c1c;
+  color: var(--danger-text);
 }
 
 .example-badge {
@@ -330,9 +459,24 @@ body.is-resizing {
   color: #1e40af;
 }
 
+:root[data-theme='dark'] .example-badge-free {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+:root[data-theme='dark'] .example-badge-locked {
+  background: #451a03;
+  color: #fde68a;
+}
+
+:root[data-theme='dark'] .example-badge-unlocked {
+  background: #1e3a8a;
+  color: #bfdbfe;
+}
+
 .dropdown-item-desc {
   font-size: 0.72rem;
-  color: #475569;
+  color: var(--text-muted);
   line-height: 1.35;
 }
 
@@ -351,13 +495,13 @@ body.is-resizing {
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #f8fafc;
+  background: var(--surface-sub);
   overflow: hidden;
 }
 
 /* Panel Guía paso a paso */
 .guide-panel {
-  background: #ffffff;
+  background: var(--surface-card);
   border-bottom: 1px solid var(--border-light);
   padding: 8px 12px;
   flex-shrink: 0;
@@ -387,28 +531,35 @@ body.is-resizing {
   border: 1px solid #fde68a;
 }
 
+:root[data-theme='dark'] .guide-badge {
+  background: #451a03;
+  color: #fde68a;
+  border-color: #92400e;
+}
+
 .guide-subtitle {
   font-size: 0.76rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .guide-header-right {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .guide-progress-text {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-dark);
 }
 
 .guide-progress-bar {
   width: 84px;
   height: 7px;
-  background: #e2e8f0;
+  background: var(--surface-muted);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -421,37 +572,38 @@ body.is-resizing {
 
 .guide-collapse-btn {
   border: 1px solid var(--border-light);
-  background: #f8fafc;
-  color: #334155;
+  background: var(--surface-sub);
+  color: var(--text-body);
   border-radius: 6px;
-  height: 26px;
-  padding: 0 8px;
+  min-height: 26px;
+  padding: 2px 8px;
   font-family: inherit;
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .guide-collapse-btn:hover {
-  background: #e2e8f0;
+  background: var(--surface-muted);
 }
 
 .btn-guide-close {
-  border: 1px solid #fecaca;
-  background: #fef2f2;
-  color: #b91c1c;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
   border-radius: 6px;
-  height: 26px;
-  padding: 0 9px;
+  min-height: 26px;
+  padding: 2px 9px;
   font-family: inherit;
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .btn-guide-close:hover {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--danger-bg-hover);
 }
 
 .guide-body {
@@ -472,8 +624,8 @@ body.is-resizing {
 }
 
 .guide-group {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-sub);
+  border: 1px solid var(--border-soft);
   border-radius: 8px;
   padding: 6px 8px;
 }
@@ -481,7 +633,7 @@ body.is-resizing {
 .guide-group-title {
   font-size: 0.71rem;
   font-weight: 700;
-  color: #334155;
+  color: var(--text-body);
   margin-bottom: 5px;
 }
 
@@ -494,7 +646,7 @@ body.is-resizing {
 .guide-step {
   width: 100%;
   border: 1px solid transparent;
-  background: #ffffff;
+  background: var(--surface-card);
   border-radius: 6px;
   padding: 4px 7px;
   display: flex;
@@ -503,20 +655,28 @@ body.is-resizing {
   text-align: left;
   font-family: inherit;
   font-size: 0.73rem;
-  color: #1e293b;
+  color: var(--text-body);
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+  touch-action: manipulation;
 }
 
 .guide-step:hover {
   border-color: #93c5fd;
-  background: #eff6ff;
+  background: var(--surface-hover);
 }
 
 .guide-step.is-current {
   border-color: #f59e0b;
   background: #fffbeb;
+  color: #0f172a;
   font-weight: 600;
+}
+
+:root[data-theme='dark'] .guide-step.is-current {
+  background: #3b2a09;
+  color: #fde68a;
+  border-color: #d97706;
 }
 
 .guide-step.is-done {
@@ -525,12 +685,18 @@ body.is-resizing {
   color: #065f46;
 }
 
+:root[data-theme='dark'] .guide-step.is-done {
+  background: #0d3326;
+  border-color: #047857;
+  color: #a7f3d0;
+}
+
 .guide-step-check {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--surface-muted);
+  color: var(--text-body);
   font-size: 0.68rem;
   font-weight: 700;
   display: inline-flex;
@@ -560,6 +726,7 @@ body.is-resizing {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
   background: #fffbeb;
   border: 1px solid #fde68a;
   border-radius: 8px;
@@ -585,6 +752,24 @@ body.is-resizing {
   color: #0f172a;
 }
 
+:root[data-theme='dark'] .guide-next {
+  background: #2b210d;
+  border-color: #92400e;
+}
+
+:root[data-theme='dark'] .guide-next.is-complete {
+  background: #0d3326;
+  border-color: #047857;
+}
+
+:root[data-theme='dark'] .guide-next-text {
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .guide-next-text strong {
+  color: #f8fafc;
+}
+
 .blockly-div {
   flex: 1 1 auto;
   width: 100%;
@@ -593,7 +778,7 @@ body.is-resizing {
 
 .split-resizer {
   width: 6px;
-  background: #cbd5e1;
+  background: var(--border-light);
   cursor: col-resize;
   flex-shrink: 0;
   transition: background-color 0.15s ease;
@@ -633,8 +818,8 @@ body.is-resizing {
 }
 
 .code-tab {
-  height: 32px;
-  padding: 0 12px;
+  min-height: 32px;
+  padding: 4px 12px;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
@@ -643,6 +828,8 @@ body.is-resizing {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .code-tab:hover {
@@ -654,6 +841,7 @@ body.is-resizing {
   background: #1f6feb26;
   color: #79c0ff;
   border-color: #388bfd66;
+  box-shadow: inset 0 -2px 0 #58a6ff;
 }
 
 .code-actions {
@@ -790,21 +978,30 @@ body.is-resizing {
   color: #e6edf3;
 }
 
-/* Pie de página institucional y licencia */
+/* Pie de página institucional, versión y tema */
 .app-footer {
   flex-shrink: 0;
-  height: 26px;
-  padding: 0 14px;
+  min-height: 30px;
+  height: auto;
+  padding: 5px max(14px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
   background: #0b1220;
   color: #94a3b8;
   border-top: 1px solid #1e293b;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 0.71rem;
-  white-space: nowrap;
-  overflow: hidden;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .app-footer strong {
@@ -821,7 +1018,30 @@ body.is-resizing {
   text-decoration: underline;
 }
 
-/* Modal Esquema de pines */
+.btn-theme-toggle {
+  border: 1px solid #334155;
+  background: #162032;
+  color: #e2e8f0;
+  border-radius: 999px;
+  min-height: 24px;
+  padding: 2px 9px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-theme-toggle:hover {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+/* Modales */
 .modal-backdrop[hidden] {
   display: none;
 }
@@ -829,11 +1049,11 @@ body.is-resizing {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
   z-index: 2000;
 }
 
@@ -841,10 +1061,12 @@ body.is-resizing {
   width: 100%;
   max-width: 780px;
   max-height: 88vh;
-  background: #ffffff;
+  max-height: 88dvh;
+  background: var(--surface-card);
   color: var(--text-dark);
+  border: 1px solid var(--border-light);
   border-radius: 12px;
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.32);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.36);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -857,6 +1079,7 @@ body.is-resizing {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
 }
 
 .modal-header h2 {
@@ -872,6 +1095,7 @@ body.is-resizing {
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 6px;
+  touch-action: manipulation;
 }
 
 .modal-close:hover {
@@ -886,8 +1110,8 @@ body.is-resizing {
 }
 
 .pin-modal-summary {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--surface-sub);
+  border: 1px solid var(--border-soft);
   border-radius: 8px;
   padding: 10px 12px;
   display: flex;
@@ -903,6 +1127,7 @@ body.is-resizing {
 
 .pin-table-wrap {
   overflow-x: auto;
+  border-radius: 8px;
 }
 
 .pin-table {
@@ -914,12 +1139,12 @@ body.is-resizing {
 .pin-table th,
 .pin-table td {
   padding: 8px 10px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-soft);
   text-align: left;
 }
 
 .pin-table th {
-  background: #f1f5f9;
+  background: var(--bg-app);
   font-weight: 700;
 }
 
@@ -931,10 +1156,17 @@ body.is-resizing {
   border-radius: 5px;
   font-family: var(--font-mono);
   font-weight: 700;
+  white-space: nowrap;
+}
+
+:root[data-theme='dark'] .pin-chip {
+  background: #1e3a8a;
+  color: #bfdbfe;
+  border-color: #3b82f6;
 }
 
 .pin-notes {
-  color: #475569;
+  color: var(--text-muted);
 }
 
 .pin-warnings {
@@ -961,6 +1193,19 @@ body.is-resizing {
   font-size: 0.79rem;
 }
 
+:root[data-theme='dark'] .pin-warnings {
+  background: #2f1d0d;
+  border-color: #9a3412;
+}
+
+:root[data-theme='dark'] .pin-warnings h4 {
+  color: #fed7aa;
+}
+
+:root[data-theme='dark'] .pin-warnings ul {
+  color: #ffedd5;
+}
+
 /* Modal Tutorial 1º CFGM IEA */
 .modal-dialog-wide {
   max-width: 860px;
@@ -972,7 +1217,7 @@ body.is-resizing {
 
 .password-desc {
   margin: 0 0 12px;
-  color: #334155;
+  color: var(--text-body);
   line-height: 1.45;
 }
 
@@ -980,7 +1225,7 @@ body.is-resizing {
   display: inline-block;
   margin-top: 6px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-dark);
 }
 
 .password-label {
@@ -988,27 +1233,34 @@ body.is-resizing {
   font-size: 0.8rem;
   font-weight: 700;
   margin-bottom: 6px;
-  color: #1e293b;
+  color: var(--text-body);
 }
 
 .password-input {
   width: 100%;
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid #cbd5e1;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-light);
+  background: var(--surface-sub);
+  color: var(--text-dark);
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.9rem;
 }
 
-.password-input:focus {
-  outline: 2px solid var(--accent-blue);
+.password-input:focus-visible {
+  outline: 2px solid var(--accent-control);
   outline-offset: 1px;
+}
+
+.password-input.field-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
 }
 
 .form-error {
   margin: 8px 0 0;
-  color: #b91c1c;
+  color: var(--danger-text);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -1018,11 +1270,12 @@ body.is-resizing {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .tutorial-intro {
   margin: 0 0 12px;
-  color: #334155;
+  color: var(--text-body);
   font-size: 0.88rem;
 }
 
@@ -1034,19 +1287,21 @@ body.is-resizing {
 }
 
 .tutorial-tab {
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
-  color: #1e293b;
+  border: 1px solid var(--border-light);
+  background: var(--surface-sub);
+  color: var(--text-body);
   border-radius: 8px;
   padding: 7px 11px;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .tutorial-tab:hover {
-  background: #eff6ff;
+  background: var(--surface-hover);
   border-color: #93c5fd;
 }
 
@@ -1054,6 +1309,14 @@ body.is-resizing {
   background: #1e293b;
   color: #ffffff;
   border-color: #1e293b;
+  box-shadow: inset 0 -3px 0 var(--accent-control);
+}
+
+:root[data-theme='dark'] .tutorial-tab.is-active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #60a5fa;
+  box-shadow: inset 0 -3px 0 #ffffff;
 }
 
 .tutorial-panel-head {
@@ -1068,18 +1331,18 @@ body.is-resizing {
 .tutorial-panel-head h3 {
   margin: 0;
   font-size: 0.98rem;
-  color: #0f172a;
+  color: var(--text-dark);
 }
 
 .tutorial-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 12px;
 }
 
 .tutorial-card {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-sub);
+  border: 1px solid var(--border-light);
   border-radius: 10px;
   padding: 12px;
   display: flex;
@@ -1106,8 +1369,8 @@ body.is-resizing {
 .tutorial-step-badge {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #475569;
-  background: #e2e8f0;
+  color: var(--text-muted);
+  background: var(--surface-muted);
   padding: 2px 8px;
   border-radius: 999px;
 }
@@ -1115,12 +1378,12 @@ body.is-resizing {
 .tutorial-block-name {
   font-size: 0.83rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-dark);
 }
 
 .tutorial-block-name code {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
+  background: var(--surface-card);
+  border: 1px solid var(--border-light);
   border-radius: 6px;
   padding: 2px 6px;
   font-family: var(--font-mono);
@@ -1137,7 +1400,7 @@ body.is-resizing {
   gap: 5px;
   font-size: 0.82rem;
   line-height: 1.4;
-  color: #1e293b;
+  color: var(--text-body);
 }
 
 /* Ajustes visuales para Blockly */
@@ -1158,7 +1421,8 @@ body.is-resizing {
   padding: 32px;
   max-width: 520px;
   margin: 40px auto;
-  background: #ffffff;
+  background: var(--surface-card);
+  color: var(--text-dark);
   border: 1px solid var(--border-light);
   border-radius: 10px;
 }
@@ -1170,21 +1434,33 @@ body.is-resizing {
 }
 
 @media (max-width: 900px) {
+  html,
+  body {
+    overflow-y: auto;
+    overflow-x: clip;
+  }
+
   .split-layout {
     flex-direction: column;
     height: auto;
-    min-height: calc(100vh - 56px);
+    min-height: calc(100vh - 88px);
+    min-height: calc(100dvh - 88px);
   }
 
-  html,
-  body {
-    overflow: auto;
+  .mobile-code-toggle {
+    display: inline-flex;
   }
 
   .workspace-pane {
     flex: none;
-    height: 64vh;
+    height: 60vh;
+    height: 60dvh;
     min-width: 0;
+  }
+
+  .workspace-pane.is-expanded {
+    height: 76vh;
+    height: 76dvh;
   }
 
   .guide-columns {
@@ -1198,27 +1474,88 @@ body.is-resizing {
   .code-pane {
     flex: none;
     height: 46vh;
+    height: 46dvh;
     min-width: 0;
     border-left: none;
     border-top: 1px solid var(--border-dark);
+  }
+
+  .code-pane.is-mobile-collapsed {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .topbar {
+    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px
+      max(10px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+  }
+
+  .board-select {
+    font-size: 0.76rem;
+    padding: 4px 8px;
+  }
+
+  .dropdown-menu {
+    left: auto;
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: only light;
+    --bg-app: #ffffff;
+    --surface-card: #ffffff;
+    --surface-sub: #f8fafc;
+    --text-dark: #0f172a;
+    --text-body: #1e293b;
+    --text-muted: #475569;
+    --border-light: #cbd5e1;
+    --border-soft: #e2e8f0;
+  }
+
+  .skip-link,
+  .pwa-update-banner,
+  .btn-theme-toggle {
+    display: none !important;
   }
 }
 
     </style>
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
     <header class="topbar">
       <div class="brand">
         <span class="brand-logo" aria-hidden="true">⚡</span>
         <div class="brand-text">
           <h1>FPBlocks</h1>
-          <span class="brand-tag">1º CFGM IEA IES Justo Millan</span>
+          <span id="app-version-pill" class="version-pill">v0.1.0-alpha.2</span>
         </div>
       </div>
 
       <div class="board-controls">
         <label for="board-selector" class="board-label">Placa</label>
-        <select id="board-selector" class="board-select" aria-label="Seleccionar placa ESP32"></select>
+        <select id="board-selector" class="board-select"></select>
         <span id="board-badge" class="board-badge">Dual-Core LX7 · 3.3V</span>
         <button id="btn-pins" type="button" class="btn btn-ghost" title="Ver esquema rápido de pines">
           📌 Esquema de pines
@@ -1237,6 +1574,7 @@ body.is-resizing {
             class="btn btn-guided"
             aria-haspopup="true"
             aria-expanded="false"
+            aria-controls="guided-menu"
             title="Abrir o cerrar una práctica guiada opcional"
           >
             🎯 Práctica guiada ▾
@@ -1251,6 +1589,7 @@ body.is-resizing {
             class="btn btn-accent"
             aria-haspopup="true"
             aria-expanded="false"
+            aria-controls="examples-menu"
             title="Cargar un ejemplo editable en el lienzo"
           >
             Ejemplos ▾
@@ -1268,11 +1607,30 @@ body.is-resizing {
         <button id="btn-import-json" type="button" class="btn btn-ghost" title="Abrir proyecto desde archivo .json">
           Abrir .json
         </button>
+        <label for="input-import-json" class="sr-only">Abrir proyecto JSON desde archivo</label>
         <input id="input-import-json" type="file" accept=".json,application/json" hidden />
+
+        <button
+          id="btn-toggle-code"
+          type="button"
+          class="btn btn-ghost mobile-code-toggle"
+          aria-expanded="true"
+          aria-controls="code-pane"
+        >
+          Código ▾
+        </button>
       </div>
     </header>
 
-    <main id="split-layout" class="split-layout">
+    <div id="pwa-update-banner" class="pwa-update-banner" role="status" aria-live="polite" hidden>
+      <span class="pwa-update-text">Hay una nueva versión de FPBlocks lista para usar.</span>
+      <div class="pwa-update-actions">
+        <button id="btn-pwa-update" type="button" class="btn btn-primary">Actualizar ahora</button>
+        <button id="btn-pwa-dismiss" type="button" class="btn btn-ghost">Más tarde</button>
+      </div>
+    </div>
+
+    <main id="main-content" class="split-layout" tabindex="-1">
       <section id="workspace-pane" class="workspace-pane" aria-label="Guía y lienzo de bloques">
         <section id="guide-panel" class="guide-panel" aria-label="Práctica guiada" hidden></section>
         <div id="blockly-div" class="blockly-div"></div>
@@ -1291,20 +1649,24 @@ body.is-resizing {
         <div class="code-toolbar">
           <div class="code-tabs" role="tablist" aria-label="Lenguaje de salida">
             <button
+              id="tab-lang-cpp"
               type="button"
               class="code-tab is-active"
               data-lang="cpp"
               role="tab"
               aria-selected="true"
+              aria-controls="code-tabpanel"
             >
               C++ (Arduino)
             </button>
             <button
+              id="tab-lang-micropython"
               type="button"
               class="code-tab"
               data-lang="micropython"
               role="tab"
               aria-selected="false"
+              aria-controls="code-tabpanel"
             >
               MicroPython
             </button>
@@ -1325,34 +1687,42 @@ body.is-resizing {
           <span id="wokwi-hint" class="wokwi-hint">Pégalo en sketch.ino (Wokwi Arduino ESP32)</span>
         </div>
 
-        <div id="code-warnings" class="code-warnings" hidden></div>
+        <div id="code-warnings" class="code-warnings" role="alert" aria-live="polite" hidden></div>
 
-        <div class="code-scroll">
+        <div id="code-tabpanel" class="code-scroll" role="tabpanel" aria-labelledby="tab-lang-cpp" tabindex="0">
           <pre class="code-pre"><code id="code-output"></code></pre>
         </div>
 
-        <footer class="code-footer">
+        <div class="code-footer">
           <span>Placa: <strong id="footer-board">ESP32-S3-DevKitC-1</strong></span>
           <span id="code-lines">0 líneas</span>
-        </footer>
+        </div>
       </aside>
     </main>
 
-    <footer class="app-footer">
-      <span>
-        <strong>FPBlocks v0.1.0-alpha.1</strong> · Versión preliminar con fines docentes y formativos
+    <footer class="app-footer" role="contentinfo">
+      <span class="footer-meta">
+        <strong id="footer-version">FPBlocks v0.1.0-alpha.2</strong> · 1º CFGM IEA · IES Justo Millán · Uso docente y formativo
       </span>
-      <span>
-        Autoría: <strong>fffg17educa</strong> ·
-        <a
-          href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Licencia CC BY-NC-SA 4.0
-        </a>
-      </span>
+      <div class="footer-right">
+        <span>
+          Autoría: <strong>fffg17educa</strong> ·
+          <a
+            href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Licencia CC BY-NC-SA 4.0
+          </a>
+        </span>
+        <button id="btn-theme-toggle" type="button" class="btn-theme-toggle" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-label">Modo oscuro</span>
+        </button>
+      </div>
     </footer>
+
+    <div id="app-status-live" class="sr-only" role="status" aria-live="polite"></div>
 
     <!-- Modal Esquema de pines -->
     <div id="pins-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pins-modal-title" hidden>
@@ -1371,7 +1741,7 @@ body.is-resizing {
     <div id="tutorial-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title" hidden>
       <div class="modal-dialog modal-dialog-wide">
         <div class="modal-header">
-          <h2 id="tutorial-modal-title">📖 Tutorial rápido · 1º CFGM IEA IES Justo Millan</h2>
+          <h2 id="tutorial-modal-title">📖 Tutorial rápido · 1º CFGM IEA IES Justo Millán</h2>
           <button id="btn-tutorial-close" type="button" class="modal-close" aria-label="Cerrar tutorial">
             ✕
           </button>
@@ -1400,11 +1770,13 @@ body.is-resizing {
             id="input-examples-password"
             type="password"
             class="password-input"
-            autocomplete="off"
+            autocomplete="current-password"
             placeholder="Escribe la clave..."
             required
           />
-          <p id="password-error" class="form-error" hidden>Contraseña incorrecta. Inténtalo de nuevo.</p>
+          <p id="password-error" class="form-error" role="alert" aria-live="polite" hidden>
+            Contraseña incorrecta. Inténtalo de nuevo.
+          </p>
           <div class="modal-footer">
             <button id="btn-password-cancel" type="button" class="btn btn-secondary">Cancelar</button>
             <button id="btn-password-submit" type="submit" class="btn btn-primary">Desbloquear y cargar</button>
@@ -4978,63 +5350,73 @@ return Blockly.Msg;
 
     const baseTheme = Blockly.Themes && Blockly.Themes.Zelos ? Blockly.Themes.Zelos : undefined;
 
+    const blockStyles = {
+      lab_structure_style: {
+        colourPrimary: '#D97706',
+        colourSecondary: '#B45309',
+        colourTertiary: '#92400E',
+        hat: 'cap',
+      },
+      lab_variable_style: {
+        colourPrimary: '#EA580C',
+        colourSecondary: '#C2410C',
+        colourTertiary: '#9A3412',
+      },
+      lab_literal_style: {
+        colourPrimary: '#F59E0B',
+        colourSecondary: '#D97706',
+        colourTertiary: '#B45309',
+      },
+      lab_io_style: {
+        colourPrimary: '#2563EB',
+        colourSecondary: '#1D4ED8',
+        colourTertiary: '#1E40AF',
+      },
+      lab_io_shadow_style: {
+        colourPrimary: '#3B82F6',
+        colourSecondary: '#2563EB',
+        colourTertiary: '#1D4ED8',
+      },
+      lab_control_style: {
+        colourPrimary: '#7C3AED',
+        colourSecondary: '#6D28D9',
+        colourTertiary: '#5B21B6',
+      },
+      lab_time_style: {
+        colourPrimary: '#9333EA',
+        colourSecondary: '#7E22CE',
+        colourTertiary: '#6B21A8',
+      },
+      lab_serial_style: {
+        colourPrimary: '#059669',
+        colourSecondary: '#047857',
+        colourTertiary: '#065F46',
+      },
+      lab_sensor_style: {
+        colourPrimary: '#0D9488',
+        colourSecondary: '#0F766E',
+        colourTertiary: '#115E59',
+      },
+    };
+
+    const categoryStyles = {
+      cat_structure: { colour: '#D97706' },
+      cat_io: { colour: '#2563EB' },
+      cat_control: { colour: '#7C3AED' },
+      cat_serial: { colour: '#059669' },
+      cat_sensors: { colour: '#0D9488' },
+    };
+
+    const fontStyle = {
+      family: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      weight: '600',
+      size: 12,
+    };
+
     FPBlocks.Theme = Blockly.Theme.defineTheme('FPBlocksTheme', {
       base: baseTheme,
-      blockStyles: {
-        lab_structure_style: {
-          colourPrimary: '#D97706',
-          colourSecondary: '#B45309',
-          colourTertiary: '#92400E',
-          hat: 'cap',
-        },
-        lab_variable_style: {
-          colourPrimary: '#EA580C',
-          colourSecondary: '#C2410C',
-          colourTertiary: '#9A3412',
-        },
-        lab_literal_style: {
-          colourPrimary: '#F59E0B',
-          colourSecondary: '#D97706',
-          colourTertiary: '#B45309',
-        },
-        lab_io_style: {
-          colourPrimary: '#2563EB',
-          colourSecondary: '#1D4ED8',
-          colourTertiary: '#1E40AF',
-        },
-        lab_io_shadow_style: {
-          colourPrimary: '#3B82F6',
-          colourSecondary: '#2563EB',
-          colourTertiary: '#1D4ED8',
-        },
-        lab_control_style: {
-          colourPrimary: '#7C3AED',
-          colourSecondary: '#6D28D9',
-          colourTertiary: '#5B21B6',
-        },
-        lab_time_style: {
-          colourPrimary: '#9333EA',
-          colourSecondary: '#7E22CE',
-          colourTertiary: '#6B21A8',
-        },
-        lab_serial_style: {
-          colourPrimary: '#059669',
-          colourSecondary: '#047857',
-          colourTertiary: '#065F46',
-        },
-        lab_sensor_style: {
-          colourPrimary: '#0D9488',
-          colourSecondary: '#0F766E',
-          colourTertiary: '#115E59',
-        },
-      },
-      categoryStyles: {
-        cat_structure: { colour: '#D97706' },
-        cat_io: { colour: '#2563EB' },
-        cat_control: { colour: '#7C3AED' },
-        cat_serial: { colour: '#059669' },
-        cat_sensors: { colour: '#0D9488' },
-      },
+      blockStyles,
+      categoryStyles,
       componentStyles: {
         workspaceBackgroundColour: '#F8FAFC',
         toolboxBackgroundColour: '#FFFFFF',
@@ -5046,11 +5428,25 @@ return Blockly.Msg;
         insertionMarkerColour: '#2563EB',
         insertionMarkerOpacity: 0.35,
       },
-      fontStyle: {
-        family: 'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-        weight: '600',
-        size: 12,
+      fontStyle,
+    });
+
+    FPBlocks.DarkTheme = Blockly.Theme.defineTheme('FPBlocksDarkTheme', {
+      base: baseTheme,
+      blockStyles,
+      categoryStyles,
+      componentStyles: {
+        workspaceBackgroundColour: '#161B22',
+        toolboxBackgroundColour: '#1E2530',
+        toolboxForegroundColour: '#E2E8F0',
+        flyoutBackgroundColour: '#252E3B',
+        flyoutForegroundColour: '#E2E8F0',
+        flyoutOpacity: 0.96,
+        scrollbarColour: '#475569',
+        insertionMarkerColour: '#60A5FA',
+        insertionMarkerOpacity: 0.4,
       },
+      fontStyle,
     });
   };
 
@@ -7976,7 +8372,7 @@ return Blockly.Msg;
 
     if (!visible) {
       containerEl.hidden = true;
-      containerEl.innerHTML = '';
+      containerEl.replaceChildren();
       return;
     }
 
@@ -8005,6 +8401,7 @@ return Blockly.Msg;
               type="button"
               class="guide-step ${step.done ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}"
               data-step-id="${step.id}"
+              ${isCurrent ? 'aria-current="step"' : ''}
               title="${step.shortDesc}"
             >
               <span class="guide-step-check" aria-hidden="true">${step.done ? '✓' : step.number}</span>
@@ -8170,6 +8567,10 @@ return Blockly.Msg;
       return Boolean(visible);
     },
 
+    getActivePracticeId() {
+      return activePracticeId;
+    },
+
     evaluate(workspace) {
       lastWorkspace = workspace;
       if (!visible) return [];
@@ -8294,7 +8695,7 @@ return Blockly.Msg;
   }
 
   FPBlocks.UI.Workspace = {
-    init(containerEl, onWorkspaceChange) {
+    init(containerEl, onWorkspaceChange, initialState) {
       const Blockly = global.Blockly;
       if (!Blockly) {
         throw new Error('Google Blockly no se ha cargado correctamente.');
@@ -8334,12 +8735,16 @@ return Blockly.Msg;
       };
 
       if (!global.FPBLOCKS_OFFLINE_MODE) {
-        injectOptions.media = 'vendor/blockly/media/';
+        injectOptions.media = './vendor/blockly/media/';
       }
 
       workspace = Blockly.inject(containerEl, injectOptions);
 
-      this.loadStarterBlocks();
+      if (initialState && initialState.blocks) {
+        this.loadSerializedState(initialState);
+      } else {
+        this.loadStarterBlocks();
+      }
 
       workspace.addChangeListener((event) => {
         if (event.isUiEvent) return;
@@ -8434,6 +8839,21 @@ return Blockly.Msg;
       refreshVariableDropdowns();
     },
 
+    setDarkTheme(isDark) {
+      if (!workspace) return;
+      const targetTheme = isDark && FPBlocks.DarkTheme ? FPBlocks.DarkTheme : FPBlocks.Theme;
+      if (targetTheme && typeof workspace.setTheme === 'function') {
+        workspace.setTheme(targetTheme);
+      }
+      const gridColor = isDark ? '#2A3441' : '#E2E8F0';
+      const svg = typeof workspace.getParentSvg === 'function' ? workspace.getParentSvg() : null;
+      if (svg) {
+        svg.querySelectorAll('pattern[id*="blocklyGridPattern"] line').forEach((lineEl) => {
+          lineEl.setAttribute('stroke', gridColor);
+        });
+      }
+    },
+
     resize() {
       if (workspace && global.Blockly) {
         global.Blockly.svgResize(workspace);
@@ -8462,6 +8882,7 @@ return Blockly.Msg;
   let activeLang = 'cpp'; // 'cpp' | 'micropython'
   let generatedCode = { cpp: '', micropython: '' };
   let copyFeedbackTimer = null;
+  let onLangChangeCallback = null;
 
   const els = {};
 
@@ -8556,7 +8977,15 @@ return Blockly.Msg;
         const isActive = btn.dataset.lang === activeLang;
         btn.classList.toggle('is-active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.setAttribute('tabindex', isActive ? '0' : '-1');
       });
+    }
+
+    if (els.tabPanel) {
+      els.tabPanel.setAttribute(
+        'aria-labelledby',
+        activeLang === 'cpp' ? 'tab-lang-cpp' : 'tab-lang-micropython'
+      );
     }
   }
 
@@ -8566,6 +8995,10 @@ return Blockly.Msg;
     els.copyBtn.dataset.originalLabel = originalText;
     els.copyBtn.textContent = '¡Copiado!';
     els.copyBtn.classList.add('is-copied');
+
+    if (typeof FPBlocks.announceStatus === 'function') {
+      FPBlocks.announceStatus('Código copiado al portapapeles.');
+    }
 
     if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
     copyFeedbackTimer = setTimeout(() => {
@@ -8618,7 +9051,8 @@ return Blockly.Msg;
   }
 
   FPBlocks.UI.CodePanel = {
-    init() {
+    init(options) {
+      onLangChangeCallback = options && typeof options.onLangChange === 'function' ? options.onLangChange : null;
       els.codeOutput = document.getElementById('code-output');
       els.lineCount = document.getElementById('code-lines');
       els.filenameBadge = document.getElementById('code-filename');
@@ -8626,14 +9060,32 @@ return Blockly.Msg;
       els.copyBtn = document.getElementById('btn-copy');
       els.downloadBtn = document.getElementById('btn-download');
       els.warningsBox = document.getElementById('code-warnings');
+      els.tabPanel = document.getElementById('code-tabpanel');
       els.tabButtons = Array.from(document.querySelectorAll('.code-tab'));
 
-      els.tabButtons.forEach((btn) => {
+      const selectLang = (lang, focusTab) => {
+        if (lang !== 'cpp' && lang !== 'micropython') return;
+        const changed = activeLang !== lang;
+        activeLang = lang;
+        renderCode();
+        if (focusTab) {
+          const targetBtn = els.tabButtons.find((b) => b.dataset.lang === lang);
+          if (targetBtn) targetBtn.focus();
+        }
+        if (changed && onLangChangeCallback) {
+          onLangChangeCallback(activeLang);
+        }
+      };
+
+      els.tabButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
-          const lang = btn.dataset.lang;
-          if (lang === 'cpp' || lang === 'micropython') {
-            activeLang = lang;
-            renderCode();
+          selectLang(btn.dataset.lang, false);
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + els.tabButtons.length) % els.tabButtons.length;
+            selectLang(els.tabButtons[nextIdx].dataset.lang, true);
           }
         });
       });
@@ -8643,6 +9095,17 @@ return Blockly.Msg;
       }
       if (els.downloadBtn) {
         els.downloadBtn.addEventListener('click', downloadActiveCode);
+      }
+    },
+
+    getActiveLang() {
+      return activeLang;
+    },
+
+    setActiveLang(lang) {
+      if (lang === 'cpp' || lang === 'micropython') {
+        activeLang = lang;
+        renderCode();
       }
     },
 
@@ -8656,7 +9119,7 @@ return Blockly.Msg;
       if (!els.warningsBox) return;
       if (!warnings || warnings.length === 0) {
         els.warningsBox.hidden = true;
-        els.warningsBox.innerHTML = '';
+        els.warningsBox.replaceChildren();
         return;
       }
       const itemsHtml = warnings
@@ -8695,6 +9158,8 @@ return Blockly.Msg;
   let modalEl = null;
   let bodyEl = null;
   let titleEl = null;
+  let closeBtnEl = null;
+  let lastFocusedEl = null;
 
   function renderContent() {
     if (!bodyEl || !titleEl) return;
@@ -8728,7 +9193,7 @@ return Blockly.Msg;
       </div>
 
       <h3 class="pin-section-title">Montaje recomendado del taller (1º CFGM IEA)</h3>
-      <div class="pin-table-wrap">
+      <div class="pin-table-wrap" tabindex="0" role="region" aria-label="Tabla de montaje recomendado del taller">
         <table class="pin-table">
           <thead>
             <tr>
@@ -8753,15 +9218,21 @@ return Blockly.Msg;
 
   function openModal() {
     if (!modalEl) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     renderContent();
     modalEl.hidden = false;
-    modalEl.setAttribute('aria-hidden', 'false');
+    if (closeBtnEl) {
+      requestAnimationFrame(() => closeBtnEl.focus());
+    }
   }
 
   function closeModal() {
     if (!modalEl) return;
     modalEl.hidden = true;
-    modalEl.setAttribute('aria-hidden', 'true');
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
   }
 
   FPBlocks.UI.PinModal = {
@@ -8770,13 +9241,13 @@ return Blockly.Msg;
       bodyEl = document.getElementById('pins-modal-body');
       titleEl = document.getElementById('pins-modal-title');
       const openBtn = document.getElementById('btn-pins');
-      const closeBtn = document.getElementById('btn-pins-close');
+      closeBtnEl = document.getElementById('btn-pins-close');
 
       if (openBtn) {
         openBtn.addEventListener('click', openModal);
       }
-      if (closeBtn) {
-        closeBtn.addEventListener('click', closeModal);
+      if (closeBtnEl) {
+        closeBtnEl.addEventListener('click', closeModal);
       }
       if (modalEl) {
         modalEl.addEventListener('click', (e) => {
@@ -8815,6 +9286,8 @@ return Blockly.Msg;
 
   let modalEl = null;
   let bodyEl = null;
+  let closeBtnEl = null;
+  let lastFocusedEl = null;
   let activeTopicId = 'vars';
 
   function getTopics() {
@@ -8943,22 +9416,28 @@ return Blockly.Msg;
     ];
   }
 
-  function render() {
+  function render(focusActiveTab) {
     if (!bodyEl) return;
     const topics = getTopics();
     const active = topics.find((t) => t.id === activeTopicId) || topics[0];
 
     const tabsHtml = topics
-      .map(
-        (t) => `
+      .map((t) => {
+        const isActive = t.id === active.id;
+        return `
         <button
+          id="tutorial-tab-${t.id}"
           type="button"
-          class="tutorial-tab ${t.id === active.id ? 'is-active' : ''}"
+          class="tutorial-tab ${isActive ? 'is-active' : ''}"
           data-topic-id="${t.id}"
+          role="tab"
+          aria-selected="${isActive ? 'true' : 'false'}"
+          aria-controls="tutorial-panel-${t.id}"
+          tabindex="${isActive ? '0' : '-1'}"
         >
           ${t.tabLabel}
-        </button>`
-      )
+        </button>`;
+      })
       .join('');
 
     const cardsHtml = active.cards
@@ -8981,10 +9460,15 @@ return Blockly.Msg;
 
     bodyEl.innerHTML = `
       <p class="tutorial-intro">
-        Guía rápida de consulta para <strong>1º CFGM IEA IES Justo Millan</strong>. Elige una duda para ver qué bloque usar y dónde encajarlo:
+        Guía rápida de consulta para <strong>1º CFGM IEA IES Justo Millán</strong>. Elige una duda para ver qué bloque usar y dónde encajarlo:
       </p>
-      <div class="tutorial-tabs" role="tablist">${tabsHtml}</div>
-      <div class="tutorial-panel">
+      <div class="tutorial-tabs" role="tablist" aria-label="Temas del tutorial">${tabsHtml}</div>
+      <div
+        id="tutorial-panel-${active.id}"
+        class="tutorial-panel"
+        role="tabpanel"
+        aria-labelledby="tutorial-tab-${active.id}"
+      >
         <div class="tutorial-panel-head">
           <h3>${active.title}</h3>
           <button
@@ -9000,18 +9484,32 @@ return Blockly.Msg;
       </div>
     `;
 
-    bodyEl.querySelectorAll('.tutorial-tab').forEach((btn) => {
+    const tabButtons = Array.from(bodyEl.querySelectorAll('.tutorial-tab'));
+    tabButtons.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         activeTopicId = btn.dataset.topicId;
-        render();
+        render(false);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabButtons.length) % tabButtons.length;
+          activeTopicId = tabButtons[nextIdx].dataset.topicId;
+          render(true);
+        }
       });
     });
+
+    if (focusActiveTab) {
+      const currentTab = bodyEl.querySelector(`#tutorial-tab-${active.id}`);
+      if (currentTab) currentTab.focus();
+    }
 
     const openCatBtn = bodyEl.querySelector('#btn-tutorial-open-cat');
     if (openCatBtn) {
       openCatBtn.addEventListener('click', () => {
         const catIndex = Number(openCatBtn.dataset.catIndex);
-        closeModal();
+        closeModal(false);
         if (FPBlocks.UI && FPBlocks.UI.Workspace) {
           FPBlocks.UI.Workspace.focusCategoryAndTarget(catIndex, null);
         }
@@ -9021,16 +9519,22 @@ return Blockly.Msg;
 
   function openModal(topicId) {
     if (!modalEl) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (topicId) activeTopicId = topicId;
-    render();
+    render(false);
     modalEl.hidden = false;
-    modalEl.setAttribute('aria-hidden', 'false');
+    if (closeBtnEl) {
+      requestAnimationFrame(() => closeBtnEl.focus());
+    }
   }
 
-  function closeModal() {
+  function closeModal(restoreFocus = true) {
     if (!modalEl) return;
     modalEl.hidden = true;
-    modalEl.setAttribute('aria-hidden', 'true');
+    if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
   }
 
   FPBlocks.UI.TutorialModal = {
@@ -9038,13 +9542,13 @@ return Blockly.Msg;
       modalEl = document.getElementById('tutorial-modal');
       bodyEl = document.getElementById('tutorial-modal-body');
       const openBtn = document.getElementById('btn-tutorial');
-      const closeBtn = document.getElementById('btn-tutorial-close');
+      closeBtnEl = document.getElementById('btn-tutorial-close');
 
       if (openBtn) {
         openBtn.addEventListener('click', () => openModal());
       }
-      if (closeBtn) {
-        closeBtn.addEventListener('click', closeModal);
+      if (closeBtnEl) {
+        closeBtnEl.addEventListener('click', () => closeModal(true));
       }
       if (modalEl) {
         modalEl.addEventListener('click', (e) => {
@@ -9075,12 +9579,134 @@ return Blockly.Msg;
     <script>
 /**
  * FPBlocks - Orquestador principal de la aplicación.
- * 1º CFGM IEA IES Justo Millan.
+ * 1º CFGM IEA IES Justo Millán.
  */
 (function (global) {
   'use strict';
 
   const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
+  FPBlocks.APP_VERSION = 'v0.1.0-alpha.2';
+  FPBlocks.STATE_SCHEMA_VERSION = 1;
+
+  const STORAGE_KEY = 'esp32_fpblocks_app_v1';
+  const THEME_STORAGE_KEY = 'esp32_fpblocks_theme_v1';
+
+  let saveTimer = null;
+  let isBootstrapping = false;
+
+  function announceStatus(message) {
+    const liveEl = document.getElementById('app-status-live');
+    if (!liveEl) return;
+    liveEl.textContent = '';
+    requestAnimationFrame(() => {
+      liveEl.textContent = String(message || '');
+    });
+  }
+
+  FPBlocks.announceStatus = announceStatus;
+
+  function getDefaultAppState() {
+    return {
+      appVersion: FPBlocks.APP_VERSION,
+      schemaVersion: FPBlocks.STATE_SCHEMA_VERSION,
+      boardId: 'esp32s3',
+      activeLang: 'cpp',
+      guideOpen: false,
+      guidePracticeId: 'p302',
+      workspace: null,
+    };
+  }
+
+  /**
+   * Migra de forma no destructiva estados guardados en localStorage o archivos .json
+   * exportados en versiones previas (aunque falten appVersion o schemaVersion).
+   */
+  function migrateState(raw) {
+    const base = getDefaultAppState();
+    if (!raw || typeof raw !== 'object') {
+      return base;
+    }
+
+    const workspaceState =
+      raw.workspace && typeof raw.workspace === 'object' && raw.workspace.blocks
+        ? raw.workspace
+        : raw.blocks && typeof raw.blocks === 'object'
+        ? raw
+        : null;
+
+    const boardId =
+      typeof raw.boardId === 'string' && FPBlocks.Boards && FPBlocks.Boards.getBoardById(raw.boardId)
+        ? raw.boardId
+        : base.boardId;
+
+    const activeLang = raw.activeLang === 'micropython' ? 'micropython' : base.activeLang;
+    const guideOpen = Boolean(raw.guideOpen);
+    const guidePracticeId =
+      typeof raw.guidePracticeId === 'string' && raw.guidePracticeId ? raw.guidePracticeId : base.guidePracticeId;
+
+    return {
+      ...base,
+      boardId,
+      activeLang,
+      guideOpen,
+      guidePracticeId,
+      workspace: workspaceState,
+    };
+  }
+
+  function readSavedState() {
+    try {
+      if (!global.localStorage) return null;
+      const rawText = global.localStorage.getItem(STORAGE_KEY);
+      if (!rawText) return null;
+      return migrateState(JSON.parse(rawText));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function persistAppStateNow() {
+    if (isBootstrapping) return;
+    try {
+      if (!global.localStorage || !FPBlocks.UI || !FPBlocks.UI.Workspace) return;
+      const board = FPBlocks.Boards.getActiveBoard();
+      const workspaceState = FPBlocks.UI.Workspace.saveSerializedState();
+      if (!workspaceState || !workspaceState.blocks) return;
+
+      const payload = {
+        app: 'FPBlocks',
+        appVersion: FPBlocks.APP_VERSION,
+        schemaVersion: FPBlocks.STATE_SCHEMA_VERSION,
+        boardId: board ? board.id : 'esp32s3',
+        activeLang: FPBlocks.UI.CodePanel ? FPBlocks.UI.CodePanel.getActiveLang() : 'cpp',
+        guideOpen: FPBlocks.Guide && FPBlocks.Guide.Assistant ? FPBlocks.Guide.Assistant.isVisible() : false,
+        guidePracticeId:
+          FPBlocks.Guide && FPBlocks.Guide.Assistant ? FPBlocks.Guide.Assistant.getActivePracticeId() : 'p302',
+        savedAt: new Date().toISOString(),
+        workspace: workspaceState,
+      };
+      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (_) {
+      // Ignorar si el navegador restringe almacenamiento local
+    }
+  }
+
+  function schedulePersistAppState() {
+    if (isBootstrapping) return;
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(persistAppStateNow, 180);
+  }
+
+  function syncVersionLabels() {
+    const pill = document.getElementById('app-version-pill');
+    const footerVersion = document.getElementById('footer-version');
+    if (pill) {
+      pill.textContent = FPBlocks.APP_VERSION;
+    }
+    if (footerVersion) {
+      footerVersion.textContent = `FPBlocks ${FPBlocks.APP_VERSION}`;
+    }
+  }
 
   function updateBoardBadge(board) {
     const badgeEl = document.getElementById('board-badge');
@@ -9102,12 +9728,145 @@ return Blockly.Msg;
     FPBlocks.UI.CodePanel.setWarnings(warnings);
     FPBlocks.UI.CodePanel.update(cppCode, mpCode);
     FPBlocks.Guide.Assistant.evaluate(workspace);
+    schedulePersistAppState();
     requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
+  }
+
+  function initTheme() {
+    const toggleBtn = document.getElementById('btn-theme-toggle');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    let savedTheme = 'light';
+    try {
+      if (global.localStorage && global.localStorage.getItem(THEME_STORAGE_KEY) === 'dark') {
+        savedTheme = 'dark';
+      }
+    } catch (_) {
+      savedTheme = 'light';
+    }
+
+    function applyTheme(theme, persist) {
+      const isDark = theme === 'dark';
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isDark ? '#161B22' : '#16365C');
+      }
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        const iconEl = toggleBtn.querySelector('.theme-toggle-icon');
+        const labelEl = toggleBtn.querySelector('.theme-toggle-label');
+        if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+        if (labelEl) labelEl.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+      }
+      if (FPBlocks.UI && FPBlocks.UI.Workspace && typeof FPBlocks.UI.Workspace.setDarkTheme === 'function') {
+        FPBlocks.UI.Workspace.setDarkTheme(isDark);
+      }
+      if (persist) {
+        try {
+          if (global.localStorage) {
+            global.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+          }
+        } catch (_) {
+          // Ignorar si localStorage no está disponible
+        }
+      }
+    }
+
+    applyTheme(savedTheme, false);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const currentlyDark = document.documentElement.dataset.theme === 'dark';
+        const nextTheme = currentlyDark ? 'light' : 'dark';
+        applyTheme(nextTheme, true);
+        announceStatus(nextTheme === 'dark' ? 'Modo oscuro activado.' : 'Modo claro activado.');
+      });
+    }
+  }
+
+  function initPwa() {
+    if (global.FPBLOCKS_OFFLINE_MODE) return;
+    if (!('serviceWorker' in navigator)) return;
+
+    const { protocol, hostname } = global.location;
+    const isAllowedOrigin =
+      protocol === 'https:' || hostname === 'localhost' || hostname === '127.0.0.1';
+    if (!isAllowedOrigin) return;
+
+    const banner = document.getElementById('pwa-update-banner');
+    const updateBtn = document.getElementById('btn-pwa-update');
+    const dismissBtn = document.getElementById('btn-pwa-dismiss');
+    let waitingWorker = null;
+    let refreshing = false;
+
+    function showUpdateBanner(worker) {
+      waitingWorker = worker;
+      if (banner) {
+        banner.hidden = false;
+      }
+    }
+
+    if (dismissBtn && banner) {
+      dismissBtn.addEventListener('click', () => {
+        banner.hidden = true;
+      });
+    }
+
+    if (updateBtn) {
+      updateBtn.addEventListener('click', () => {
+        if (waitingWorker) {
+          updateBtn.disabled = true;
+          waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        }
+      });
+    }
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      global.location.reload();
+    });
+
+    navigator.serviceWorker
+      .register('./sw.js', { scope: './', updateViaCache: 'none' })
+      .then((reg) => {
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          showUpdateBanner(reg.waiting);
+        }
+
+        reg.addEventListener('updatefound', () => {
+          const installing = reg.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', () => {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+              showUpdateBanner(installing);
+            }
+          });
+        });
+      })
+      .catch(() => {
+        // Ignorar fallo de registro SW sin interrumpir la app
+      });
+  }
+
+  function initMobileCodeToggle() {
+    const toggleBtn = document.getElementById('btn-toggle-code');
+    const codePane = document.getElementById('code-pane');
+    const workspacePane = document.getElementById('workspace-pane');
+    if (!toggleBtn || !codePane || !workspacePane) return;
+
+    toggleBtn.addEventListener('click', () => {
+      const collapsed = codePane.classList.toggle('is-mobile-collapsed');
+      workspacePane.classList.toggle('is-expanded', collapsed);
+      toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      toggleBtn.textContent = collapsed ? 'Código ▸' : 'Código ▾';
+      requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
+    });
   }
 
   function initSplitResizer() {
     const resizer = document.getElementById('split-resizer');
-    const layout = document.getElementById('split-layout');
+    const layout = document.getElementById('main-content');
     const leftPane = document.getElementById('workspace-pane');
     const rightPane = document.getElementById('code-pane');
     if (!resizer || !layout || !leftPane || !rightPane) return;
@@ -9159,10 +9918,17 @@ return Blockly.Msg;
     const menu = document.getElementById('guided-menu');
     if (!btn || !menu) return;
 
+    function closeMenu(restoreFocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) btn.focus();
+    }
+
     function renderMenu() {
       const practices = FPBlocks.Guide.Assistant.getPractices();
       const isVisible = FPBlocks.Guide.Assistant.isVisible();
-      menu.innerHTML = '';
+      menu.replaceChildren();
 
       practices.forEach((practice) => {
         const item = document.createElement('button');
@@ -9175,8 +9941,7 @@ return Blockly.Msg;
           <span class="dropdown-item-desc">${practice.description}</span>
         `;
         item.addEventListener('click', () => {
-          menu.hidden = true;
-          btn.setAttribute('aria-expanded', 'false');
+          closeMenu(false);
           FPBlocks.Guide.Assistant.open(practice.id);
         });
         menu.appendChild(item);
@@ -9192,8 +9957,7 @@ return Blockly.Msg;
           <span class="dropdown-item-desc">Oculta el panel de pasos para trabajar libremente.</span>
         `;
         closeItem.addEventListener('click', () => {
-          menu.hidden = true;
-          btn.setAttribute('aria-expanded', 'false');
+          closeMenu(false);
           FPBlocks.Guide.Assistant.close();
         });
         menu.appendChild(closeItem);
@@ -9212,8 +9976,13 @@ return Blockly.Msg;
 
     document.addEventListener('click', (e) => {
       if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) {
-        menu.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
+        closeMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        closeMenu(true);
       }
     });
   }
@@ -9231,6 +10000,14 @@ return Blockly.Msg;
     if (!btn || !menu) return;
 
     let pendingPreset = null;
+    let lastFocusedEl = null;
+
+    function closeExamplesMenu(restoreFocus) {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) btn.focus();
+    }
 
     function loadPresetConfirmed(preset) {
       if (FPBlocks.UI.Workspace.hasUserWork()) {
@@ -9245,35 +10022,47 @@ return Blockly.Msg;
       if (state) {
         FPBlocks.Guide.Assistant.resetFocus();
         FPBlocks.UI.Workspace.loadSerializedState(state);
+        announceStatus(`Ejemplo cargado: ${preset.title}`);
       }
     }
 
-    function closePasswordModal() {
+    function clearPasswordValidation() {
+      if (pwdError) pwdError.hidden = true;
+      if (pwdInput) {
+        pwdInput.removeAttribute('aria-invalid');
+        pwdInput.classList.remove('field-invalid');
+      }
+    }
+
+    function closePasswordModal(restoreFocus = true) {
       if (!pwdModal) return;
       pwdModal.hidden = true;
-      pwdModal.setAttribute('aria-hidden', 'true');
       pendingPreset = null;
-      if (pwdError) pwdError.hidden = true;
+      clearPasswordValidation();
       if (pwdInput) pwdInput.value = '';
+      if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
     }
 
     function openPasswordModal(preset) {
       if (!pwdModal || !pwdInput) return;
+      lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : btn;
       pendingPreset = preset;
       if (pwdTargetName) {
         pwdTargetName.textContent = preset.title;
       }
-      if (pwdError) pwdError.hidden = true;
+      clearPasswordValidation();
       pwdInput.value = '';
       pwdModal.hidden = false;
-      pwdModal.setAttribute('aria-hidden', 'false');
       requestAnimationFrame(() => pwdInput.focus());
     }
 
     function renderExamplesMenu() {
       const presets = FPBlocks.Examples.getList();
       const unlocked = FPBlocks.Examples.isUnlocked();
-      menu.innerHTML = '';
+      menu.replaceChildren();
 
       presets.forEach((preset) => {
         const item = document.createElement('button');
@@ -9301,8 +10090,7 @@ return Blockly.Msg;
           <span class="dropdown-item-desc">${preset.description}</span>
         `;
         item.addEventListener('click', () => {
-          menu.hidden = true;
-          btn.setAttribute('aria-expanded', 'false');
+          closeExamplesMenu(false);
 
           if (preset.requiresPassword && !FPBlocks.Examples.isUnlocked()) {
             openPasswordModal(preset);
@@ -9314,13 +10102,17 @@ return Blockly.Msg;
       });
     }
 
+    if (pwdInput) {
+      pwdInput.addEventListener('input', clearPasswordValidation);
+    }
+
     if (pwdForm) {
       pwdForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const typed = pwdInput ? pwdInput.value : '';
         if (FPBlocks.Examples.unlock(typed)) {
           const target = pendingPreset;
-          closePasswordModal();
+          closePasswordModal(false);
           renderExamplesMenu();
           if (target) {
             loadPresetConfirmed(target);
@@ -9328,6 +10120,8 @@ return Blockly.Msg;
         } else {
           if (pwdError) pwdError.hidden = false;
           if (pwdInput) {
+            pwdInput.setAttribute('aria-invalid', 'true');
+            pwdInput.classList.add('field-invalid');
             pwdInput.focus();
             pwdInput.select();
           }
@@ -9335,16 +10129,20 @@ return Blockly.Msg;
       });
     }
 
-    if (pwdCloseBtn) pwdCloseBtn.addEventListener('click', closePasswordModal);
-    if (pwdCancelBtn) pwdCancelBtn.addEventListener('click', closePasswordModal);
+    if (pwdCloseBtn) pwdCloseBtn.addEventListener('click', () => closePasswordModal(true));
+    if (pwdCancelBtn) pwdCancelBtn.addEventListener('click', () => closePasswordModal(true));
     if (pwdModal) {
       pwdModal.addEventListener('click', (e) => {
-        if (e.target === pwdModal) closePasswordModal();
+        if (e.target === pwdModal) closePasswordModal(true);
       });
     }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && pwdModal && !pwdModal.hidden) {
-        closePasswordModal();
+      if (e.key === 'Escape') {
+        if (pwdModal && !pwdModal.hidden) {
+          closePasswordModal(true);
+        } else if (!menu.hidden) {
+          closeExamplesMenu(true);
+        }
       }
     });
 
@@ -9360,8 +10158,7 @@ return Blockly.Msg;
 
     document.addEventListener('click', (e) => {
       if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) {
-        menu.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
+        closeExamplesMenu(false);
       }
     });
   }
@@ -9377,8 +10174,11 @@ return Blockly.Msg;
         const workspaceState = FPBlocks.UI.Workspace.saveSerializedState();
         const payload = {
           app: 'FPBlocks',
-          course: '1º CFGM IEA IES Justo Millan',
+          appVersion: FPBlocks.APP_VERSION,
+          schemaVersion: FPBlocks.STATE_SCHEMA_VERSION,
+          course: '1º CFGM IEA IES Justo Millán',
           boardId: board.id,
+          activeLang: FPBlocks.UI.CodePanel ? FPBlocks.UI.CodePanel.getActiveLang() : 'cpp',
           exportedAt: new Date().toISOString(),
           workspace: workspaceState,
         };
@@ -9392,6 +10192,7 @@ return Blockly.Msg;
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        announceStatus(`Proyecto exportado para ${board.shortName}.`);
       });
     }
 
@@ -9409,8 +10210,8 @@ return Blockly.Msg;
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result || ''));
-            const state = parsed.workspace ? parsed.workspace : parsed;
-            if (!state || !state.blocks) {
+            const migrated = migrateState(parsed);
+            if (!migrated.workspace || !migrated.workspace.blocks) {
               throw new Error('Formato de proyecto no válido.');
             }
             if (FPBlocks.UI.Workspace.hasUserWork()) {
@@ -9419,15 +10220,20 @@ return Blockly.Msg;
               );
               if (!ok) return;
             }
-            if (parsed.boardId && FPBlocks.Boards.getBoardById(parsed.boardId)) {
-              const board = FPBlocks.Boards.setActiveBoard(parsed.boardId);
+            if (parsed.boardId && FPBlocks.Boards.getBoardById(migrated.boardId)) {
+              const board = FPBlocks.Boards.setActiveBoard(migrated.boardId);
               if (boardSelector) boardSelector.value = board.id;
               updateBoardBadge(board);
               FPBlocks.UI.Workspace.setBoard(board.id);
               FPBlocks.UI.PinModal.refresh();
             }
+            if (parsed.activeLang && FPBlocks.UI.CodePanel) {
+              FPBlocks.UI.CodePanel.setActiveLang(migrated.activeLang);
+            }
             FPBlocks.Guide.Assistant.resetFocus();
-            FPBlocks.UI.Workspace.loadSerializedState(state);
+            FPBlocks.UI.Workspace.loadSerializedState(migrated.workspace);
+            persistAppStateNow();
+            announceStatus('Proyecto JSON cargado correctamente.');
           } catch (err) {
             global.alert(`No se pudo abrir el proyecto JSON: ${err.message}`);
           }
@@ -9441,28 +10247,37 @@ return Blockly.Msg;
     const blocklyDiv = document.getElementById('blockly-div');
     if (!blocklyDiv) return;
     blocklyDiv.innerHTML = `
-      <div class="fallback-error">
+      <div class="fallback-error" role="alert">
         <h2>No se pudo cargar Google Blockly</h2>
         <p>${message}</p>
-        <p>Comprueba tu conexión a internet para cargar Blockly desde CDN.</p>
+        <p>Comprueba que la carpeta local <code>vendor/blockly/</code> está disponible o recarga la página.</p>
       </div>
     `;
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    syncVersionLabels();
+
     if (!global.Blockly) {
       showDependencyError('El script de Blockly no está disponible en este momento.');
       return;
     }
+
+    const savedState = readSavedState();
+    isBootstrapping = true;
 
     const boardSelector = document.getElementById('board-selector');
     const newBtn = document.getElementById('btn-new');
     const guidePanelEl = document.getElementById('guide-panel');
     const blocklyContainer = document.getElementById('blockly-div');
 
+    if (savedState && savedState.boardId && FPBlocks.Boards.getBoardById(savedState.boardId)) {
+      FPBlocks.Boards.setActiveBoard(savedState.boardId);
+    }
+
     // Poblar selector de placas
     if (boardSelector) {
-      boardSelector.innerHTML = '';
+      boardSelector.replaceChildren();
       FPBlocks.Boards.getAll().forEach((board) => {
         const opt = document.createElement('option');
         opt.value = board.id;
@@ -9473,19 +10288,39 @@ return Blockly.Msg;
     }
 
     updateBoardBadge(FPBlocks.Boards.getActiveBoard());
-    FPBlocks.UI.CodePanel.init();
+    FPBlocks.UI.CodePanel.init({
+      onLangChange: () => schedulePersistAppState(),
+    });
+    if (savedState && savedState.activeLang) {
+      FPBlocks.UI.CodePanel.setActiveLang(savedState.activeLang);
+    }
     FPBlocks.UI.PinModal.init();
     FPBlocks.UI.TutorialModal.init();
     FPBlocks.Guide.Assistant.init(guidePanelEl, () => {
       syncGuidedButtonState();
+      schedulePersistAppState();
       requestAnimationFrame(() => FPBlocks.UI.Workspace.resize());
     });
-    FPBlocks.UI.Workspace.init(blocklyContainer, handleWorkspaceChange);
+    FPBlocks.UI.Workspace.init(
+      blocklyContainer,
+      handleWorkspaceChange,
+      savedState ? savedState.workspace : null
+    );
+    if (savedState && savedState.guideOpen) {
+      FPBlocks.Guide.Assistant.open(savedState.guidePracticeId);
+    }
+
+    initTheme();
     initSplitResizer();
+    initMobileCodeToggle();
     initGuidedPracticeMenu();
     initExamplesDropdown();
     initJsonIO(boardSelector);
     syncGuidedButtonState();
+    initPwa();
+
+    isBootstrapping = false;
+    persistAppStateNow();
 
     if (boardSelector) {
       boardSelector.addEventListener('change', (e) => {
@@ -9494,6 +10329,8 @@ return Blockly.Msg;
         FPBlocks.UI.Workspace.setBoard(selected.id);
         FPBlocks.UI.PinModal.refresh();
         FPBlocks.Guide.Assistant.evaluate(FPBlocks.UI.Workspace.getWorkspace());
+        schedulePersistAppState();
+        announceStatus(`Placa cambiada a ${selected.shortName}.`);
       });
     }
 
@@ -9507,6 +10344,8 @@ return Blockly.Msg;
         }
         FPBlocks.Guide.Assistant.close();
         FPBlocks.UI.Workspace.loadStarterBlocks();
+        persistAppStateNow();
+        announceStatus('Lienzo reiniciado con bloques Iniciar y Bucle.');
       });
     }
 
