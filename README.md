@@ -58,6 +58,6 @@ Consulta [`ARCHITECTURE.md`](ARCHITECTURE.md) para ver el detalle técnico de lo
 
 ## Autoría y Licencia
 
-- **Autoría:** **fffg17educa**
+- **Autoría:** **ffgeduca**
 - **Licencia:** [Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) — consulta el archivo [`LICENSE`](LICENSE).
 - **Componentes de terceros:** Google Blockly v11.2.2 (Apache License 2.0) incluido localmente en `vendor/blockly/` y en el paquete `dist/`.

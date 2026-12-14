@@ -1,6 +1,6 @@
 # Arquitectura y empaquetado de FPBlocks
 
-Documento técnico de referencia para mantener el código fuente, regenerar el paquete offline en `dist/` y publicar nuevas versiones preliminares en GitHub bajo los estándares de **fffg17educa**.
+Documento técnico de referencia para mantener el código fuente, regenerar el paquete offline en `dist/` y publicar nuevas versiones preliminares en GitHub bajo los estándares de **ffgeduca**.
 
 ---
 
@@ -20,7 +20,7 @@ ESP32_FPBlocks/
 ├── .github/workflows/
 │   └── firebase-hosting-merge.yml  # Despliegue automático a Firebase Hosting en main
 ├── icons/                          # Icono SVG y PNG 192/512 (any y maskable)
-├── LICENSE                         # Licencia CC BY-NC-SA 4.0 (fffg17educa) + aviso Apache 2.0 Blockly
+├── LICENSE                         # Licencia CC BY-NC-SA 4.0 (ffgeduca) + aviso Apache 2.0 Blockly
 ├── README.md                       # Documentación de aula, uso offline, PWA y despliegue
 ├── ARCHITECTURE.md                 # Este documento técnico
 ├── .gitignore                      # Exclusión de binarios pesados, borradores y temporales
@@ -105,7 +105,7 @@ Se sigue el flujo semántico de versiones preliminares en la rama `main`:
    # Nuevo pre-release
    gh release create v0.1.0-alpha.2 dist/FPBlocks_1CFGM_IEA.html \
      --title "v0.1.0-alpha.2 - Versión preliminar" \
-     --notes "Cambios de la versión preliminar (CC BY-NC-SA 4.0 - fffg17educa)." \
+     --notes "Cambios de la versión preliminar (CC BY-NC-SA 4.0 - ffgeduca)." \
      --prerelease
 
    # O reemplazar el adjunto en un pre-release existente
