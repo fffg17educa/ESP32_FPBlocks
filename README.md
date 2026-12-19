@@ -1,6 +1,6 @@
 # FPBlocks · 1º CFGM IEA IES Justo Millán
 
-> **Versión preliminar (`v0.1.0-alpha.4`)** en desarrollo con fines docentes y formativos.
+> **Versión preliminar (`v0.1.0-alpha.5`)** en desarrollo con fines docentes y formativos.
 
 Aplicación web educativa de programación visual por bloques (basada en **Google Blockly**, estilo Scratch) pensada para alumnado de **1º CFGM de Instalaciones Eléctricas y Automáticas (IEA)** del **IES Justo Millán**, compatible con **ESP32-S3 (`ESP32-S3-DevKitC-1`)** y **ESP32-C6 (`ESP32-C6-WROOM-1`)**.
 
@@ -24,7 +24,7 @@ No necesitas instalar nada ni tener conexión a internet en el aula:
 - **Tutorial transversal (`📖 Tutorial`):** consulta rápida accesible en todo momento con frases cortas y tarjetas visuales sobre variables, `INPUT_PULLUP`, condicionales `Si / Si no`, temporizadores con `millis()` y puerto serie sin saturar.
 - **Ejemplos editables con protección docente:**
   - **Referencia libre:** `Pulsador (INPUT_PULLUP) + Relé 3 s + Serie`, abierta sin clave para ilustrar la estructura base.
-  - **Soluciones y taller protegidos por clave docente** (configurable en `EXAMPLES_PASSWORD` dentro de `examples/presets.js`; por defecto `IEA2026`, recordada durante la sesión en `sessionStorage`).
+  - **Soluciones y taller protegidos por clave docente** (cifrado local AES-GCM con PBKDF2 en `examples/presets.js`: la clave no figura en el código y las soluciones solo se descifran en el navegador al introducirla; desbloqueo recordado durante la sesión en `sessionStorage`).
 - **Prevención de errores frecuentes:** selector inteligente de variables (`FieldLabVar`), detección en vivo de redeclaración/sombreado dentro de `Iniciar`/`Bucle`, aviso por diferencias de mayúsculas/minúsculas (`estadoboya` vs. `estadoBoya`) y cambio automático a comparación numérica con `millis()`.
 - **Compatibilidad ESP32-S3 y ESP32-C6 + Wokwi:** PWM nativo a 50 Hz para servomotores SG90 (`ledcAttach` / `ledcWrite` en C++ y `PWM.duty_u16` en MicroPython), **Esquema de pines** por placa y guardar/abrir proyectos `.json` (compatibles con versiones previas mediante migración no destructiva).
 - **PWA instalable + autoguardado local:** instalable como aplicación web progresiva (`manifest.webmanifest` + `sw.js` con aviso de actualización controlada), autoguardado automático en `localStorage` (`esp32_fpblocks_app_v1`) y modo oscuro opcional en el pie de página (`esp32_fpblocks_theme_v1`, arranque siempre en claro).

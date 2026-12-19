@@ -6,7 +6,7 @@
   'use strict';
 
   const FPBlocks = (global.FPBlocks = global.FPBlocks || {});
-  FPBlocks.APP_VERSION = 'v0.1.0-alpha.4';
+  FPBlocks.APP_VERSION = 'v0.1.0-alpha.5';
   FPBlocks.STATE_SCHEMA_VERSION = 1;
 
   const STORAGE_KEY = 'esp32_fpblocks_app_v1';
@@ -532,23 +532,44 @@
     }
 
     if (pwdForm) {
-      pwdForm.addEventListener('submit', (e) => {
+      pwdForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const typed = pwdInput ? pwdInput.value : '';
-        if (FPBlocks.Examples.unlock(typed)) {
-          const target = pendingPreset;
-          closePasswordModal(false);
-          renderExamplesMenu();
-          if (target) {
-            loadPresetConfirmed(target);
+        const pwdSubmitBtn = document.getElementById('btn-password-submit');
+        clearPasswordValidation();
+
+        const originalSubmitText = pwdSubmitBtn ? pwdSubmitBtn.textContent : '';
+        if (pwdSubmitBtn) {
+          pwdSubmitBtn.disabled = true;
+          pwdSubmitBtn.textContent = 'Comprobando...';
+        }
+
+        try {
+          const result = await FPBlocks.Examples.unlock(typed);
+          if (result && result.ok) {
+            const target = pendingPreset;
+            closePasswordModal(false);
+            renderExamplesMenu();
+            if (target) {
+              loadPresetConfirmed(target);
+            }
+          } else {
+            if (pwdError) {
+              pwdError.textContent =
+                (result && result.error) || 'Contraseña incorrecta. Inténtalo de nuevo.';
+              pwdError.hidden = false;
+            }
+            if (pwdInput) {
+              pwdInput.setAttribute('aria-invalid', 'true');
+              pwdInput.classList.add('field-invalid');
+              pwdInput.focus();
+              pwdInput.select();
+            }
           }
-        } else {
-          if (pwdError) pwdError.hidden = false;
-          if (pwdInput) {
-            pwdInput.setAttribute('aria-invalid', 'true');
-            pwdInput.classList.add('field-invalid');
-            pwdInput.focus();
-            pwdInput.select();
+        } finally {
+          if (pwdSubmitBtn) {
+            pwdSubmitBtn.disabled = false;
+            pwdSubmitBtn.textContent = originalSubmitText;
           }
         }
       });

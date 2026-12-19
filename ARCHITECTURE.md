@@ -44,7 +44,7 @@ ESP32_FPBlocks/
 │   ├── cpp.js                      # Generador C++ (Arduino Core ESP32 v3.x: ledcAttach/ledcWrite)
 │   └── micropython.js              # Generador MicroPython (machine.Pin, PWM.duty_u16, ticks_ms)
 ├── examples/
-│   └── presets.js                  # Referencia libre y soluciones protegidas por EXAMPLES_PASSWORD
+│   └── presets.js                  # Referencia libre y soluciones cifradas AES-GCM/PBKDF2 (clave docente)
 ├── guide/
 │   ├── validator.js                # Validador en vivo (sombreado, mayúsculas, condiciones vacías)
 │   └── assistant.js                # Práctica guiada opcional (P3.02) oculta en modo libre
